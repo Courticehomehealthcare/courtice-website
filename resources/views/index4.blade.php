@@ -966,7 +966,7 @@
                                 </div>
                                 <div class="about-four__call-number">
                                     <p>Need help?</p>
-                                    <h5><a href="{{ url("tel:+19057210004") }}">+1 905-721-0004</a></h5>
+                                    <h5><a href="{{ url("tel:+19057210004") }}">(905)-721-0004</a></h5>
                                 </div>
                             </div>
                         </div>
@@ -1165,7 +1165,7 @@
                                             <p class="faq-three__contact-info-icon-text">Phone Number</p>
                                         </div>
                                         <div class="faq-three__contact-info-number">
-                                            <p><a href="{{ url("tel:+19057210004") }}">+1 905-721-0004</a></p>
+                                            <p><a href="{{ url("tel:+19057210004") }}">(905)-721-0004</a></p>
                                         </div>
                                     </li>
                                     <li>

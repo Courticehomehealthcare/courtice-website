@@ -19,7 +19,7 @@
             </li>
             <li>
                 <i class="fas fa-phone"></i>
-                <a href="tel:+19057210004">+1 905-721-0004</a>
+                <a href="tel:+19057210004">(905)-721-0004</a>
             </li>
         </ul><!-- /.mobile-nav__contact -->
         <div class="mobile-nav__top">

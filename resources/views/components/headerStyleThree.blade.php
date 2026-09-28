@@ -105,7 +105,7 @@
                                 </div>
                                 <div class="main-menu-three__call-number">
                                     <p>Hotline</p>
-                                    <h5><a href="{{ url("tel:+19057210004") }}">+1 (905)-721-0004</a></h5>
+                                    <h5><a href="{{ url("tel:+19057210004") }}">(905)-721-0004</a></h5>
                                 </div>
                             </div>
                         </div>

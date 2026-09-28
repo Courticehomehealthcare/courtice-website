@@ -53,7 +53,7 @@
                                     <div class="footer-widget-three__contact-content">
                                         <span>Phone</span>
                                         <p class="footer-widget-three__contact-text">
-                                            <a href="tel:+19057210004">+1 (905)-721-0004</a>
+                                            <a href="tel:+19057210004">(905)-721-0004</a>
                                         </p>
                                     </div>
                                 </li>
