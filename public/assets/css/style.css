@@ -1727,6 +1727,7 @@ ul {
 .main-menu-three__left {
   position: relative;
   display: block;
+  flex: 1 1 0;
 }
 
 .main-menu-three__logo {
@@ -1747,7 +1748,9 @@ ul {
 
 .main-menu-three__right {
   position: relative;
-  display: block;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: flex-end;
 }
 
 .main-menu-three__call {
