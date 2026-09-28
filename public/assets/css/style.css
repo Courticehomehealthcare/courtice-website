@@ -1735,6 +1735,11 @@ ul {
   padding: 22.5px 0;
 }
 
+.main-menu-three__logo img {
+  max-height: 50px;
+  width: auto;
+}
+
 .main-menu-three__main-menu-box {
   position: relative;
   display: block;

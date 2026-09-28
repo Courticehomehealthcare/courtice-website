@@ -187,7 +187,7 @@
     .contact-page__input-box .iti input[type="tel"] { 
         height: 54px;
         width: 100%;
-        padding-left: 55px !important;
+        padding-left: 85px !important;
         padding-right: 30px;
         outline: none;
         font-size: 14px;
