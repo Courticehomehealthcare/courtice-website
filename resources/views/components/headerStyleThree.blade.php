@@ -66,7 +66,8 @@
                         <div class="main-menu-three__main-menu-box">
                             <a href="{{ url("#") }}" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
                             <x-menuList />
-                                                <div class="main-menu-three__right">
+                        </div>
+                        <div class="main-menu-three__right">
                             <!-- Cart Icon -->
                             <div class="main-menu-three__cart">
                                 <a href="{{ route('cart') }}" class="cart-link">
