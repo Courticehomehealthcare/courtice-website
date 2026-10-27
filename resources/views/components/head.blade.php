@@ -22,11 +22,11 @@
     @else
         <link rel="canonical" href="{{ url()->current() }}" />
     @endif
-    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any" />
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicons/apple-touch-icon.png') }}?v=2" />
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicons/favicon-32x32.png') }}?v=2" />
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicons/favicon-16x16.png') }}?v=2" />
-    <link rel="manifest" href="{{ asset('assets/images/favicons/site.webmanifest') }}?v=2" />
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=3" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicons/apple-touch-icon.png') }}?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicons/favicon-32x32.png') }}?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicons/favicon-16x16.png') }}?v=3" />
+    <link rel="manifest" href="{{ asset('assets/images/favicons/site.webmanifest') }}?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
