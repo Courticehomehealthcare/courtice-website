@@ -20,6 +20,10 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
         if (Auth::attempt($credentials)) {
+            if (Auth::user()->email_verified_at === null) {
+                Auth::logout();
+                return redirect()->route('verification.notice')->with('verify_email', $request->email)->withErrors(['email' => 'Please verify your email before logging in. Use the form below to resend the link.']);
+            }
             $request->session()->regenerate();
             return redirect()->intended('products');
         }
@@ -53,9 +57,7 @@ class AuthController extends Controller
         ]);
         // Send verification email
         $user->notify(new VerifyEmailNotification($user));
-        Auth::login($user);
-        $request->session()->regenerate();
-        return redirect('products')->with('success', 'Welcome! Your account is ready. Please check your email to verify it.');
+        return redirect()->route('verification.notice')->with('verify_email', $user->email);
     }
     // Verify email
     public function verifyEmail(Request $request)
@@ -76,7 +78,8 @@ class AuthController extends Controller
         
         $user->update(['email_verified_at' => now()]);
         
-        return redirect()->route('login')->with('success', 'Email verified successfully! Please log in.');
+        Auth::login($user);
+        return redirect('products')->with('success', 'Email verified! Welcome to Courtice Home Healthcare.');
     }
     // Show Care Admin Login Page
     public function showCareLogin()
@@ -128,6 +131,7 @@ class AuthController extends Controller
             function ($user, $password) {
                 $user->forceFill(['password' => $password])
                      ->setRememberToken(\Illuminate\Support\Str::random(60));
+                if ($user->email_verified_at === null) { $user->email_verified_at = now(); }
                 $user->save();
                 event(new \Illuminate\Auth\Events\PasswordReset($user));
             }
@@ -136,6 +140,21 @@ class AuthController extends Controller
             return redirect()->route('login')->with('success', 'Your password has been reset. Please log in.');
         }
         return back()->withInput($request->only('email'))->withErrors(['email' => 'This reset link is invalid or has expired. Please request a new one.']);
+    }
+        // Show the "check your email" page
+    public function showVerifyNotice()
+    {
+        return view('pages.verify-email');
+    }
+    // Resend the verification email (same response whether or not the email exists)
+    public function resendVerification(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+        $user = User::where('email', $request->email)->first();
+        if ($user && $user->email_verified_at === null) {
+            $user->notify(new VerifyEmailNotification($user));
+        }
+        return back()->with('verify_email', $request->email)->with('status', 'If that account exists and is not yet verified, a new verification link has been sent. Please check your inbox.');
     }
         // Logout
     public function logout(Request $request)

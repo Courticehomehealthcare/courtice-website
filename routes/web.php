@@ -60,6 +60,9 @@ Route::get('forgot-password', [AuthController::class, 'showForgotPassword'])->na
 Route::post('forgot-password', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
 Route::get('reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
 Route::post('reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('password.update');
+// Email verification notice and resend
+Route::get('verify-email-notice', [AuthController::class, 'showVerifyNotice'])->name('verification.notice');
+Route::post('verify-email/resend', [AuthController::class, 'resendVerification'])->middleware('throttle:3,1')->name('verification.resend');
 
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
