@@ -242,4 +242,27 @@
             font-size: 12px;
         }
     }
+
+    /* header-fit v1 */
+    @media (min-width: 1200px) {
+        .main-menu-three__wrapper-inner { flex-wrap: nowrap !important; align-items: center; gap: 16px; }
+        .main-menu-three__left { flex: 0 0 auto; }
+        .main-menu-three__logo img { width: auto !important; max-width: 250px !important; height: auto !important; }
+        .main-menu-three__main-menu-box { flex: 1 1 auto; min-width: 0; }
+        .main-menu-three__right { flex: 0 0 auto; flex-wrap: nowrap !important; gap: 14px !important; }
+        .main-menu-three__auth-buttons { flex-direction: row !important; gap: 8px !important; }
+        .sign-in-btn, .sign-up-btn { white-space: nowrap; padding: 8px 14px; line-height: 1.2; }
+        .main-menu-three__call-number p, .main-menu-three__call-number h5 { white-space: nowrap; }
+        .main-menu-three__call-number h5 { font-size: 17px; }
+        .main-menu-three__cart { margin-left: 6px; }
+    }
+    @media (min-width: 1200px) and (max-width: 1599px) {
+        .main-menu-three__call-icon { display: none !important; }
+        .main-menu-three .main-menu__list > li + li { margin-left: 26px !important; }
+        .main-menu-three__logo img { max-width: 210px !important; }
+    }
+    @media (max-width: 767px) {
+        .main-menu-three__auth-buttons { display: none !important; }
+        .main-menu-three__logo img { max-width: 210px !important; height: auto !important; }
+    }
 </style>
