@@ -22,6 +22,33 @@
                 <a href="tel:+19057210004">(905)-721-0004</a>
             </li>
         </ul><!-- /.mobile-nav__contact -->
+        <ul class="mobile-nav__contact list-unstyled mobile-nav__shop">
+            <li>
+                <i class="fa fa-shopping-cart"></i>
+                @php $mobileCartCount = count(session()->get('cart', [])); @endphp
+                <a href="{{ route('cart') }}">Cart @if($mobileCartCount > 0)({{ $mobileCartCount }})@endif</a>
+            </li>
+            @if(auth()->check())
+                <li>
+                    <i class="fa fa-user"></i>
+                    <span>{{ auth()->user()->name ?? 'Account' }}</span>
+                </li>
+                <li>
+                    <i class="fa fa-sign-out-alt"></i>
+                    <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form-mobile').submit();">Logout</a>
+                    <form id="logout-form-mobile" action="{{ route('logout') }}" method="POST" style="display: none;">@csrf</form>
+                </li>
+            @else
+                <li>
+                    <i class="fa fa-sign-in-alt"></i>
+                    <a href="{{ route('login') }}">Sign In</a>
+                </li>
+                <li>
+                    <i class="fa fa-user-plus"></i>
+                    <a href="{{ route('sign-up') }}">Sign Up</a>
+                </li>
+            @endif
+        </ul>
         <div class="mobile-nav__top">
             <div class="mobile-nav__social">
                 @if(optional($siteSettings)->twitter_link)
