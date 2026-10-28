@@ -65,7 +65,20 @@
                 </div>
             </div>
         </div>
-    </div>
+            <div class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div class="card border-0 rounded-4" style="background: #f4f6f9; padding: 28px 32px;">
+                    <h4 style="color: #0D2137; font-weight: 600; margin-bottom: 12px;">New to Courtice?</h4>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 12px;">Create a free account to make shopping with us easier:</p>
+                    <ul style="color: #444; font-size: 14px; padding-left: 20px; margin-bottom: 18px;">
+                        <li style="margin-bottom: 6px;">Check out faster with your details saved</li>
+                        <li style="margin-bottom: 6px;">Keep your delivery address on file</li>
+                        <li>Reset your password anytime by email</li>
+                    </ul>
+                    <a href="{{ route('sign-up') }}" class="btn w-100" style="background: #D4581A; border: none; border-radius: 10px; padding: 12px; font-weight: 600; color: white; font-size: 16px;">Create an Account</a>
+                </div>
+            </div>
+        </div>    </div>
 
     <x-footerThree />
     <x-mobileMenu />
