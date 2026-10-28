@@ -1219,6 +1219,8 @@
     <!--Faq Three End -->
     <style>
         /* FAQ: number column + room for the arrow */
+        .faq-three .accrodion-title { padding-left: 22px !important; }
+        .faq-three .accrodion::before, .faq-three .accrodion::after { display: none !important; }
         .faq-three .accrodion-title { display: grid !important; grid-template-columns: 46px 1fr; column-gap: 10px; align-items: center; padding-right: 78px !important; }
         .faq-three .faq-three-accrodion__count { position: static !important; width: auto !important; margin: 0 !important; transform: none !important; }
         .faq-three .faq-three-accrodion__count::before { position: static !important; display: block; }
