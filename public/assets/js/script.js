@@ -388,12 +388,12 @@
   //Featured Products Carousel
   if ($(".featured-products__carousel").length) {
     $(".featured-products__carousel").owlCarousel({
-      loop: true,
+      loop: $(".featured-products__carousel .item").length > 3,
       margin: 30,
       nav: false,
       dots: true,
       smartSpeed: 500,
-      autoplay: true,
+      autoplay: $(".featured-products__carousel .item").length > 3,
       autoplayTimeout: 4000,
       responsive: {
         0: {

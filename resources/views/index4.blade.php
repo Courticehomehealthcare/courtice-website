@@ -693,35 +693,42 @@
             </div>
             <div class="featured-products__carousel owl-theme owl-carousel">
                 @foreach ($featuredProductServices as $service)
+                    @php
+                        $plainText = trim(strip_tags($service->ServicesText ?? ''));
+                        $showText = $plainText !== '' && strcasecmp($plainText, trim($service->ServicesTitle)) !== 0;
+                    @endphp
                     <div class="item">
-                        <div class="blog-five__single" style="border-radius: 20px; overflow: hidden; border: 1px solid #f0f0f0; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s; background: #fff; margin-bottom: 30px; display: flex; flex-direction: column; min-height: 550px;">
-                            <div class="blog-five__img" style="height: 300px; overflow: hidden; position: relative; background: #f8f8f8;">
-                                @if($service->serviceimage)
-                                    <img src="{{ asset('uploads/services/' . $service->serviceimage) }}" alt="{{ $service->ServicesTitle }}" style="width: 100%; height: 100%; object-fit: cover;">
-                                @else
-                                    <img src="https://placehold.co/410x410?text=No+Image" alt="No Image" style="width: 100%; height: 100%; object-fit: cover;">
+                        <a class="fp-card" href="{{ route('coming-soon') }}">
+                            <span class="fp-card__imgwrap">
+                                <img src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/own/wheelchair.jpg') }}"
+                                    alt="{{ $service->ServicesTitle }}" loading="lazy">
+                            </span>
+                            <span class="fp-card__body">
+                                <span class="fp-card__title">{{ $service->ServicesTitle }}</span>
+                                @if($showText)
+                                    <span class="fp-card__text">{{ Str::limit($plainText, 90) }}</span>
                                 @endif
-                                <div class="blog-five__plus" style="background: var(--careon-base); opacity: 0.9;">
-                                    <a href="{{ route('coming-soon') }}"><i class="fa fa-plus"></i></a>
-                                </div>
-                            </div>
-                            <div class="blog-five__content" style="padding: 30px; text-align: left; flex-grow: 1; display: flex; flex-direction: column;">
-                                <h3 class="blog-five__title" style="font-size: 22px; margin-bottom: 12px; font-weight: 700; height: 60px; overflow: hidden;">
-                                    <a href="{{ route('coming-soon') }}" style="color: #061738; text-decoration: none;">{{ $service->ServicesTitle }}</a>
-                                </h3>
-                                <p class="blog-five__text" style="font-size: 15px; color: #666; margin-bottom: 20px; line-height: 1.6; height: 72px; overflow: hidden;">
-                                    {{ Str::limit(strip_tags($service->ServicesText), 100) }}
-                                </p>
-                                <div class="blog-five__read-more" style="margin-top: auto;">
-                                    <a href="{{ route('coming-soon') }}" class="thm-btn" style="width: 100%; padding: 12px 25px; font-size: 14px; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff !important; background: #061738; transition: all 0.3s ease;">
-                                        Shop Now <span class="icon-arrow-right" style="font-size: 11px;"></span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                                <span class="fp-card__btn">Shop Now <i class="fa fa-arrow-right"></i></span>
+                            </span>
+                        </a>
                     </div>
                 @endforeach
             </div>
+            <style>
+                .featured-products__carousel .owl-stage { display: flex; margin: 0 auto; }
+                .featured-products__carousel .owl-item { display: flex; }
+                .featured-products__carousel .item { width: 100%; display: flex; padding: 6px 4px 22px; }
+                .fp-card { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid #eceff3; border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 10px 28px rgba(13, 33, 55, 0.07); transition: transform .35s ease, box-shadow .35s ease; }
+                .fp-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(13, 33, 55, 0.15); }
+                .fp-card__imgwrap { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #f3f5f8; }
+                .fp-card__imgwrap img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; transition: transform .6s ease; }
+                .fp-card:hover .fp-card__imgwrap img { transform: scale(1.06); }
+                .fp-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; gap: 10px; }
+                .fp-card__title { color: #0D2137; font-size: 21px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+                .fp-card__text { color: #667085; font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+                .fp-card__btn { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 10px; background: #0D2137; color: #fff; font-weight: 700; font-size: 14px; transition: background .3s ease; }
+                .fp-card:hover .fp-card__btn { background: #D4581A; }
+            </style>
 
             <!--<div class="row">-->
             <!--Blog Five Single Start-->
