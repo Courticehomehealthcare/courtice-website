@@ -90,7 +90,7 @@ Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'inde
 // ===== STATIC PAGES (CATCH-ALL) =====
 
 // Email Verification Route
-Route::get('/verify-email/{id}/{hash}', [AuthController::class, 'verifyEmail'])->name('verify.email');
+Route::get('/verify-email/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed', 'throttle:6,1'])->name('verify.email');
 Route::get('/{slug}', [PagesController::class, 'staticPage'])->name('static.page');
 
 // ===== 404 FALLBACK =====

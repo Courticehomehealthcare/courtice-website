@@ -76,8 +76,7 @@ class AuthController extends Controller
         
         $user->update(['email_verified_at' => now()]);
         
-        Auth::login($user);
-        return redirect('/')->with('success', 'Email verified successfully! Welcome to Courtice Home Healthcare.');
+        return redirect()->route('login')->with('success', 'Email verified successfully! Please log in.');
     }
     // Show Care Admin Login Page
     public function showCareLogin()

@@ -160,8 +160,8 @@
                                 required
                             >
                             <label class="form-check-label" for="terms">
-                                I agree to the <a href="/terms" target="_blank">Terms & Conditions</a> 
-                                and <a href="/privacy" target="_blank">Privacy Policy</a>
+                                I agree to the <a href="{{ route('static.page', 'terms-conditions') }}" target="_blank">Terms & Conditions</a> 
+                                and <a href="{{ route('static.page', 'privacy-policy') }}" target="_blank">Privacy Policy</a>
                                 <span class="text-danger">*</span>
                             </label>
                             @error('terms')
