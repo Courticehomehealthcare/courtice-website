@@ -71,7 +71,7 @@
                             <!-- Cart Icon -->
                             <div class="main-menu-three__cart">
                                 <a href="{{ route('cart') }}" class="cart-link">
-                                    <i class="icon-shopping-bag"></i>
+                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i><span class="sr-only visually-hidden">Cart</span>
                                     @php
                                         $cartCount = count(session()->get('cart', []));
                                     @endphp
@@ -127,6 +127,10 @@
     .main-menu-three__cart {
         position: relative;
     }
+
+    .cart-link .fa-shopping-cart { font-size: 24px; color: #0D2137; line-height: 1; }
+    .cart-link:hover .fa-shopping-cart { color: #D4581A; }
+    .cart-badge { top: -10px !important; right: -12px !important; }
 
     .cart-link {
         display: inline-block;
