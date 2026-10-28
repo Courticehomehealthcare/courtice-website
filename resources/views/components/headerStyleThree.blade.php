@@ -270,4 +270,12 @@
     @media (min-width: 1600px) {
         .main-menu-three__main-menu-box { display: flex; justify-content: center; }
     }
+
+    /* header-mobile v1 */
+    @media (max-width: 767px) {
+        .main-menu-three__wrapper-inner { display: flex; align-items: center; }
+        .main-menu-three__left { order: 0; }
+        .main-menu-three__right { order: 1; margin-left: auto; }
+        .main-menu-three__main-menu-box { order: 2; margin-left: 14px; }
+    }
 </style>
