@@ -407,7 +407,47 @@
                     }
                 }
 
-                /* About Carousel Navigation Styling */
+                /* About Us section - redesign */
+                .about-four__img-box {
+                    position: relative;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    box-shadow: 0 18px 40px rgba(13, 33, 55, 0.12);
+                }
+                .about-four__carousel.owl-carousel .owl-stage-outer {
+                    overflow: hidden;
+                    border-radius: 20px;
+                }
+                .about-four__carousel .about-four__img {
+                    padding-top: 0 !important;
+                    aspect-ratio: 5 / 6;
+                    overflow: hidden;
+                    border-radius: 0 !important;
+                }
+                .about-four__carousel .about-four__img img {
+                    width: 100% !important;
+                    height: 100% !important;
+                    object-fit: cover;
+                    display: block;
+                }
+                @media (max-width: 767px) {
+                    .about-four__carousel .about-four__img { aspect-ratio: 4 / 3; }
+                }
+                .abt-badge {
+                    position: absolute;
+                    left: 20px;
+                    bottom: 56px;
+                    z-index: 11;
+                    background: #D4581A;
+                    color: #fff;
+                    border-radius: 14px;
+                    padding: 12px 18px;
+                    line-height: 1.15;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+                }
+                .abt-badge strong { display: block; font-size: 26px; font-weight: 800; }
+                .abt-badge span { font-size: 13px; font-weight: 600; opacity: 0.95; }
+
                 .about-four__carousel.owl-carousel .owl-nav {
                     position: absolute;
                     top: 50%;
@@ -415,59 +455,120 @@
                     transform: translateY(-50%);
                     display: flex;
                     justify-content: space-between;
-                    padding: 0 20px;
+                    padding: 0 16px;
                     pointer-events: none;
                     z-index: 10;
                 }
-
                 .about-four__carousel.owl-carousel .owl-nav button {
-                    width: 48px;
-                    height: 48px;
+                    width: 46px;
+                    height: 46px;
                     background-color: #fff !important;
-                    color: #00bdd6 !important;
+                    color: #0D2137 !important;
                     border-radius: 50%;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     font-size: 16px;
-                    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
                     pointer-events: all;
                     transition: all 0.3s ease;
-                    opacity: 0.9;
                 }
-
                 .about-four__carousel.owl-carousel .owl-nav button:hover {
-                    background-color: #00bdd6 !important;
+                    background-color: #D4581A !important;
                     color: #fff !important;
-                    transform: scale(1.1);
-                    opacity: 1;
+                    transform: scale(1.08);
                 }
-
                 .about-four__carousel.owl-carousel .owl-dots {
                     position: absolute;
-                    bottom: 15px;
+                    bottom: 16px;
                     left: 50%;
                     transform: translateX(-50%);
                     display: flex;
                     gap: 10px;
                     z-index: 10;
                 }
-
                 .about-four__carousel.owl-carousel .owl-dots .owl-dot span {
-                    width: 12px;
-                    height: 12px;
-                    background: rgba(255, 255, 255, 0.5) !important;
+                    width: 10px;
+                    height: 10px;
+                    background: rgba(255, 255, 255, 0.55) !important;
                     border-radius: 50%;
                     display: block;
                     margin: 0 !important;
                     transition: all 0.3s ease;
-                    border: 1px solid rgba(255,255,255,0.3);
                 }
-
                 .about-four__carousel.owl-carousel .owl-dots .owl-dot.active span {
                     background: #fff !important;
-                    transform: scale(1.2);
-                    border-color: #fff;
+                    width: 26px;
+                    border-radius: 6px;
+                }
+
+                .abt-right .section-title__title {
+                    font-size: clamp(28px, 3.1vw, 42px) !important;
+                    line-height: 1.2 !important;
+                    margin-bottom: 0;
+                }
+                .abt-right .about-four__text {
+                    margin: 0 0 16px;
+                    line-height: 1.75;
+                }
+                .abt-points {
+                    list-style: none;
+                    padding: 0;
+                    margin: 26px 0 28px;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 14px 24px;
+                }
+                .abt-points li {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    font-weight: 600;
+                    color: #0D2137;
+                    font-size: 15px;
+                }
+                .abt-points li i {
+                    flex: 0 0 28px;
+                    width: 28px;
+                    height: 28px;
+                    border-radius: 50%;
+                    background: rgba(212, 88, 26, 0.12);
+                    color: #D4581A;
+                    font-size: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                @media (max-width: 575px) {
+                    .abt-points { grid-template-columns: 1fr; }
+                }
+                .abt-stat {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                    padding: 18px 22px;
+                    margin-bottom: 30px;
+                    background: #fff;
+                    border: 1px solid #eceff3;
+                    border-left: 5px solid #D4581A;
+                    border-radius: 14px;
+                    box-shadow: 0 10px 28px rgba(13, 33, 55, 0.06);
+                }
+                .abt-stat__num {
+                    font-size: 44px;
+                    font-weight: 800;
+                    line-height: 1;
+                    color: #0D2137;
+                }
+                .abt-stat__num .odometer { font-size: inherit; line-height: 1; }
+                .abt-stat__text small {
+                    display: block;
+                    font-size: 13px;
+                    color: #6b7785;
+                }
+                .abt-stat__text b {
+                    font-size: 18px;
+                    color: #0D2137;
                 }
 
                 /* Keep Featured dots consistent */
@@ -814,147 +915,76 @@
     <!--About Four Start -->
     <section class="about-four">
         <div class="container">
-            <div class="row">
+            <div class="row align-items-center">
                 <div class="col-xl-6">
                     <div class="about-four__left wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
                         <div class="about-four__img-box">
                             <div class="about-four__carousel owl-theme owl-carousel">
                                 @forelse($aboutCarousels as $carousel)
                                     <div class="item">
-                                        <div class="about-four__img" style="padding-top:100px">
+                                        <div class="about-four__img">
                                             <img src="{{ asset($carousel->image_url) }}" alt="{{ $carousel->title }}">
                                         </div>
                                     </div>
                                 @empty
                                     <div class="item">
-                                        <div class="about-four__img" style="padding-top:100px">
+                                        <div class="about-four__img">
                                             <img src="{{ asset("/assets/images/main.png") }}" alt="Courtice Home Health Care Storefront">
                                         </div>
                                     </div>
                                     <div class="item">
-                                        <div class="about-four__img" style="padding-top:100px">
+                                        <div class="about-four__img">
                                             <img src="{{ asset("/assets/images/aboutus_1.png") }}" alt="Our Services">
                                         </div>
                                     </div>
                                     <div class="item">
-                                        <div class="about-four__img" style="padding-top:100px">
+                                        <div class="about-four__img">
                                             <img src="{{ asset("/assets/images/aboutus_2.png") }}" alt="Our Team">
                                         </div>
                                     </div>
                                 @endforelse
                             </div>
-                            <!-- <div class="about-four__shape-1"></div>
-                            <div class="about-four__shape-2"></div>
-                            <div class="about-four__shape-3 float-bob-x"></div>
-                            <div class="about-four__shape-4 float-bob-y"></div>
-                            <div class="about-four__shape-5 float-bob-x"></div> -->
-                            <!-- <div class="about-four__success-ratio">
-                                                                                                    <div class="about-four__success-ratio-percent">
-                                                                                                        <h3 class="odometer" data-count="98">00</h3>
-                                                                                                        <span>%</span>
-                                                                                                    </div>
-                                                                                                    <p class="about-four__success-ratio-text">Success Ratio</p>
-                                                                                                </div> -->
+                            <div class="abt-badge">
+                                <strong>15+ Years</strong>
+                                <span>serving Courtice</span>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-xl-6">
-                    <div class="about-four__right">
+                    <div class="about-four__right abt-right">
                         <div class="section-title text-left sec-title-animation animation-style2">
                             <h6 class="section-title__tagline">About us</h6>
-                            <h3 class="section-title__title title-animation">At Courtice Home Health Care, we’ve proudly
+                            <h3 class="section-title__title title-animation">At Courtice Home Health Care, we&rsquo;ve proudly
                                 supported independent living in our community for 15+ years.
                             </h3>
                         </div>
 
                         <p class="about-four__text">
-
                             Our knowledgeable team works closely with you to understand your needs and recommend the right
-                            products —
-                            from mobility and accessibility solutions to essential daily-living supports.
+                            products &mdash; from mobility and accessibility solutions to essential daily-living supports.
                         </p>
 
                         <p class="about-four__text">
                             More than a store, we are your local care partner. Rooted in the community, we are committed to
-                            helping
-                            individuals and families live safely, comfortably, and with confidence at home.
+                            helping individuals and families live safely, comfortably, and with confidence at home.
                         </p>
 
-                        <div class="about-four__point-box">
-                            <ul class="list-unstyled about-four__point">
-                                <li>
-                                    <div class="icon">
-                                        <span class="icon-cheack"></span>
-                                    </div>
-                                    <div class="text">
-                                        <p>Mobility & Accessibility Solutions</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="icon">
-                                        <span class="icon-cheack"></span>
-                                    </div>
-                                    <div class="text">
-                                        <p>Home Safety Equipment</p>
-                                    </div>
-                                </li>
-                            </ul>
-                            <ul class="list-unstyled about-four__point about-four__point--two">
-                                <li>
-                                    <div class="icon">
-                                        <span class="icon-cheack"></span>
-                                    </div>
-                                    <div class="text">
-                                        <p>Daily Living Aids & Supports</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="icon">
-                                        <span class="icon-cheack"></span>
-                                    </div>
-                                    <div class="text">
-                                        <p>Personalized Product Guidance</p>
-                                    </div>
-                                </li>
-                            </ul>
+                        <ul class="abt-points">
+                            <li><i class="fa fa-check"></i> Mobility &amp; Accessibility Solutions</li>
+                            <li><i class="fa fa-check"></i> Daily Living Aids &amp; Supports</li>
+                            <li><i class="fa fa-check"></i> Home Safety Equipment</li>
+                            <li><i class="fa fa-check"></i> Personalized Product Guidance</li>
+                        </ul>
+
+                        <div class="abt-stat">
+                            <div class="abt-stat__num"><span class="odometer" data-count="500">00</span>+</div>
+                            <div class="abt-stat__text">
+                                <small>Trusted by over</small>
+                                <b>Communities Served</b>
+                            </div>
                         </div>
 
-                        <div class="about-four__trusted-patient-box">
-                            <p class="about-four__trusted-patient-text">Trusted By Over <span class="odometer"
-                                    data-count="500">00</span>+ <br> Communities Served
-                            </p>
-                            <!-- <ul class="list-unstyled about-four__trusted-patient-review-img-box">
-                                                                                                                                                            <li>
-                                                                                                                                                                <div class="about-four__trusted-patient-review-img">
-                                                                                                                                                                    <img src="{{ asset("/assets/images/resources/about-four-trusted-patient-img-1.jpg") }}"
-                                                                                                                                                                        alt="">
-                                                                                                                                                                </div>
-                                                                                                                                                            </li>
-                                                                                                                                                            <li>
-                                                                                                                                                                <div class="about-four__trusted-patient-img">
-                                                                                                                                                                    <img src="{{ asset("/assets/images/resources/about-four-trusted-patient-img-2.jpg") }}"
-                                                                                                                                                                        alt="">
-                                                                                                                                                                </div>
-                                                                                                                                                            </li>
-                                                                                                                                                            <li>
-                                                                                                                                                                <div class="about-four__trusted-patient-img">
-                                                                                                                                                                    <img src="{{ asset("/assets/images/resources/about-four-trusted-patient-img-3.jpg") }}"
-                                                                                                                                                                        alt="">
-                                                                                                                                                                </div>
-                                                                                                                                                            </li>
-                                                                                                                                                            <li>
-                                                                                                                                                                <div class="about-four__trusted-patient-img">
-                                                                                                                                                                    <img src="{{ asset("/assets/images/resources/about-four-trusted-patient-img-4.jpg") }}"
-                                                                                                                                                                        alt="">
-                                                                                                                                                                </div>
-                                                                                                                                                            </li>
-                                                                                                                                                            <li>
-                                                                                                                                                                <div class="about-four__trusted-patient-plus-box">
-                                                                                                                                                                    <p>+</p>
-                                                                                                                                                                </div>
-                                                                                                                                                            </li>
-                                                                                                                                                        </ul> -->
-                        </div>
                         <div class="about-four__btn-and-call-box">
                             <div class="about-four__btn-box">
                                 <a href="{{ url("about") }}" class="thm-btn">More About Us <span
