@@ -51,16 +51,16 @@ Route::get('wishlist', [PagesController::class, 'wishlist'])->name('wishlist');
 
 // ===== PUBLIC USER AUTH (ECOMMERCE) 🛒 =====
 Route::get('sign-up', [PagesController::class, 'sign_up'])->name('sign-up');
-Route::post('sign-up', [AuthController::class, 'register'])->name('sign-up.post');
+Route::post('sign-up', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('sign-up.post');
 
 Route::get('login', [PagesController::class, 'login'])->name('login');
-Route::post('login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
 
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 // ===== ADMIN/CARE AUTH (STAFF) 🔐 =====
 Route::get('care/login', [AuthController::class, 'showCareLogin'])->name('care.login');
-Route::post('care/login', [AuthController::class, 'careLogin'])->name('care.login.submit');
+Route::post('care/login', [AuthController::class, 'careLogin'])->middleware('throttle:5,1')->name('care.login.submit');
 
 // ===== BLOG =====
 Route::get('blog', [PagesController::class, 'blog'])->name('blog');
@@ -79,38 +79,6 @@ Route::post('careers/{id}/apply', [CareersController::class, 'apply'])->name('ca
 
 // ===== UTILITIES =====
 Route::post('/subscribe', [SubscriberController::class, 'subscribe'])->name('subscribe');
-
-Route::get('/link-storage', function () {
-    try {
-        \Illuminate\Support\Facades\Artisan::call('storage:link');
-        return "Storage link created successfully!";
-    } catch (\Exception $e) {
-        return "Error: " . $e->getMessage();
-    }
-});
-
-Route::get('/test-contact-email', function () {
-    $data = [
-        'first_name' => 'Test',
-        'last_name' => 'User',
-        'email' => 'test@courticehomehealthcare.com',
-        'phone' => '9057210004',
-        'subject' => 'Test Contact',
-        'message' => 'This is a test message.',
-    ];
-    try {
-        $mail = \Illuminate\Support\Facades\Mail::to('support@courticehomehealthcare.com');
-        if (env('MAIL_CC_ADDRESS')) {
-            $mail->cc(env('MAIL_CC_ADDRESS'));
-        }
-        $mail->send(new \App\Mail\ContactFormSubmitted($data));
-        \Illuminate\Support\Facades\Mail::to($data['email'])
-            ->send(new \App\Mail\ContactThankYou($data));
-        return "Test emails sent successfully!";
-    } catch (\Exception $e) {
-        return "Failed to send test emails: " . $e->getMessage();
-    }
-});
 
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
