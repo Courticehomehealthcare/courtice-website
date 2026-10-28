@@ -1011,52 +1011,44 @@
     <section class="team-four">
         <div class="container">
             <div class="section-title text-center sec-title-animation animation-style1">
-                <!--<h6 class="section-title__tagline">Our Doctors</h6>-->
                 <h3 class="section-title__title title-animation"> Our Services
                 </h3>
             </div>
             <div class="featured-services__carousel owl-theme owl-carousel">
                 @foreach ($featuredServices as $index => $service)
                     @php
-                        $animations = ['fadeInLeft', 'fadeInUp', 'fadeInRight'];
-                        $delays = ['100ms', '200ms', '300ms'];
-                        $animationClass = $animations[$index % 3];
-                        $animationDelay = $delays[$index % 3];
                         $detailSlug = !empty($service->servicesUrl)
                             ? $service->servicesUrl
                             : \Illuminate\Support\Str::slug($service->ServicesTitle);
+                        $detailUrl = route('services.details', $detailSlug);
                     @endphp
-                    <!--Team Four Single Start -->
-                    <div class="wow {{ $animationClass }}" data-wow-delay="{{ $animationDelay }}">
-                        <div class="team-four__single">
-                            <div class="team-four__img-box">
-                                <div class="team-four__img">
-                                    <img src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/own/wheelchair.jpg') }}"
-                                        alt="{{ $service->ServicesTitle }}" style="height:400px">
-                                </div>
-                                <div class="team-four__content">
-                                    <div class="team-four__title-box">
-                                        <h3 class="team-four__title"><a
-                                                href="{{ route('services.details', $detailSlug) }}">{{ $service->ServicesTitle }}</a>
-                                        </h3>
-                                        <!-- <p class="team-four__sub-title">Nursing Assistant</p> -->
-                                    </div>
-                                    <div class="team-four__arrow-and-social">
-                                        <div class="team-four__arrow">
-                                            <a href="{{ route('services.details', $detailSlug) }}"><span
-                                                    class="icon-arrow-right"></span></a>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="svc-item">
+                        <a class="svc-card" href="{{ $detailUrl }}" aria-label="{{ $service->ServicesTitle }}">
+                            <img class="svc-card__img"
+                                src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/own/wheelchair.jpg') }}"
+                                alt="{{ $service->ServicesTitle }}" loading="lazy">
+                            <span class="svc-card__shade"></span>
+                            <span class="svc-card__bar">
+                                <span class="svc-card__title">{{ $service->ServicesTitle }}</span>
+                                <span class="svc-card__arrow"><i class="fa fa-arrow-right"></i></span>
+                            </span>
+                        </a>
                     </div>
-                    <!--Team Four Single End -->
                 @endforeach
             </div>
         </div>
     </section>
+    <style>
+        .svc-card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #e9edf2; box-shadow: 0 12px 30px rgba(13, 33, 55, 0.10); text-decoration: none; transition: transform .35s ease, box-shadow .35s ease; }
+        .svc-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(13, 33, 55, 0.18); }
+        .svc-card__img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; transition: transform .6s ease; }
+        .svc-card:hover .svc-card__img { transform: scale(1.06); }
+        .svc-card__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 23, 56, 0.88) 0%, rgba(6, 23, 56, 0.35) 38%, rgba(6, 23, 56, 0) 62%); }
+        .svc-card__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 22px 24px; }
+        .svc-card__title { color: #fff; font-size: 21px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .svc-card__arrow { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0D2137; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: background .3s ease, color .3s ease, transform .3s ease; }
+        .svc-card:hover .svc-card__arrow { background: #D4581A; color: #fff; transform: translateX(3px); }
+    </style>
     <!--Team Four End -->
 
     <!--Counter Three Start -->
