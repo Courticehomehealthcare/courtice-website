@@ -4,7 +4,7 @@
 <section class="sign-up-section">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
+            <div class="col-md-10 col-lg-8" style="max-width: 900px;">
                 <div class="sign-up-wrapper">
                     <h2 class="sign-up-title">Create Your Account</h2>
                     <p class="sign-up-subtitle">Join us to start purchasing quality home healthcare products</p>
@@ -92,6 +92,16 @@
                             @enderror
                         </div>
 
+                        <style>
+    #province { display: block !important; height: 50px; padding: 0 15px; border-radius: 10px; border: 1px solid #ddd; background-color: #fff; width: 100%; }
+    #province + .nice-select { display: none !important; }
+</style>
+<style>
+    .sign-up-page .page-header { padding: 60px 0 50px; }
+    .sign-up-page .page-header__inner h3 { margin-bottom: 12px; }
+    .sign-up-page .thm-breadcrumb { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: center; gap: 10px; }
+    .sign-up-page .thm-breadcrumb li { display: inline-flex; align-items: center; }
+</style>
                         <!-- Address -->
                         @php
                             $provinces = ['ON'=>'Ontario','AB'=>'Alberta','BC'=>'British Columbia','MB'=>'Manitoba','NB'=>'New Brunswick','NL'=>'Newfoundland and Labrador','NS'=>'Nova Scotia','PE'=>'Prince Edward Island','QC'=>'Quebec','SK'=>'Saskatchewan','NT'=>'Northwest Territories','NU'=>'Nunavut','YT'=>'Yukon'];
@@ -113,7 +123,7 @@
                             </div>
                             <div class="col-md-6 form-group mb-3">
                                 <label for="province" class="form-label">Province <span class="text-danger">*</span></label>
-                                <select class="form-control @error('state') is-invalid @enderror" id="province" name="state" autocomplete="address-level1" required>
+                                <select class="form-control no-nice-select @error('state') is-invalid @enderror" id="province" name="state" autocomplete="address-level1" required>
                                     <option value="">Select province</option>
                                     @foreach($provinces as $code => $name)
                                         <option value="{{ $code }}" {{ old('state') === $code ? 'selected' : '' }}>{{ $name }}</option>
