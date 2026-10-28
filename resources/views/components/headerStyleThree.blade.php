@@ -265,4 +265,9 @@
         .main-menu-three__auth-buttons { display: none !important; }
         .main-menu-three__logo img { max-width: 210px !important; height: auto !important; }
     }
+
+    /* header-center v1 */
+    @media (min-width: 1600px) {
+        .main-menu-three__main-menu-box { display: flex; justify-content: center; }
+    }
 </style>
