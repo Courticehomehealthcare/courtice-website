@@ -53,7 +53,9 @@ class AuthController extends Controller
         ]);
         // Send verification email
         $user->notify(new VerifyEmailNotification($user));
-        return redirect()->route('login')->with('success', 'Registration successful! Please check your email to verify your account.');
+        Auth::login($user);
+        $request->session()->regenerate();
+        return redirect('products')->with('success', 'Welcome! Your account is ready. Please check your email to verify it.');
     }
     // Verify email
     public function verifyEmail(Request $request)
