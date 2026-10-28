@@ -234,7 +234,13 @@
 
 <section class="shop-container">
     <div class="container">
-        
+        @if(session('success'))
+            <div class="alert alert-success flash-banner mb-4" style="border-radius: 10px;">{{ session('success') }}</div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-danger flash-banner mb-4" style="border-radius: 10px;">{{ session('error') }}</div>
+        @endif
+
         @if($is_root)
             <div class="shop-header">
                 <h2>Shop by Category</h2>
