@@ -1337,7 +1337,7 @@
     <!--</section>-->
     <!--Video One End -->
 
-    <!--Testimonial Four Start -->
+{{-- HIDDEN until real testimonials:     <!--Testimonial Four Start -->
     <section class="testimonial-four">
         <div class="container">
             <div class="section-title text-center sec-title-animation animation-style1">
@@ -1403,7 +1403,53 @@
             </div>
         </div>
     </section>
-    <!--Testimonial Four End -->
+    <!--Testimonial Four End --> --}}
+
+    {{-- Google reviews (stays empty until the Trustindex code is pasted into components/google-reviews.blade.php) --}}
+    @include('components.google-reviews')
+
+    <!--Visit Us Start -->
+    <section class="visit-us">
+        <div class="container">
+            <div class="section-title text-center sec-title-animation animation-style1">
+                <h6 class="section-title__tagline">Find Us</h6>
+                <h3 class="section-title__title title-animation">Visit Our Courtice Store</h3>
+            </div>
+            <div class="visit-us__grid">
+                <div class="visit-us__map">
+                    <iframe title="Courtice Home Health Care on Google Maps"
+                        src="https://www.google.com/maps?q=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6&amp;output=embed"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+                <div class="visit-us__card">
+                    <h4>Courtice Home Health Care</h4>
+                    <ul class="visit-us__list">
+                        <li><i class="fa fa-map-marker-alt"></i><span>1423 King St E Unit 5,<br>Courtice, ON L1E 2J6</span></li>
+                        <li><i class="fa fa-phone"></i><span><a href="tel:+19057210004">(905) 721-0004</a></span></li>
+                        <li><i class="fa fa-envelope"></i><span><a href="mailto:info@courticehomehealthcare.com">info@courticehomehealthcare.com</a></span></li>
+                        <li><i class="fa fa-clock"></i><span>Mon&ndash;Fri: 9 am &ndash; 5 pm<br>Saturday: 11 am &ndash; 2 pm<br>Sunday: Closed</span></li>
+                    </ul>
+                    <a class="thm-btn visit-us__btn" target="_blank" rel="noopener"
+                        href="https://www.google.com/maps/dir/?api=1&amp;destination=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6">Get Directions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .visit-us { padding: 70px 0 80px; }
+        .visit-us__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; margin-top: 30px; align-items: stretch; }
+        .visit-us__map { border-radius: 20px; overflow: hidden; box-shadow: 0 14px 34px rgba(13, 33, 55, 0.10); min-height: 380px; }
+        .visit-us__map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+        .visit-us__card { background: #fff; border: 1px solid #eceff3; border-radius: 20px; padding: 32px; box-shadow: 0 14px 34px rgba(13, 33, 55, 0.06); display: flex; flex-direction: column; }
+        .visit-us__card h4 { color: #0D2137; font-weight: 700; margin: 0 0 18px; font-size: 24px; }
+        .visit-us__list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; }
+        .visit-us__list li { display: flex; gap: 14px; align-items: flex-start; color: #4a5565; line-height: 1.5; }
+        .visit-us__list i { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: rgba(212, 88, 26, 0.12); color: #D4581A; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        .visit-us__list a { color: #0D2137; font-weight: 600; text-decoration: none; }
+        .visit-us__btn { margin-top: auto; text-align: center; justify-content: center; }
+        @media (max-width: 991px) { .visit-us__grid { grid-template-columns: 1fr; } }
+    </style>
+    <!--Visit Us End -->
 
     <!--Before And After Start-->
     <!--<section class="before-and-after">-->
