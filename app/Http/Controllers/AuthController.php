@@ -99,7 +99,46 @@ class AuthController extends Controller
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
     }
-    // Logout
+    // Show forgot password form
+    public function showForgotPassword()
+    {
+        return view('pages.forgot-password');
+    }
+    // Email a password reset link (same response whether or not the email exists)
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+        \Illuminate\Support\Facades\Password::sendResetLink($request->only('email'));
+        return back()->with('status', 'If an account exists for that email, a password reset link has been sent. Please check your inbox.');
+    }
+    // Show the set-new-password form
+    public function showResetForm(Request $request, $token)
+    {
+        return view('pages.reset-password', ['token' => $token, 'email' => $request->query('email')]);
+    }
+    // Save the new password
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+        $status = \Illuminate\Support\Facades\Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, $password) {
+                $user->forceFill(['password' => $password])
+                     ->setRememberToken(\Illuminate\Support\Str::random(60));
+                $user->save();
+                event(new \Illuminate\Auth\Events\PasswordReset($user));
+            }
+        );
+        if ($status === \Illuminate\Support\Facades\Password::PASSWORD_RESET) {
+            return redirect()->route('login')->with('success', 'Your password has been reset. Please log in.');
+        }
+        return back()->withInput($request->only('email'))->withErrors(['email' => 'This reset link is invalid or has expired. Please request a new one.']);
+    }
+        // Logout
     public function logout(Request $request)
     {
         Auth::logout();

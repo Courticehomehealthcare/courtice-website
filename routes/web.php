@@ -55,6 +55,11 @@ Route::post('sign-up', [AuthController::class, 'register'])->middleware('throttl
 
 Route::get('login', [PagesController::class, 'login'])->name('login');
 Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
+// Password reset
+Route::get('forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::post('forgot-password', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+Route::get('reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
+Route::post('reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('password.update');
 
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
