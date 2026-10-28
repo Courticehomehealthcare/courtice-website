@@ -38,8 +38,12 @@ class AuthController extends Controller
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'phone' => 'required|string|max:20',
-            'address' => 'nullable|string|max:255',
+            'phone' => ['required', 'string', 'regex:/^\+[1-9]\d{6,14}$/'],
+            'address' => 'required|string|max:255',
+            'city' => 'required|string|max:100',
+            'state' => 'required|in:ON,AB,BC,MB,NB,NL,NS,PE,QC,SK,NT,NU,YT',
+            'zipcode' => ['required', 'regex:/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/'],
+            'terms' => 'accepted',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required|string|min:8',
         ]);
@@ -53,6 +57,9 @@ class AuthController extends Controller
             'email' => $request->email,
             'phone' => $request->phone,
             'address' => $request->address,
+            'city' => $request->city,
+            'state' => $request->state,
+            'zipcode' => strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $request->zipcode), 0, 3) . ' ' . substr(preg_replace('/[^A-Za-z0-9]/', '', $request->zipcode), 3, 3)),
             'password' => bcrypt($request->password),
         ]);
         // Send verification email

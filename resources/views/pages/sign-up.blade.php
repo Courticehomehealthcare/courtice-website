@@ -92,6 +92,45 @@
                             @enderror
                         </div>
 
+                        <!-- Address -->
+                        @php
+                            $provinces = ['ON'=>'Ontario','AB'=>'Alberta','BC'=>'British Columbia','MB'=>'Manitoba','NB'=>'New Brunswick','NL'=>'Newfoundland and Labrador','NS'=>'Nova Scotia','PE'=>'Prince Edward Island','QC'=>'Quebec','SK'=>'Saskatchewan','NT'=>'Northwest Territories','NU'=>'Nunavut','YT'=>'Yukon'];
+                        @endphp
+                        <div class="form-group mb-3">
+                            <label for="address" class="form-label">Street Address <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('address') is-invalid @enderror" id="address" name="address" value="{{ old('address') }}" placeholder="123 King St E" maxlength="255" autocomplete="address-line1" required>
+                            @error('address')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city" value="{{ old('city') }}" placeholder="Courtice" maxlength="100" autocomplete="address-level2" required>
+                                @error('city')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label for="province" class="form-label">Province <span class="text-danger">*</span></label>
+                                <select class="form-control @error('state') is-invalid @enderror" id="province" name="state" autocomplete="address-level1" required>
+                                    <option value="">Select province</option>
+                                    @foreach($provinces as $code => $name)
+                                        <option value="{{ $code }}" {{ old('state') === $code ? 'selected' : '' }}>{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('state')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="zipcode" class="form-label">Postal Code <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('zipcode') is-invalid @enderror" id="zipcode" name="zipcode" value="{{ old('zipcode') }}" placeholder="L1E 2J6" maxlength="7" pattern="[A-Za-z]\d[A-Za-z][ \-]?\d[A-Za-z]\d" title="Canadian postal code, for example L1E 2J6" style="text-transform: uppercase;" autocomplete="postal-code" required>
+                            @error('zipcode')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
                         <!-- Password -->
                         <div class="form-group mb-3">
                             <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
@@ -535,6 +574,33 @@
         submitBtn.disabled = true;
         btnText.textContent = 'Creating Account...';
         btnLoader.classList.remove('d-none');
+    });
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.8/build/css/intlTelInput.css">
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.8/build/js/intlTelInput.min.js"></script>
+<style>
+    .iti { width: 100%; display: block; }
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var phoneInput = document.getElementById('phone');
+        var signupForm = document.getElementById('signupForm');
+        if (!phoneInput || !signupForm || !window.intlTelInput) return;
+        var iti = window.intlTelInput(phoneInput, {
+            initialCountry: 'ca',
+            preferredCountries: ['ca', 'us'],
+            separateDialCode: true,
+            utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.8/build/js/utils.js'
+        });
+        signupForm.addEventListener('submit', function () {
+            var number = iti.getNumber();
+            if (!number) {
+                var d = iti.getSelectedCountryData();
+                var digits = phoneInput.value.replace(/\D/g, '');
+                number = digits ? '+' + d.dialCode + digits : '';
+            }
+            phoneInput.value = number;
+        });
     });
 </script>
 @endsection
