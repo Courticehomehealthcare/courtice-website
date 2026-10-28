@@ -1217,6 +1217,21 @@
         </div>
     </section>
     <!--Faq Three End -->
+    <style>
+        /* FAQ: number column + room for the arrow */
+        .faq-three .accrodion-title { display: grid !important; grid-template-columns: 46px 1fr; column-gap: 10px; align-items: center; padding-right: 78px !important; }
+        .faq-three .faq-three-accrodion__count { position: static !important; width: auto !important; margin: 0 !important; transform: none !important; }
+        .faq-three .faq-three-accrodion__count::before { position: static !important; display: block; }
+        .faq-three .accrodion-title h4 { position: static !important; margin: 0 !important; padding: 0 !important; min-width: 0; font-size: clamp(16px, 2vw, 20px); line-height: 1.35; }
+        /* Phone + email as two separate solid cards */
+        .faq-three__contact-info { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+        .faq-three__contact-info-list { display: grid !important; gap: 14px; margin: 0; }
+        .faq-three__contact-info-list > li { background: #fff; border: 1px solid #eceff3; border-radius: 14px; padding: 16px 20px !important; margin: 0 !important; box-shadow: 0 10px 26px rgba(13, 33, 55, 0.12); }
+        .faq-three__contact-info-number p, .faq-three__contact-info-number a { overflow-wrap: anywhere; }
+        @media (max-width: 767px) {
+            .faq-three__contact-info { position: static !important; margin-top: 16px; width: 100%; }
+        }
+    </style>
 
 
     <!--Brand Two Start -->

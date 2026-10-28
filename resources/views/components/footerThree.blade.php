@@ -73,7 +73,7 @@
                     </div>
                     <div class="col-xl-2 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
                         <div class="footer-widget-three__page-link">
-                            <h4 class="footer-widget-three__title">Page</h4>
+                            <h4 class="footer-widget-three__title">Quick Links</h4>
                             <ul class="footer-widget-three__services-link-list list-unstyled">
                                 <li>
                                     <a href="{{ url("/") }}"><i class="fas fa-angle-double-right"
@@ -84,8 +84,8 @@
                                             style="font-size: 15px; margin-right: 5px; color: white;"></i>About</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('collections') }}"><i class="fas fa-angle-double-right"
-                                            style="font-size: 15px; margin-right: 5px; color: white;"></i>Shop</a>
+                                    <a href="{{ route('coming-soon') }}"><i class="fas fa-angle-double-right"
+                                            style="font-size: 15px; margin-right: 5px; color: white;"></i>Products</a>
                                 </li>
                                 <li>
                                     <a href="{{ url("blog") }}"><i class="fas fa-angle-double-right"
@@ -175,6 +175,12 @@
     </div>
 </footer>
 <!--Site Footer Three End-->
+<style>
+    /* Footer logo: show it whole, on a white card */
+    .site-footer-three__logo-and-social .footer-widget-three__logo { display: inline-block; padding: 12px 20px; }
+    .site-footer-three__logo-and-social .footer-widget-three__logo img { display: block; width: auto !important; max-width: 260px !important; height: auto !important; }
+    @media (max-width: 575px) { .site-footer-three__logo-and-social .footer-widget-three__logo img { max-width: 220px !important; } }
+</style>
 </div><!-- /.page-wrapper -->
 
 @push('scripts')
