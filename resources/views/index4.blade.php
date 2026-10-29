@@ -252,8 +252,8 @@
                 <div class="col-xl-6">
                     <div class="banner-two__left sec-title-animation animation-style2">
                        
-                        <h2 class="banner-two__title title-animation">Better Home Care <span>Starts With the Right
-                                Products</span> </h2>
+                        <h1 class="banner-two__title title-animation">Better Home Care <span>Starts With the Right
+                                Products</span> </h1>
                         <p class="banner-two__text">Find mobility aids, incontinence supplies, home safety equipment,
                             compression, braces, and daily living essentials — with expert guidance from real people you can
                             call or visit today. </p>
@@ -270,7 +270,7 @@
                             @forelse($carousels as $carousel)
                                 <div class="item">
                                     <div class="banner-two__img" style="background-image: url('{{ asset($carousel->image_url) }}');">
-                                        <img src="{{ asset($carousel->image_url) }}" alt="{{ $carousel->title }}" width="650" height="650">
+                                        <img src="{{ asset($carousel->image_url) }}" alt="{{ mb_strlen(trim($carousel->title ?? '')) >= 10 ? $carousel->title : 'Courtice Home Health Care - medical equipment rentals and mobility store' }}" width="650" height="650">
                                     </div>
                                 </div>
                             @empty
@@ -930,7 +930,7 @@
                                 @forelse($aboutCarousels as $carousel)
                                     <div class="item">
                                         <div class="about-four__img">
-                                            <img src="{{ asset($carousel->image_url) }}" alt="{{ $carousel->title }}">
+                                            <img src="{{ asset($carousel->image_url) }}" alt="{{ mb_strlen(trim($carousel->title ?? '')) >= 10 ? $carousel->title : 'Courtice Home Health Care - medical equipment rentals and mobility store' }}">
                                         </div>
                                     </div>
                                 @empty
