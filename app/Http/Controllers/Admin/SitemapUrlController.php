@@ -63,83 +63,94 @@ class SitemapUrlController extends Controller
 
     public function sync()
     {
-        // 1. Static Core Pages
-        $statics = [
-            '/' => ['priority' => 1.0, 'freq' => 'daily'],
-            '/about' => ['priority' => 0.8, 'freq' => 'monthly'],
-            '/services' => ['priority' => 0.9, 'freq' => 'weekly'],
-            '/products' => ['priority' => 0.9, 'freq' => 'daily'],
-            '/blog' => ['priority' => 0.8, 'freq' => 'weekly'],
-            '/contact' => ['priority' => 0.7, 'freq' => 'monthly'],
-        ];
+        $added = 0;
+        $switchedOff = 0;
 
+        // Create or refresh one sitemap row. A page that exists is switched ON.
+        $upsert = function (string $url, $priority, string $freq, string $source, $lastmod = null) use (&$added) {
+            $row = SitemapUrl::firstOrNew(['url' => $url]);
+            if (!$row->exists) {
+                $added++;
+                $row->lastmod = $lastmod ?: now();
+            } elseif ($lastmod) {
+                $row->lastmod = $lastmod;
+            }
+            $row->priority = $priority;
+            $row->changefreq = $freq;
+            $row->source = $source;
+            $row->is_active = true;
+            $row->save();
+        };
+
+        // Switch OFF rows of one source whose page no longer exists (nothing is deleted).
+        $prune = function (string $source, array $validUrls) use (&$switchedOff) {
+            $switchedOff += SitemapUrl::where('source', $source)
+                ->where('is_active', true)
+                ->whereNotIn('url', $validUrls)
+                ->update(['is_active' => false]);
+        };
+
+        // 1. Static core pages ("/products" is left out until the shop launches - robots.txt blocks it)
+        $statics = [
+            '/' => [1.0, 'daily'],
+            '/about' => [0.8, 'monthly'],
+            '/services' => [0.9, 'weekly'],
+            '/blog' => [0.8, 'weekly'],
+            '/contact' => [0.7, 'monthly'],
+        ];
         foreach ($statics as $url => $data) {
-            SitemapUrl::updateOrCreate(['url' => $url], [
-                'priority' => $data['priority'],
-                'changefreq' => $data['freq'],
-                'source' => 'static',
-                'lastmod' => now()
-            ]);
+            $upsert($url, $data[0], $data[1], 'static');
         }
 
-        // 2. Services
-        foreach (Service::all() as $item) {
+        // 2. Services - same rule as the public page route: active, category services or productrentals
+        $validServices = [];
+        foreach (Service::where('status', 1)->whereIn('pagecategory', ['services', 'productrentals'])->get() as $item) {
             if ($item->servicesUrl) {
-                SitemapUrl::updateOrCreate(['url' => '/services/' . $item->servicesUrl], [
-                    'priority' => 0.8,
-                    'changefreq' => 'weekly',
-                    'source' => 'service',
-                    'lastmod' => $item->updated_at
-                ]);
+                $url = '/services/' . $item->servicesUrl;
+                $validServices[] = $url;
+                $upsert($url, 0.8, 'weekly', 'service', $item->updated_at);
             }
         }
+        $prune('service', $validServices);
 
         // 3. Blogs
+        $validBlogs = [];
         foreach (Blog::where('visible', 1)->get() as $item) {
             if ($item->blogurl) {
-                SitemapUrl::updateOrCreate(['url' => '/blog/' . $item->blogurl], [
-                    'priority' => 0.7,
-                    'changefreq' => 'weekly',
-                    'source' => 'blog',
-                    'lastmod' => $item->updated_at
-                ]);
+                $url = '/blog/' . $item->blogurl;
+                $validBlogs[] = $url;
+                $upsert($url, 0.7, 'weekly', 'blog', $item->updated_at);
             }
         }
+        $prune('blog', $validBlogs);
 
-        // 4. Categories
+        // 4. Static pages (policies etc.)
+        $validStatic = [];
+        foreach (StaticPage::where('is_active', true)->get() as $item) {
+            $url = '/' . $item->slug;
+            $validStatic[] = $url;
+            $upsert($url, 0.5, 'yearly', 'static_page', $item->updated_at);
+        }
+        $prune('static_page', $validStatic);
+
+        // 5. Shop categories and products: OFF until the online shop launches.
+        //    When it launches: remove "Disallow: /products" from robots.txt and restore the two loops below.
+        $prune('category', []);
+        $prune('product', []);
+        /*
         foreach (Category::where('status', 1)->get() as $item) {
             if ($item->slug) {
-                SitemapUrl::updateOrCreate(['url' => '/products/' . $item->slug], [
-                    'priority' => 0.8,
-                    'changefreq' => 'monthly',
-                    'source' => 'category',
-                    'lastmod' => $item->updated_at
-                ]);
+                $upsert('/products/' . $item->slug, 0.8, 'monthly', 'category', $item->updated_at);
             }
         }
-
-        // 5. Products
         foreach (Product::where('status', 1)->get() as $item) {
             if ($item->slug) {
-                SitemapUrl::updateOrCreate(['url' => '/product-details/' . $item->slug], [
-                    'priority' => 0.8,
-                    'changefreq' => 'weekly',
-                    'source' => 'product',
-                    'lastmod' => $item->updated_at
-                ]);
+                $upsert('/product-details/' . $item->slug, 0.8, 'weekly', 'product', $item->updated_at);
             }
         }
+        */
 
-        // 6. Static Pages
-        foreach (StaticPage::where('is_active', true)->get() as $item) {
-            SitemapUrl::updateOrCreate(['url' => '/' . $item->slug], [
-                'priority' => 0.5,
-                'changefreq' => 'yearly',
-                'source' => 'static_page',
-                'lastmod' => $item->updated_at
-            ]);
-        }
-
-        return redirect()->route('care.sitemap-urls.index')->with('success', 'Sitemap URLs synced from database.');
+        return redirect()->route('care.sitemap-urls.index')
+            ->with('success', "Sitemap synced. {$added} new page(s) added, {$switchedOff} dead page(s) switched off.");
     }
 }
