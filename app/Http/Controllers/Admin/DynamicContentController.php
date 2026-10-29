@@ -22,7 +22,7 @@ class DynamicContentController extends Controller
     }
     public function index()
     {
-        $content = DynamicContent::all();
+        $content = DynamicContent::paginate(15);
         return view('admin.dynamiccontent.index', compact('content'));
     }
 
