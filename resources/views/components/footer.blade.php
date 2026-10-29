@@ -59,8 +59,7 @@
                                     </div>
                                     <div class="footer-widget__contact-content">
                                         <span>Email</span>
-                                        <p class="footer-widget__contact-text"><a href="{{ url(" mailto:abcd@gmail.com")
-                                                }}">abcd@gmail.com</a></p>
+                                        <p class="footer-widget__contact-text"><a href="mailto:info@courticehomehealthcare.com">info@courticehomehealthcare.com</a></p>
                                     </div>
                                 </li>
                             </ul>

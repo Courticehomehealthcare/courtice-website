@@ -9,8 +9,7 @@
                                 <i class="icon-envolope"></i>
                             </div>
                             <div class="text">
-                                <p><a href="{{ url(" mailto:info@courticehomehealthcare.com")
-                                        }}">info@courticehomehealthcare.com</a></p>
+                                <p><a href="mailto:info@courticehomehealthcare.com">info@courticehomehealthcare.com</a></p>
                             </div>
                         </li>
                         <li>
