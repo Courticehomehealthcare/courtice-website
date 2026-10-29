@@ -104,6 +104,7 @@
         "postalCode": "L1E 2J6",
         "addressCountry": "CA"
       },
+      "geo": { "@type": "GeoCoordinates", "latitude": 43.907048, "longitude": -78.808999 },
       "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "14:00"}
