@@ -53,7 +53,7 @@
     .page-header__inner {
         padding: 150px 0 100px;
     }
-    .page-header__inner h3 {
+    .page-header__inner h3,.page-header__inner h1 {
         font-size: 32px;
     }
 }
@@ -68,7 +68,7 @@
         padding: 80px 0 60px;
         width: 100%;
     }
-    .page-header__inner h3 {
+    .page-header__inner h3,.page-header__inner h1 {
         font-size: 26px;
     }
     .page-header__bg {
@@ -76,7 +76,7 @@
     }
 }
 
-.page-header__inner h3 {
+.page-header__inner h3,.page-header__inner h1 {
     font-size: 40px;
     color: var(--careon-black);
     line-height: 40px;

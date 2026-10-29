@@ -48,7 +48,7 @@
                                     <p>{{ $blog->category ?? 'Category' }}</p>
                                 </li>
                             </ul>
-                            <h3 class="blog-details__title">{{ $blog->name }}</h3>
+                            <h1 class="blog-details__title">{{ $blog->name }}</h1>
                             <div class="blog-details__text-1">
                                 {!! $blog->description !!}
                             </div>

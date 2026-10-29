@@ -13,7 +13,7 @@
         </div>
         <div class="container">
             <div class="page-header__inner">
-                <h3>{{ $page->title }}</h3>
+                <h1>{{ $page->title }}</h1>
                 <div class="thm-breadcrumb__inner">
                     <ul class="thm-breadcrumb list-unstyled">
                         <li><a href="{{ url('/') }}">Home</a></li>

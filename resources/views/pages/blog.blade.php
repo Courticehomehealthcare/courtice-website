@@ -20,6 +20,7 @@
     <!--Blog Page Start-->
     <section class="blog-page">
         <div class="container">
+            <div class="section-title text-center blog-page-heading" style="margin-bottom: 40px;"><h1 class="section-title__title" style="font-size: 40px;">Home Health Care &amp; Mobility Guides</h1><p class="section-title__text">Practical advice on mobility aids, home safety, recovery equipment and ADP funding from the Courtice Home Health Care team.</p></div>
             <div class="row">
                 @foreach($blogs as $index => $blog)
                     @php
