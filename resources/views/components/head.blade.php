@@ -88,9 +88,14 @@
     {
       "@context": "https://schema.org",
       "@type": "MedicalBusiness",
-      "name": "Courtice Home Healthcare",
+      "@id": "https://courticehomehealthcare.com/#business",
+      "name": "Courtice Home Health Care",
+      "description": "Locally owned medical supply store and medical equipment rental provider in Courtice, Ontario, serving Oshawa, Bowmanville, Whitby and Durham Region.",
       "url": "https://courticehomehealthcare.com/",
       "telephone": "+1-905-721-0004",
+      "email": "info@courticehomehealthcare.com",
+      "logo": "https://courticehomehealthcare.com/assets/images/logo.png",
+      "image": "https://courticehomehealthcare.com/assets/images/logo.png",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "1423 King St E Unit 5",
@@ -103,7 +108,19 @@
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "14:00"}
       ],
-      "areaServed": ["Courtice","Oshawa","Whitby","Clarington","Durham Region"]
+      "areaServed": [
+        { "@type": "City", "name": "Courtice" },
+        { "@type": "City", "name": "Oshawa" },
+        { "@type": "City", "name": "Whitby" },
+        { "@type": "City", "name": "Bowmanville" },
+        { "@type": "City", "name": "Clarington" },
+        { "@type": "AdministrativeArea", "name": "Durham Region" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/104426171/",
+        "https://www.instagram.com/courticehomehealth/",
+        "https://www.facebook.com/people/Courtice-Home-Healthcare/61584184130970/"
+      ]
     }
     </script>
 </head>
