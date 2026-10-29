@@ -1,10 +1,10 @@
 User-agent: *
 Disallow: /admin
+Disallow: /care
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /api/
-Disallow: /products
 Allow: /
 
 Sitemap: https://courticehomehealthcare.com/sitemap.xml

@@ -22,16 +22,38 @@ Route::get('pricing', [PagesController::class, 'pricing'])->name('pricing');
 Route::get('appoinment', [PagesController::class, 'appoinment'])->name('appoinment');
 Route::get('faq', [PagesController::class, 'faq'])->name('faq');
 Route::get('services', [PagesController::class, 'services'])->name('services');
+// ===== LEGACY URL CLEANUP (SEO) =====
+// Old WordPress pages / retired pages -> closest live page (301). Must stay ABOVE services/{slug}.
+Route::redirect('about-us', '/about', 301);
+Route::redirect('contact-us', '/contact', 301);
+Route::redirect('terms', '/terms-conditions', 301);
+Route::redirect('privacy', '/privacy-policy', 301);
+Route::redirect('get-financing-for-your-assistive-home-care-equipment', '/blog/assistive-devices-program-adp-ontario-how-to-apply', 301);
+Route::redirect('bathroom-shower-safety-tips-for-seniors-and-carers', '/blog/home-safety-checklist-seniors-10-modifications', 301);
+Route::redirect('services/mobility-aids', '/services/walker-rollator-rentals', 301);
+Route::redirect('services/bath-safety', '/services/online-shopping', 301);
+Route::redirect('services/home-safety', '/services/online-shopping', 301);
+Route::redirect('services/incontinence', '/services/online-shopping', 301);
+Route::redirect('services/scrubs-and-personal-care', '/services/online-shopping', 301);
+Route::redirect('services/online-in-store-shipping-options', '/services/online-shopping', 301);
+Route::redirect('services/compression-and-bracing', '/services/in-store-shopping-expert-consultations', 301);
+Route::redirect('services/compression-services', '/services/in-store-shopping-expert-consultations', 301);
+Route::redirect('services/professional-fittings-for-braces-supports', '/services/in-store-shopping-expert-consultations', 301);
+
+// Old WordPress shop / feeds / wp-* paths: gone for good (410 tells Google to drop them quickly).
+Route::any('{legacy}', function () {
+    return response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><h1>This page has been removed</h1><p><a href="/">Back to Courtice Home Health Care</a></p>', 410);
+})->where('legacy', '(product|product-category|wp-json|wp-includes|wp-content|comments|feed|wp-[a-z\-]+\.php)(/.*)?');
+
 Route::get('services/{slug}', [PagesController::class, 'service_details'])->where('slug', '.*')->name('services.details');
 Route::get('service-carousel', [PagesController::class, 'service_carousel'])->name('service-carousel');
 
-Route::redirect('vitality-health-solutions', '/services/vitality-health-solutions', 301);
-Route::redirect('wellSpring-wellness-center', '/services/wellSpring-wellness-center', 301);
-Route::redirect('harmony-family-health-medical', '/services/harmony-family-health-medical', 301);
-Route::redirect('evergreen-medical-center', '/services/evergreen-medical-center', 301);
-Route::redirect('pure-life-health-services', '/services/pure-life-health-services', 301);
 
 Route::get('coming-soon', [PagesController::class, 'coming_soon'])->name('coming-soon');
+
+// SHOP-LAUNCH: delete these two redirects (and re-add the category/product sync + remove robots "Disallow: /products" handling) when the shop goes live.
+Route::redirect('products', '/services/online-shopping', 301);
+Route::get('products/{slug}', function () { return redirect('/services/online-shopping', 301); });
 
 // ===== PRODUCTS =====
 Route::get('/products', [PagesController::class, 'collections'])->name('collections');
