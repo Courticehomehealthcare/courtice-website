@@ -392,7 +392,7 @@
 
     <div class="container">
         <div class="section-title-three text-center sec-title-animation animation-style2" style="padding-top:50px">
-            <h3 class="section-title-three__title title-animation">Explore Featured Services.</h3>
+            <h1 class="section-title-three__title title-animation">Medical Equipment Rentals &amp; Mobility Products in Courtice, ON</h1>
         </div>
         <div class="row">
             @forelse ($services as $index => $service)
