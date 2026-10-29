@@ -53,8 +53,8 @@
         <ul>
             <li><a href="{{ route('services') }}">All Services</a></li>
             <li><a href="{{ route('services.details', 'product-rentals') }}">Product rentals</a></li>
-            <li><a href="{{ route('services.details', 'online-in-store-shipping-options') }}">Online Shopping</a></li>
-            <li><a href="{{ route('services.details', 'online-in-store-shipping-options') }}">In-Store Shopping</a></li>
+            <li><a href="{{ route('services.details', 'online-shopping') }}">Online Shopping</a></li>
+            <li><a href="{{ route('services.details', 'in-store-shopping-expert-consultations') }}">In-Store Shopping</a></li>
         </ul>
     </li>
 
@@ -75,7 +75,7 @@
     <!--</li>-->
 
     <li class="{{ Request::is('products*') || Request::is('product-details*') || Request::is('coming-soon') ? 'current' : '' }}">
-        <a href="{{ route('coming-soon') }}">Products</a>
+        <a href="{{ route('services.details', 'online-shopping') }}">Shop Online</a>
     </li>
 
     <li class="{{ Request::is('careers*') ? 'current' : '' }}">
