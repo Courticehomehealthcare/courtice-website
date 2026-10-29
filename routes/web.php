@@ -53,10 +53,8 @@ Route::get('coming-soon', [PagesController::class, 'coming_soon'])->name('coming
 
 // ===== PRODUCTS =====
 // SHOP-LAUNCH: restore the two commented routes below and delete the two redirects (also re-enable the category/product sync and robots rules).
-Route::redirect('/products', '/services/online-shopping', 301)->name('collections');
-// Route::get('/products', [PagesController::class, 'collections'])->name('collections');
-Route::get('/products/{slug}', function () { return redirect('/services/online-shopping', 301); })->name('products');
-// Route::get('/products/{slug}', [PagesController::class, 'products'])->name('products');
+Route::get('/products', [PagesController::class, 'collections'])->name('collections');
+Route::get('/products/{slug}', [PagesController::class, 'products'])->name('products');
 Route::get('/product-details/{slug}', [PagesController::class, 'product_details'])->name('product-details');
 
 // ===== CART =====
