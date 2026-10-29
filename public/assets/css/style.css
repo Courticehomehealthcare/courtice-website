@@ -2415,3 +2415,6 @@ ul {
 /*--------------------------------------------------------------
 # End
 --------------------------------------------------------------*/
+
+/* hc: titles that are no longer heading tags keep the theme heading look (SEO heading cleanup) */
+:where(div.hc-title) { font-family: var(--careon-font); color: var(--careon-black); margin: 0; font-weight: 700; font-size: 1.17em; }

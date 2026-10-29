@@ -23,7 +23,7 @@
                     <div class="service-details__left">
                         @if(in_array($service->servicesUrl, ['product-rentals', 'productrentals']) && $subServices->count() > 0)
                             <div class="section-title-three">
-                                <h3 class="section-title-three__title">{{ $service->ServicesTitle }} Options</h3>
+                                <div class="section-title-three__title hc-title">{{ $service->ServicesTitle }} Options</div>
                             </div>
                             <div class="row mt-4">
                                 @foreach($subServices as $sub)
@@ -41,10 +41,10 @@
                                                 </div>
                                             </div>
                                             <div class="blog-five__content">
-                                                <h3 class="blog-five__title">
+                                                <div class="blog-five__title hc-title">
                                                     <a
                                                         href="{{ route('services.details', $subSlug) }}">{{ $sub->ServicesTitle }}</a>
-                                                </h3>
+                                                </div>
                                                 <p class="blog-five__text">
                                                     {{ \Illuminate\Support\Str::limit(strip_tags($sub->ServicesText), 120) }}
                                                 </p>
@@ -64,7 +64,12 @@
                                 alt="{{ $service->ServicesTitle }}" style="width: 100%; height: 400px; object-fit: cover;">
                         </div>
                         <div class="service-details__content">
-                            <h3 class="service-details__title-1">{{ $service->ServicesTitle }}</h3>
+                            @php $hcContentHasH1 = preg_match('/<h1[\s>]/i', (string) ($service->ServicesText ?? '')); @endphp
+@if($hcContentHasH1)
+<div class="service-details__title-1 hc-title">{{ $service->ServicesTitle }}</div>
+@else
+<h1 class="service-details__title-1">{{ $service->ServicesTitle }}</h1>
+@endif
                             <div class="service-details__text-1">{!! $service->ServicesText !!}</div>
                         </div>
 

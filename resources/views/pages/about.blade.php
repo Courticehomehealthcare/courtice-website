@@ -148,7 +148,7 @@
         </div>
         <div class="container">
             <div class="page-header__inner">
-                <h1>About Us</h1>
+                <h1>About Courtice Home Health Care</h1>
                 <div class="thm-breadcrumb__inner">
                     <ul class="thm-breadcrumb list-unstyled">
                         <li><a href="{{ url('/') }}">Home</a></li>
