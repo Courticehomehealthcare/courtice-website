@@ -30,7 +30,7 @@ Route::redirect('terms', '/terms-conditions', 301);
 Route::redirect('privacy', '/privacy-policy', 301);
 Route::redirect('get-financing-for-your-assistive-home-care-equipment', '/blog/assistive-devices-program-adp-ontario-how-to-apply', 301);
 Route::redirect('bathroom-shower-safety-tips-for-seniors-and-carers', '/blog/home-safety-checklist-seniors-10-modifications', 301);
-Route::redirect('services/mobility-aids', '/services/walker-rollator-rentals', 301);
+Route::redirect('services/mobility-aids', '/rental/walker-rollator-rentals', 301);
 Route::redirect('services/bath-safety', '/services/online-shopping', 301);
 Route::redirect('services/home-safety', '/services/online-shopping', 301);
 Route::redirect('services/incontinence', '/services/online-shopping', 301);
@@ -45,6 +45,9 @@ Route::any('{legacy}', function () {
     return response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><h1>This page has been removed</h1><p><a href="/">Back to Courtice Home Health Care</a></p>', 410);
 })->where('legacy', '(product|product-category|wp-json|wp-includes|wp-content|comments|feed|wp-[a-z\-]+\.php)(/.*)?');
 
+// Rentals: /rental (hub) and /rental/{slug}
+Route::get('rental', function () { return app(PagesController::class)->service_details('product-rentals'); })->name('rental.hub');
+Route::get('rental/{slug}', [PagesController::class, 'service_details'])->where('slug', '[A-Za-z0-9_\-]+')->name('rental.details');
 Route::get('services/{slug}', [PagesController::class, 'service_details'])->where('slug', '.*')->name('services.details');
 Route::get('service-carousel', [PagesController::class, 'service_carousel'])->name('service-carousel');
 

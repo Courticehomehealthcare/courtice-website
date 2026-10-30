@@ -112,7 +112,7 @@
                             <ul class="footer-widget-three__services-link-list list-unstyled">
                                 @foreach($footerServices as $service)
                                     <li>
-                                        <a href="{{ url('services/' . $service->servicesUrl) }}">
+                                        <a href="{{ service_url($service->servicesUrl) }}">
                                             <i class="fas fa-angle-double-right"
                                                 style="font-size: 15px; margin-right: 5px; color: white;"></i>
                                             {{ $service->ServicesTitle }}

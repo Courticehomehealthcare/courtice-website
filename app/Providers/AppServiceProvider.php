@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        require_once base_path('app/helpers_rental.php');
         //
     }
 

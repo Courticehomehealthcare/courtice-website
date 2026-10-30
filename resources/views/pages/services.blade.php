@@ -412,18 +412,18 @@
                                 src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/own/wheelchair.jpg') }}"
                                 alt="{{ $service->ServicesTitle }}">
                             <div class="blog-five__plus">
-                                <a href="{{ route('services.details', $detailSlug) }}"><i class="fa fa-plus"></i></a>
+                                <a href="{{ service_url($detailSlug) }}"><i class="fa fa-plus"></i></a>
                             </div>
                         </div>
                         <div class="blog-five__content">
                             <h3 class="blog-five__title">
-                                <a href="{{ route('services.details', $detailSlug) }}">{{ $service->ServicesTitle }}</a>
+                                <a href="{{ service_url($detailSlug) }}">{{ $service->ServicesTitle }}</a>
                             </h3>
                             <p class="blog-five__text">
                                 {{ \Illuminate\Support\Str::limit(strip_tags($service->ServicesText), 90) }}
                             </p>
                             <div class="blog-five__read-more">
-                                <a href="{{ route('services.details', $detailSlug) }}">Read More <span
+                                <a href="{{ service_url($detailSlug) }}">Read More <span
                                         class="icon-arrow-right"></span></a>
                             </div>
                         </div>

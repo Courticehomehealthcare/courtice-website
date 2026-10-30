@@ -133,6 +133,17 @@ class PagesController extends Controller
         }
 
         abort_unless($service, 404);
+        // Rentals live under /rental ; keep one URL per page (301 from the other prefix). Loop-free: prefix checks only.
+        $isRentalHub = in_array($service->servicesUrl, ['product-rentals', 'productrentals'], true);
+        $isRental = $isRentalHub || $service->pagecategory === 'productrentals';
+        $onRental = request()->is('rental', 'rental/*');
+        if ($isRentalHub) {
+            if (!request()->is('rental')) { return redirect('/rental', 301); }
+        } elseif ($isRental) {
+            if (!request()->is('rental/*')) { return redirect('/rental/' . $service->servicesUrl, 301); }
+        } elseif ($onRental) {
+            return redirect('/services/' . $service->servicesUrl, 301);
+        }
 
         $allServices = Service::where('status', 1)->whereIn('pagecategory', ['services', 'productrentals'])->get();
         $services = $allServices->where('Serviceid', '!=', $service->Serviceid);

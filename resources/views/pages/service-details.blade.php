@@ -36,20 +36,20 @@
                                                 <img src="{{ !empty($sub->serviceimage) ? asset('uploads/services/' . $sub->serviceimage) : asset('assets/images/resources/service-details-img-1.jpg') }}"
                                                     alt="{{ $sub->ServicesTitle }}">
                                                 <div class="blog-five__plus">
-                                                    <a href="{{ route('services.details', $subSlug) }}"><i
+                                                    <a href="{{ service_url($subSlug) }}"><i
                                                             class="fa fa-plus"></i></a>
                                                 </div>
                                             </div>
                                             <div class="blog-five__content">
                                                 <div class="blog-five__title hc-title">
                                                     <a
-                                                        href="{{ route('services.details', $subSlug) }}">{{ $sub->ServicesTitle }}</a>
+                                                        href="{{ service_url($subSlug) }}">{{ $sub->ServicesTitle }}</a>
                                                 </div>
                                                 <p class="blog-five__text">
                                                     {{ \Illuminate\Support\Str::limit(strip_tags($sub->ServicesText), 120) }}
                                                 </p>
                                                 <div class="blog-five__read-more">
-                                                    <a href="{{ route('services.details', $subSlug) }}">Learn More <span
+                                                    <a href="{{ service_url($subSlug) }}">Learn More <span
                                                             class="icon-arrow-right"></span></a>
                                                 </div>
                                             </div>
@@ -87,7 +87,7 @@
                                             : \Illuminate\Support\Str::slug($item->ServicesTitle);
                                     @endphp
                                     <li class="{{ $item->Serviceid === $service->Serviceid ? 'active' : '' }}">
-                                        <a href="{{ route('services.details', $detailSlug) }}"><span
+                                        <a href="{{ service_url($detailSlug) }}"><span
                                                 class="icon-left-arrows"></span>{{ $item->ServicesTitle }}</a>
                                     </li>
                                 @endforeach

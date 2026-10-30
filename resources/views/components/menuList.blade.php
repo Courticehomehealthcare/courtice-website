@@ -52,9 +52,9 @@
         <a href="{{ url('services') }}">Services</a>
         <ul>
             <li><a href="{{ route('services') }}">All Services</a></li>
-            <li><a href="{{ route('services.details', 'product-rentals') }}">Product rentals</a></li>
-            <li><a href="{{ route('services.details', 'online-shopping') }}">Online Shopping</a></li>
-            <li><a href="{{ route('services.details', 'in-store-shopping-expert-consultations') }}">In-Store Shopping</a></li>
+            <li><a href="{{ service_url('product-rentals') }}">Product rentals</a></li>
+            <li><a href="{{ service_url('online-shopping') }}">Online Shopping</a></li>
+            <li><a href="{{ service_url('in-store-shopping-expert-consultations') }}">In-Store Shopping</a></li>
         </ul>
     </li>
 

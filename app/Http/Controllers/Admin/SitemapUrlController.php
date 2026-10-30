@@ -106,7 +106,7 @@ class SitemapUrlController extends Controller
         $validServices = [];
         foreach (Service::where('status', 1)->whereIn('pagecategory', ['services', 'productrentals'])->get() as $item) {
             if ($item->servicesUrl) {
-                $url = '/services/' . $item->servicesUrl;
+                $url = service_url($item->servicesUrl, false);
                 $validServices[] = $url;
                 $upsert($url, 0.8, 'weekly', 'service', $item->updated_at);
             }

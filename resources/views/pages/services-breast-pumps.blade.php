@@ -75,9 +75,9 @@
                                                 <img src="{{ !empty($s->serviceimage) ? asset('uploads/services/' . $s->serviceimage) : asset('/assets/images/resources/service-details-img-1.jpg') }}" alt="{{ $s->ServicesTitle }}">
                                             </div>
                                             <div class="blog-five__content">
-                                                <h4><a href="{{ route('services.details', $sSlug) }}">{{ $s->ServicesTitle }}</a></h4>
+                                                <h4><a href="{{ service_url($sSlug) }}">{{ $s->ServicesTitle }}</a></h4>
                                                 <div class="blog-five__read-more">
-                                                    <a href="{{ route('services.details', $sSlug) }}">Details <span class="icon-arrow-right"></span></a>
+                                                    <a href="{{ service_url($sSlug) }}">Details <span class="icon-arrow-right"></span></a>
                                                 </div>
                                             </div>
                                         </div>

@@ -1027,7 +1027,7 @@
                         $detailSlug = !empty($service->servicesUrl)
                             ? $service->servicesUrl
                             : \Illuminate\Support\Str::slug($service->ServicesTitle);
-                        $detailUrl = route('services.details', $detailSlug);
+                        $detailUrl = service_url($detailSlug);
                     @endphp
                     <div class="svc-item">
                         <a class="svc-card" href="{{ $detailUrl }}" aria-label="{{ $service->ServicesTitle }}">

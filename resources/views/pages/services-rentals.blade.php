@@ -46,7 +46,7 @@
                                         $sSlug = !empty($s->servicesUrl) ? $s->servicesUrl : \Illuminate\Support\Str::slug($s->ServicesTitle);
                                     @endphp
                                     <li class="{{ request()->is('services/details/' . $sSlug) ? 'active' : '' }}">
-                                        <a href="{{ route('services.details', $sSlug) }}"><span
+                                        <a href="{{ service_url($sSlug) }}"><span
                                                 class="icon-left-arrows"></span>{{ $s->ServicesTitle }}</a>
                                     </li>
                                 @endforeach
@@ -80,14 +80,14 @@
                                     <img src="{{ isset($breastPumps) && $breastPumps->serviceimage ? asset('uploads/services/' . $breastPumps->serviceimage) : asset('assets/images/resources/service-details-img-1.jpg') }}"
                                         alt="{{ $breastPumps->ServicesTitle ?? 'Breast Pumps' }}">
                                     <div class="blog-five__plus">
-                                        <a href="{{ route('services.details', 'breast-pumps-rentals') }}"><i
+                                        <a href="{{ service_url('breast-pumps-rentals') }}"><i
                                                 class="fa fa-plus"></i></a>
                                     </div>
                                 </div>
                                 <div class="blog-five__content">
                                     <h3 class="blog-five__title">
                                         <a
-                                            href="{{ route('services.details', 'breast-pumps-rentals') }}">{{ $breastPumps->ServicesTitle ?? 'Breast Pumps' }}</a>
+                                            href="{{ service_url('breast-pumps-rentals') }}">{{ $breastPumps->ServicesTitle ?? 'Breast Pumps' }}</a>
                                     </h3>
                                     <p class="blog-five__text">
                                         @if(isset($breastPumps))
@@ -98,7 +98,7 @@
                                         @endif
                                     </p>
                                     <div class="blog-five__read-more">
-                                        <a href="{{ route('services.details', 'breast-pumps-rentals') }}">Learn More <span
+                                        <a href="{{ service_url('breast-pumps-rentals') }}">Learn More <span
                                                 class="icon-arrow-right"></span></a>
                                     </div>
                                 </div>
@@ -112,14 +112,14 @@
                                     <img src="{{ isset($hospitalBeds) && $hospitalBeds->serviceimage ? asset('uploads/services/' . $hospitalBeds->serviceimage) : asset('assets/images/resources/service-details-img-2.jpg') }}"
                                         alt="{{ $hospitalBeds->ServicesTitle ?? 'Hospital Beds' }}">
                                     <div class="blog-five__plus">
-                                        <a href="{{ route('services.details', 'hospital-beds-rentals') }}"><i
+                                        <a href="{{ service_url('hospital-beds-rentals') }}"><i
                                                 class="fa fa-plus"></i></a>
                                     </div>
                                 </div>
                                 <div class="blog-five__content">
                                     <h3 class="blog-five__title">
                                         <a
-                                            href="{{ route('services.details', 'hospital-beds-rentals') }}">{{ $hospitalBeds->ServicesTitle ?? 'Hospital Beds' }}</a>
+                                            href="{{ service_url('hospital-beds-rentals') }}">{{ $hospitalBeds->ServicesTitle ?? 'Hospital Beds' }}</a>
                                     </h3>
                                     <p class="blog-five__text">
                                         @if(isset($hospitalBeds))
@@ -130,7 +130,7 @@
                                         @endif
                                     </p>
                                     <div class="blog-five__read-more">
-                                        <a href="{{ route('services.details', 'hospital-beds-rentals') }}">Learn More <span
+                                        <a href="{{ service_url('hospital-beds-rentals') }}">Learn More <span
                                                 class="icon-arrow-right"></span></a>
                                     </div>
                                 </div>
@@ -151,17 +151,17 @@
                                             <img src="{{ !empty($item->serviceimage) ? asset('uploads/services/' . $item->serviceimage) : asset('/assets/images/resources/service-details-img-1.jpg') }}"
                                                 alt="{{ $item->ServicesTitle }}">
                                             <div class="blog-five__plus">
-                                                <a href="{{ route('services.details', $detailSlug) }}"><i
+                                                <a href="{{ service_url($detailSlug) }}"><i
                                                         class="fa fa-plus"></i></a>
                                             </div>
                                         </div>
                                         <div class="blog-five__content">
                                             <h3 class="blog-five__title">
                                                 <a
-                                                    href="{{ route('services.details', $detailSlug) }}">{{ $item->ServicesTitle }}</a>
+                                                    href="{{ service_url($detailSlug) }}">{{ $item->ServicesTitle }}</a>
                                             </h3>
                                             <div class="blog-five__read-more">
-                                                <a href="{{ route('services.details', $detailSlug) }}">Read More <span
+                                                <a href="{{ service_url($detailSlug) }}">Read More <span
                                                         class="icon-arrow-right"></span></a>
                                             </div>
                                         </div>

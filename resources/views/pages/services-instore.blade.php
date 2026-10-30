@@ -45,7 +45,7 @@
                                     $sSlug = !empty($s->servicesUrl) ? $s->servicesUrl : \Illuminate\Support\Str::slug($s->ServicesTitle);
                                 @endphp
                                 <li class="{{ request()->is('services/details/'.$sSlug) ? 'active' : '' }}">
-                                    <a href="{{ route('services.details', $sSlug) }}"><span class="icon-left-arrows"></span>{{ $s->ServicesTitle }}</a>
+                                    <a href="{{ service_url($sSlug) }}"><span class="icon-left-arrows"></span>{{ $s->ServicesTitle }}</a>
                                 </li>
                                 @endforeach
                             </ul>
@@ -84,15 +84,15 @@
                                 <div class="blog-five__img">
                                     <img src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/resources/service-details-img-1.jpg') }}" alt="{{ $service->ServicesTitle }}">
                                     <div class="blog-five__plus">
-                                        <a href="{{ route('services.details', $detailSlug) }}"><i class="fa fa-plus"></i></a>
+                                        <a href="{{ service_url($detailSlug) }}"><i class="fa fa-plus"></i></a>
                                     </div>
                                 </div>
                                 <div class="blog-five__content">
                                     <h3 class="blog-five__title">
-                                        <a href="{{ route('services.details', $detailSlug) }}">{{ $service->ServicesTitle }}</a>
+                                        <a href="{{ service_url($detailSlug) }}">{{ $service->ServicesTitle }}</a>
                                     </h3>
                                     <div class="blog-five__read-more">
-                                        <a href="{{ route('services.details', $detailSlug) }}">Read More <span class="icon-arrow-right"></span></a>
+                                        <a href="{{ service_url($detailSlug) }}">Read More <span class="icon-arrow-right"></span></a>
                                     </div>
                                 </div>
                             </div>
