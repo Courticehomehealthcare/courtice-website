@@ -24,9 +24,27 @@
         </ul>
     </li>
 
-    <!-- Shop Online (mega-menu with shop categories to be added) -->
-    <li class="{{ Request::is('products*') || Request::is('product-details*') ? 'current' : '' }}">
+    <!-- Shop Online (mega-menu: shop categories) -->
+    <li class="dropdown hc-mega hc-mega--shop {{ Request::is('products*') || Request::is('product-details*') ? 'current' : '' }}">
         <a href="{{ route('collections') }}">Shop Online</a>
+        <ul class="hc-mega__panel">
+            <li class="hc-mega__all">
+                <a href="{{ route('collections') }}"><span class="hc-mega__t">Shop All Products</span><span class="hc-mega__d">Browse every category in our online store</span></a>
+            </li>
+            <li><a href="{{ url('products/bath-safety') }}"><span class="hc-mega__t">Bath Safety</span></a></li>
+            <li><a href="{{ url('products/mobility-aids') }}"><span class="hc-mega__t">Mobility Aids</span></a></li>
+            <li><a href="{{ url('products/compression-bracing') }}"><span class="hc-mega__t">Compression &amp; Bracing</span></a></li>
+            <li><a href="{{ url('products/daily-living-aids') }}"><span class="hc-mega__t">Daily Living Aids</span></a></li>
+            <li><a href="{{ url('products/incontinence-personal-care') }}"><span class="hc-mega__t">Incontinence &amp; Personal Care</span></a></li>
+            <li><a href="{{ url('products/home-safety-1') }}"><span class="hc-mega__t">Home Safety</span></a></li>
+            <li><a href="{{ url('products/wound-care') }}"><span class="hc-mega__t">Wound Care</span></a></li>
+            <li><a href="{{ url('products/scrubs-lab-coats') }}"><span class="hc-mega__t">Scrubs &amp; Lab Coats</span></a></li>
+            <li class="hc-mega__cta">
+                <span class="hc-mega__ctat">Can't find it?</span>
+                <span class="hc-mega__ctad">Call or visit our Courtice store and our team will help you find the right product.</span>
+                <a class="hc-mega__call" href="tel:+19057210004">Call (905) 721-0004</a>
+            </li>
+        </ul>
     </li>
 
     <!-- Services -->

@@ -61,3 +61,49 @@
     box-shadow: 0 18px 40px rgba(13, 33, 55, 0.16) !important;
   }
 }
+
+/* Shop Online panel: 8 category links in two columns (rows are shorter than Rentals, so the call card spans all five rows) */
+@media (min-width: 1200px) {
+  .hc-mega--shop > ul.hc-mega__panel > li.hc-mega__cta { grid-row: 1 / span 5 !important; }
+  .hc-mega--shop > ul.hc-mega__panel > li > a > .hc-mega__t { padding: 2px 0; }
+}
+
+/* hover-fix: stop the theme's purple hover from covering our text */
+@media (min-width: 1200px) {
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta),
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta):hover {
+    background: transparent !important;
+  }
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta) > a,
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta) > a:hover,
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta):hover > a {
+    background-image: none !important;
+    padding: 12px 14px !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta) > a {
+    background-color: transparent !important;
+  }
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta) > a:hover,
+  .main-menu .main-menu__list > li.hc-mega > ul.hc-mega__panel > li:not(.hc-mega__cta):hover > a {
+    background-color: #eef5fb !important;
+  }
+  .hc-mega__panel > li > a::before,
+  .hc-mega__panel > li > a::after { display: none !important; }
+  .hc-mega__panel > li > a:hover .hc-mega__t,
+  .hc-mega__panel > li:hover > a .hc-mega__t { color: #0a7ac2 !important; }
+  .hc-mega__panel > li > a:hover .hc-mega__d,
+  .hc-mega__panel > li:hover > a .hc-mega__d { color: #4a5568 !important; }
+  .hc-mega__panel > li.hc-mega__cta,
+  .hc-mega__panel > li.hc-mega__cta:hover { background: #0f172a !important; }
+  .hc-mega__panel > li.hc-mega__cta > a.hc-mega__call:hover { background: #0b6aa8 !important; color: #ffffff !important; }
+
+  /* simple dropdowns: light-blue hover, blue text */
+  .main-menu .main-menu__list > li.hc-dd > ul > li:hover,
+  .main-menu .main-menu__list > li.hc-dd > ul > li > a:hover,
+  .main-menu .main-menu__list > li.hc-dd > ul > li:hover > a {
+    background: #eef5fb !important;
+    color: #0a7ac2 !important;
+  }
+}
