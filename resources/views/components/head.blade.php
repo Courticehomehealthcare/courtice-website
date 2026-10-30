@@ -84,6 +84,7 @@
       });
     </script>
     <!-- LocalBusiness Schema -->
+    <link rel="stylesheet" href="{{ asset('assets/css/header-mega.css') }}?v=1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
