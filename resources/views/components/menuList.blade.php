@@ -75,7 +75,7 @@
     <!--</li>-->
 
     <li class="{{ Request::is('products*') || Request::is('product-details*') || Request::is('coming-soon') ? 'current' : '' }}">
-        <a href="{{ route('services.details', 'online-shopping') }}">Shop Online</a>
+        <a href="{{ route('collections') }}">Shop Online</a>
     </li>
 
     <li class="{{ Request::is('careers*') ? 'current' : '' }}">

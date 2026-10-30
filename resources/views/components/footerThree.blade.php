@@ -84,7 +84,7 @@
                                             style="font-size: 15px; margin-right: 5px; color: white;"></i>About</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('services.details', 'online-shopping') }}"><i class="fas fa-angle-double-right"
+                                    <a href="{{ route('collections') }}"><i class="fas fa-angle-double-right"
                                             style="font-size: 15px; margin-right: 5px; color: white;"></i>Shop Online</a>
                                 </li>
                                 <li>
