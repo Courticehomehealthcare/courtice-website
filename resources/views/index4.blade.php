@@ -698,7 +698,7 @@
                         $showText = $plainText !== '' && strcasecmp($plainText, trim($service->ServicesTitle)) !== 0;
                     @endphp
                     <div class="item">
-                        <a class="fp-card" href="{{ route('coming-soon') }}">
+                        <a class="fp-card" href="{{ route('collections') }}">
                             <span class="fp-card__imgwrap">
                                 <img src="{{ !empty($service->serviceimage) ? asset('uploads/services/' . $service->serviceimage) : asset('/assets/images/own/wheelchair.jpg') }}"
                                     alt="{{ $service->ServicesTitle }}" loading="lazy">

@@ -49,7 +49,7 @@ Route::get('services/{slug}', [PagesController::class, 'service_details'])->wher
 Route::get('service-carousel', [PagesController::class, 'service_carousel'])->name('service-carousel');
 
 
-Route::get('coming-soon', [PagesController::class, 'coming_soon'])->name('coming-soon');
+Route::redirect('coming-soon', '/products', 301)->name('coming-soon');
 
 // ===== PRODUCTS =====
 // SHOP-LAUNCH: restore the two commented routes below and delete the two redirects (also re-enable the category/product sync and robots rules).
