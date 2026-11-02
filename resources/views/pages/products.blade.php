@@ -299,39 +299,6 @@
                         </ul>
                     </div>
 
-                    <!-- Filter Sidebar -->
-                    <div class="shop-sidebar" style="background: #ffffff; padding: 30px; border-radius: 16px; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #f0f0f0;">
-                        <h3 style="font-size: 20px; font-weight: 800; color: var(--shop-purple); margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
-                            <i class="fa fa-filter" style="font-size: 16px; color: #00bdd6;"></i>
-                            Filters
-                        </h3>
-                        
-                        <form id="sidebarFilterForm" action="{{ request()->url() }}" method="GET">
-                            @foreach(request()->only(['sort_by', 'per_page']) as $key => $value)
-                                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-                            @endforeach
-
-                            <div style="margin-bottom: 30px;">
-                                <h4 style="font-size: 16px; font-weight: 700; color: #333; margin-bottom: 15px;">Price Range</h4>
-                                <div style="display: flex; gap: 10px; align-items: center;">
-                                    <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 14px;">
-                                    <span style="color: #999;">-</span>
-                                    <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 14px;">
-                                </div>
-                            </div>
-
-                            <div style="margin-bottom: 30px;">
-                                <h4 style="font-size: 16px; font-weight: 700; color: #333; margin-bottom: 15px;">Availability</h4>
-                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: #555;">
-                                    <input type="checkbox" name="in_stock" value="true" {{ request('in_stock') == 'true' ? 'checked' : '' }} style="width: 18px; height: 18px; accent-color: #00bdd6;" onchange="this.form.submit()">
-                                    In Stock Only
-                                </label>
-                            </div>
-
-                            <button type="submit" class="thm-btn" style="width: 100%; padding: 12px; font-size: 15px;">Apply Filters</button>
-                            <a href="{{ request()->url() }}" style="display: block; text-align: center; margin-top: 15px; font-size: 13px; color: #999; text-decoration: none;">Clear All</a>
-                        </form>
-                    </div>
                 </div>
 
                 <style>
@@ -425,15 +392,27 @@
                     <div class="category-intro" style="background:#fff;border:1px solid #f0f0f0;border-radius:12px;padding:20px 25px;margin-bottom:30px;color:#444;line-height:1.7;">{!! $category->description_html !!}</div>
                     @endif
                     <!-- Top Control Bar -->
-                    <div class="filter-bar" style="background: #ffffff; padding: 15px 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+                    <div class="filter-bar" style="background: #ffffff; padding: 15px 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; flex-wrap: wrap;">
                         <div style="font-size: 14px; font-weight: 600; color: #777;">
                             <i class="fa fa-th-list" style="margin-right: 8px; color: #00bdd6;"></i>
                             Displaying products
                         </div>
-                        <form id="topControlForm" action="{{ request()->url() }}" method="GET" style="display: flex; align-items: center; gap: 20px;">
-                            @foreach(request()->except(['sort_by', 'per_page']) as $key => $value)
+                        <form id="topControlForm" action="{{ request()->url() }}" method="GET" style="display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap;">
+                            @foreach(request()->except(['sort_by', 'per_page', 'min_price', 'max_price', 'in_stock', 'cursor_after', 'cursor_before']) as $key => $value)
                                 <input type="hidden" name="{{ $key }}" value="{{ $value }}">
                             @endforeach
+
+                            <div class="hc-filter-inline">
+                                <label>Price $</label>
+                                <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min" min="0">
+                                <span>-</span>
+                                <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max" min="0">
+                                <label class="hc-stock"><input type="checkbox" name="in_stock" value="true" {{ request('in_stock') == 'true' ? 'checked' : '' }} onchange="this.form.submit()"> In stock only</label>
+                                <button type="submit" class="hc-apply">Apply</button>
+                                @if(request()->filled('min_price') || request()->filled('max_price') || request('in_stock') == 'true')
+                                    <a href="{{ request()->url() }}?{{ http_build_query(request()->only(['sort_by', 'per_page'])) }}" class="hc-clear">Clear</a>
+                                @endif
+                            </div>
 
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <label style="font-size: 13px; font-weight: 700; color: #333; margin: 0; white-space: nowrap;">Show:</label>
@@ -471,6 +450,18 @@
                             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                             outline: none;
                         }
+                        .hc-filter-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+                        .hc-filter-inline label { font-size: 13px; font-weight: 700; color: #333; margin: 0; white-space: nowrap; }
+                        .hc-filter-inline input[type=number] { width: 84px; padding: 8px 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 13px; }
+                        .hc-filter-inline .hc-stock { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #555; cursor: pointer; }
+                        .hc-filter-inline .hc-stock input { width: 16px; height: 16px; accent-color: #00bdd6; }
+                        .hc-filter-inline .hc-apply { background: #2e2a4f; color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
+                        .hc-filter-inline .hc-apply:hover { background: #00bdd6; }
+                        .hc-filter-inline .hc-clear { font-size: 13px; color: #999; text-decoration: none; }
+                        /* equal photo box on every product card */
+                        .product-card__img { height: 260px !important; padding: 16px !important; background: #fff !important; }
+                        .product-card__img a { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+                        .product-card__img img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; }
                         .premium-select:hover {
                             border-color: #00bdd6;
                             background-color: #fff;

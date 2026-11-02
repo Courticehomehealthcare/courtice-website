@@ -61,30 +61,22 @@
 
     <x-strickyHeaderThree />
 
-    <!--Page Header Start-->
-    <section class="page-header">
-        <div class="page-header__bg" style="background-image: url({{ asset('assets/images/banner/about_banner.png') }});">
-        </div>
+    <!--Slim breadcrumb Start-->
+    <nav class="hc-crumbs" aria-label="Breadcrumb">
         <div class="container">
-            <div class="page-header__inner">
-                <h3>{{ $product->name }}</h3>
-                <div class="thm-breadcrumb__inner">
-                    <ul class="thm-breadcrumb list-unstyled">
-                        <li><a href="{{ url('/') }}">Home</a></li>
-                        <li><span class="icon-arrow-left"></span></li>
-                        <li><a href="{{ route('collections') }}">Shop</a></li>
-                        <li><span class="icon-arrow-left"></span></li>
-                        <li><a
-                                href="{{ route('products', $product->category->slug) }}">{{ $product->category->categoriename }}</a>
-                        </li>
-                        <li><span class="icon-arrow-left"></span></li>
-                        <li>{{ $product->name }}</li>
-                    </ul>
-                </div>
-            </div>
+            <a href="{{ url('/') }}">Home</a><span>/</span><a href="{{ route('collections') }}">Shop</a><span>/</span><a href="{{ route('products', $product->category->slug) }}">{{ $product->category->categoriename }}</a><span>/</span><strong>{{ $product->name }}</strong>
         </div>
-    </section>
-    <!--Page Header End-->
+    </nav>
+    <style>
+        .hc-crumbs { background: #f8f9fb; border-bottom: 1px solid #eef0f3; padding: 14px 0; font-size: 14px; color: #6b7280; }
+        .hc-crumbs .container { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .hc-crumbs a { color: #4a5568; text-decoration: none; }
+        .hc-crumbs a:hover { color: #00bdd6; }
+        .hc-crumbs span { color: #c4c9d2; }
+        .hc-crumbs strong { color: #0d2137; font-weight: 700; }
+        .product-details { padding-top: 35px !important; }
+    </style>
+    <!--Slim breadcrumb End-->
 
     <!--Start Product Details-->
     <section class="product-details">
@@ -287,11 +279,9 @@
                                     $shareTitle = urlencode($product->name);
                                     $shareImage = urlencode($product->main_image);
                                 @endphp
-                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" class="share-icon fb" title="Share on Facebook"><span class="fab fa-facebook-f"></span></a>
-                                <a href="https://twitter.com/intent/tweet?text={{ $shareTitle }}&url={{ $shareUrl }}" target="_blank" class="share-icon tw" title="Share on Twitter"><span class="fab fa-twitter"></span></a>
-                                <a href="https://pinterest.com/pin/create/button/?url={{ $shareUrl }}&media={{ $shareImage }}&description={{ $shareTitle }}" target="_blank" class="share-icon pin" title="Pin on Pinterest"><span class="fab fa-pinterest-p"></span></a>
-                                <a href="https://api.whatsapp.com/send?text={{ $shareTitle }}%20{{ $shareUrl }}" target="_blank" class="share-icon wa" title="Share on WhatsApp"><span class="fab fa-whatsapp"></span></a>
-                                <a href="https://www.instagram.com/" target="_blank" class="share-icon ins" title="Share on Instagram"><span class="fab fa-instagram"></span></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener" class="share-icon fb" title="Share on Facebook"><span class="fab fa-facebook-f"></span></a>
+                                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener" class="share-icon in" title="Share on LinkedIn"><span class="fab fa-linkedin-in"></span></a>
+                                <a href="https://www.instagram.com/courticehomehealth/" target="_blank" rel="noopener" class="share-icon ins" title="Follow us on Instagram"><span class="fab fa-instagram"></span></a>
                             </div>
                         </div>
 
@@ -309,6 +299,7 @@
                                 text-decoration: none !important;
                             }
                             .share-icon.fb { background: #3b5998; }
+                            .share-icon.in { background: #0077b5; }
                             .share-icon.tw { background: #1da1f2; }
                             .share-icon.pin { background: #bd081c; }
                             .share-icon.wa { background: #25d366; }
