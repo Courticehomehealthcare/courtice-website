@@ -91,7 +91,15 @@
                                     </h3>
                                     <p class="blog-five__text">
                                         @if(isset($breastPumps))
-                                            {{ \Illuminate\Support\Str::limit(strip_tags($breastPumps->ServicesText), 120) }}
+                                            @php
+    $hcExcerpt = function ($html, $limit = 120) {
+        $html = (string) $html;
+        if (preg_match('/<\/h1>(.*)/si', $html, $m)) { $html = $m[1]; }
+        $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        return \Illuminate\Support\Str::limit($text, $limit);
+    };
+@endphp
+{{ $hcExcerpt($breastPumps->ServicesText, 120) }}
                                         @else
                                             We offer high-quality hospital-grade breast pumps for rent to support your
                                             breastfeeding journey.
@@ -123,7 +131,7 @@
                                     </h3>
                                     <p class="blog-five__text">
                                         @if(isset($hospitalBeds))
-                                            {{ \Illuminate\Support\Str::limit(strip_tags($hospitalBeds->ServicesText), 120) }}
+                                            {{ $hcExcerpt($hospitalBeds->ServicesText, 120) }}
                                         @else
                                             Durable and comfortable hospital beds available for home use, ensuring safety and
                                             ease of care.
