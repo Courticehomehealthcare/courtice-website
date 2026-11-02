@@ -42,10 +42,6 @@ class PagesController extends Controller
 
 
 
-    public function appoinment()
-    {
-        return view('pages/appoinment');
-    }
 
     public function faq()
     {
@@ -482,20 +478,8 @@ class PagesController extends Controller
         return view('pages/blog', compact('seo', 'blogs'));
     }
 
-    public function blog_carousel()
-    {
-        return view('pages/blog-carousel');
-    }
 
-    public function blog_list()
-    {
-        return view('pages/blog-list');
-    }
 
-    public function blog_list_2()
-    {
-        return view('pages/blog-list-2');
-    }
 
     public function blog_details($slug)
     {

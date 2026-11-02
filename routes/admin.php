@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\FaqController;
@@ -29,8 +28,6 @@ Route::middleware(['web', 'auth:admin'])
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/patients', [PatientController::class, 'index'])
-            ->name('patients');
         Route::resource('services', ServiceController::class);
         Route::resource('blogs', BlogController::class);
         Route::resource('categories', CategoryController::class);

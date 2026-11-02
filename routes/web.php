@@ -11,12 +11,11 @@ Route::get('/', [HomeController::class, 'index4'])->name('index4');
 // ===== PUBLIC PAGES =====
 Route::get('about', [PagesController::class, 'about'])->name('about');
 // Removed theme demo pages (never part of the Courtice site): permanent 410 Gone
-foreach (['doctor','doctor-carousel','doctor-details','project','project-carousel','project-details','testimonials','testimonial-carousel','pricing','service-carousel'] as $removedSlug) {
+foreach (['doctor','doctor-carousel','doctor-details','project','project-carousel','project-details','testimonials','testimonial-carousel','pricing','service-carousel','appoinment','blog-carousel','blog-list','blog-list-2'] as $removedSlug) {
     Route::get($removedSlug, function () {
         return response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><h1>This page has been removed</h1><p><a href="/">Back to Courtice Home Health Care</a></p>', 410);
     });
 }
-Route::get('appoinment', [PagesController::class, 'appoinment'])->name('appoinment');
 Route::get('faq', [PagesController::class, 'faq'])->name('faq');
 Route::get('services', [PagesController::class, 'services'])->name('services');
 // ===== LEGACY URL CLEANUP (SEO) =====
@@ -90,9 +89,6 @@ Route::post('care/login', [AuthController::class, 'careLogin'])->middleware('thr
 
 // ===== BLOG =====
 Route::get('blog', [PagesController::class, 'blog'])->name('blog');
-Route::get('blog-carousel', [PagesController::class, 'blog_carousel'])->name('blog-carousel');
-Route::get('blog-list', [PagesController::class, 'blog_list'])->name('blog-list');
-Route::get('blog-list-2', [PagesController::class, 'blog_list_2'])->name('blog-list-2');
 Route::get('blog/{slug}', [PagesController::class, 'blog_details'])->name('blog.details');
 
 // ===== CONTACT & CAREERS =====
