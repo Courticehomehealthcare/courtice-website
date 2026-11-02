@@ -75,6 +75,7 @@
         .hc-crumbs span { color: #c4c9d2; }
         .hc-crumbs strong { color: #0d2137; font-weight: 700; }
         .product-details { padding-top: 35px !important; }
+        .product-details .container, .product-description .container, .related-products .container, .hc-crumbs .container { max-width: min(1560px, 94%); }
     </style>
     <!--Slim breadcrumb End-->
 
@@ -455,7 +456,7 @@
         .product-details__description-content th,
         .product-details__description-content td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
         .product-details__description-content th { background: #f8f9fb; color: #0d2137; }
-        .hc-help { margin: 0 0 25px; padding: 16px 20px; background: #f8f9fb; border-left: 4px solid #00bdd6; border-radius: 6px; font-size: 15px; line-height: 1.7; color: #4a5568; }
+        .hc-help { margin: 28px 0 25px; padding: 16px 20px; background: #f8f9fb; border-left: 4px solid #00bdd6; border-radius: 6px; font-size: 15px; line-height: 1.7; color: #4a5568; }
         .hc-help strong { display: block; color: #0d2137; margin-bottom: 2px; }
         .hc-help a { color: #0a7ac2; font-weight: 700; }
 

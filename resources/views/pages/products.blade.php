@@ -19,6 +19,7 @@
         --shop-text: #212529;
     }
 
+    .shop-container .container { max-width: min(1560px, 94%); }
     .shop-container {
         padding: 60px 0;
         background: #fff;
