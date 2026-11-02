@@ -1,5 +1,5 @@
 @extends('layouts.layout3')
-@section('title', ($product->meta_title ?: $product->name) . ' || Courtice Home Health Care')
+@section('title', ($product->meta_title ?: $product->name) . ' | Courtice Home Health Care')
 @section('meta_description', $product->meta_description)
 @section('meta_keywords', $product->meta_keywords)
 
@@ -20,6 +20,45 @@
 @endphp
 @section('content')
 
+    @php
+        $hcPrice = (float) ($product->sale_price ?: $product->price);
+        $hcWas = $product->sale_price ? (float) $product->price : 0;
+        $hcVariant0 = collect($product->shopify_variants)->first();
+        $hcCurrency = data_get($hcVariant0, 'price.currencyCode', 'CAD');
+        $hcImages = collect([$product->main_image])->merge($product->images->pluck('image'))->filter()->values()->all();
+        $hcSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $product->name,
+            'url' => url()->current(),
+        ];
+        $hcDesc = trim(strip_tags((string) $product->description));
+        if ($hcDesc !== '') { $hcSchema['description'] = \Illuminate\Support\Str::limit($hcDesc, 300); }
+        if (!empty($hcImages)) { $hcSchema['image'] = $hcImages; }
+        if (!empty($product->brand)) { $hcSchema['brand'] = ['@type' => 'Brand', 'name' => $product->brand]; }
+        if ($hcPrice > 0) {
+            $hcSchema['offers'] = [
+                '@type' => 'Offer',
+                'url' => url()->current(),
+                'price' => number_format($hcPrice, 2, '.', ''),
+                'priceCurrency' => $hcCurrency,
+                'availability' => $product->is_available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            ];
+        }
+        $hcCrumbs = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => route('collections')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $product->category->categoriename, 'item' => route('products', $product->category->slug)],
+                ['@type' => 'ListItem', 'position' => 4, 'name' => $product->name],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($hcSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    <script type="application/ld+json">{!! json_encode($hcCrumbs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+
     <x-strickyHeaderThree />
 
     <!--Page Header Start-->
@@ -33,7 +72,7 @@
                     <ul class="thm-breadcrumb list-unstyled">
                         <li><a href="{{ url('/') }}">Home</a></li>
                         <li><span class="icon-arrow-left"></span></li>
-                        <li><a href="{{ route('collections') }}">Collections</a></li>
+                        <li><a href="{{ route('collections') }}">Shop</a></li>
                         <li><span class="icon-arrow-left"></span></li>
                         <li><a
                                 href="{{ route('products', $product->category->slug) }}">{{ $product->category->categoriename }}</a>
@@ -121,16 +160,21 @@
                 <div class="col-lg-6 col-xl-6">
                     <div class="product-details__right">
                         <div class="product-details__top">
-                            <h3 class="product-details__title"
+                            <h1 class="product-details__title"
                                 style="font-size: 32px; font-weight: 800; color: #061738; margin-bottom: 5px;">
                                 {{ $product->name }}
-                            </h3>
+                            </h1>
                             <div class="product-details__price-box" style="margin-bottom: 20px;">
-                                <span id="productPrice"
-                                    style="font-size: 28px; font-weight: 700; color: #00bdd6;">{{ $product->price ? '$' . number_format($product->price, 2) : 'Contact for Price' }}</span>
-                                @if(isset($product->sale_price) && $product->sale_price)
-                                    <span
-                                        style="font-size: 18px; color: #999; text-decoration: line-through; margin-left: 10px;">${{ number_format($product->price, 2) }}</span>
+                                @if($hcPrice > 0)
+                                    <span id="productPrice"
+                                        style="font-size: 28px; font-weight: 700; color: #00bdd6;">${{ number_format($hcPrice, 2) }}</span>
+                                    @if($hcWas > $hcPrice)
+                                        <span
+                                            style="font-size: 18px; color: #999; text-decoration: line-through; margin-left: 10px;">${{ number_format($hcWas, 2) }}</span>
+                                    @endif
+                                @else
+                                    <span id="productPrice"
+                                        style="font-size: 24px; font-weight: 700; color: #0d2137;">Call (905) 721-0004 for price</span>
                                 @endif
                             </div>
                             <div class="availability-status" style="margin-bottom: 25px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 30px; font-size: 14px; {{ $product->is_available ? 'background: #e8f5e9; color: #2e7d32;' : 'background: #ffebee; color: #ff4d4f;' }}">
@@ -163,7 +207,7 @@
                                         <div class="option-values" style="display: flex; gap: 10px; flex-wrap: wrap;">
                                             @foreach($option['values'] as $value)
                                                 <button type="button" class="option-btn"
-                                                    onclick="selectOption('{{ $option['name'] }}', '{{ $value }}', this)"
+                                                    onclick="selectOption({{ json_encode($option['name']) }}, {{ json_encode($value) }}, this)"
                                                     style="padding: 8px 18px; border: 2px solid #ebebeb; border-radius: 6px; background: #fff; color: #666; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
                                                     {{ $value }}
                                                 </button>
@@ -174,7 +218,7 @@
                             @endforeach
                         </div>
 
-                        @if($product->is_available)
+                        @if($product->is_available && $hcPrice > 0)
                             <div class="product-details__quantity"
                                 style="margin-top: 30px; margin-bottom: 30px; display: flex !important; align-items: center !important; gap: 20px !important;">
                                 <h5 style="font-size: 16px; font-weight: 700; margin: 0; color: #061738;">Quantity</h5>
@@ -213,10 +257,14 @@
                         @else
                             <div class="product-details__buttons-boxes" style="margin-top: 40px;">
                                 <div class="product-details__buttons-1" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                    @if($product->is_available)
+                                        <a href="tel:+19057210004" class="thm-btn" style="flex: 1; min-width: 200px; height: 55px; line-height: 51px; text-align: center; background: #0d1e3b; border: 2px solid #0d1e3b; color: #fff; border-radius: 12px; font-weight: 700; text-decoration: none;">Call (905) 721-0004 to order</a>
+                                    @else
                                     <button type="button" class="thm-btn" disabled
                                         style="flex: 1; min-width: 200px; height: 55px; background: #ccc; border: 2px solid #ccc; color: #fff; border-radius: 12px; font-weight: 700; cursor: not-allowed;">
                                         Currently Out of Stock
                                     </button>
+                                    @endif
                                 </div>
                             </div>
                         @endif
@@ -224,6 +272,10 @@
 
                         <div id="cartMessage"
                             style="margin-top: 15px; display: none; padding: 10px 15px; border-radius: 6px; font-weight: 600;">
+                        </div>
+                        <div class="hc-help">
+                            <strong>Questions about this product?</strong>
+                            Call our Courtice team at <a href="tel:+19057210004">(905) 721-0004</a> or visit us at 1423 King St E, Unit 5, Courtice.
                         </div>
                         <div class="product-details__social">
                             <div class="title">
@@ -287,7 +339,7 @@
                         <div class="tab active-tab" id="description">
                             <div class="product-details__tab-content-inner">
                                 <div class="product-details__description-content">
-                                    {!! $product->description !!}
+                                    {!! $product->description_html !!}
                                 </div>
                             </div>
                         </div>
@@ -341,7 +393,7 @@
                                                 <span
                                                     style="color: #00bdd6; font-weight: 700;">${{ number_format($related->sale_price, 2) }}</span>
                                             @else
-                                                {{ $related->price ? '$' . number_format($related->price, 2) : 'Contact for Price' }}
+                                                {{ (float) $related->price > 0 ? '$' . number_format($related->price, 2) : 'Call for price' }}
                                             @endif
                                         </p>
                                     </div>
@@ -398,6 +450,23 @@
             transform: none !important;
             filter: none !important;
         }
+
+        /* Product description + help box */
+        .product-details__description-content { font-size: 17px; line-height: 1.8; color: #4a5568; }
+        .product-details__description-content h2,
+        .product-details__description-content h3,
+        .product-details__description-content h4 { color: #0d2137; font-weight: 800; margin: 28px 0 12px; }
+        .product-details__description-content p { margin: 0 0 16px; }
+        .product-details__description-content ul,
+        .product-details__description-content ol { padding-left: 22px; margin: 0 0 18px; }
+        .product-details__description-content li { margin-bottom: 6px; }
+        .product-details__description-content table { width: 100%; border-collapse: collapse; margin: 0 0 20px; }
+        .product-details__description-content th,
+        .product-details__description-content td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+        .product-details__description-content th { background: #f8f9fb; color: #0d2137; }
+        .hc-help { margin: 0 0 25px; padding: 16px 20px; background: #f8f9fb; border-left: 4px solid #00bdd6; border-radius: 6px; font-size: 15px; line-height: 1.7; color: #4a5568; }
+        .hc-help strong { display: block; color: #0d2137; margin-bottom: 2px; }
+        .hc-help a { color: #0a7ac2; font-weight: 700; }
 
         /* Swiper Gallery Layout Fix */
         .product-details__left-inner {
@@ -481,7 +550,7 @@
             const variant = getCurrentVariant();
             if (variant) {
                 const price = parseFloat(variant.price.amount);
-                document.getElementById('productPrice').textContent = '$' + (price * currentQty).toFixed(2);
+                if (price > 0) { document.getElementById('productPrice').textContent = '$' + (price * currentQty).toFixed(2); }
             }
         }
 
@@ -518,9 +587,9 @@
                 body: JSON.stringify({
                     variantId: variant.id,
                     quantity: currentQty,
-                    title: '{{ $product->name }}',
+                    title: {!! json_encode($product->name, JSON_HEX_TAG) !!},
                     price: variant.price.amount,
-                    image: '{{ $product->main_image }}'
+                    image: {!! json_encode($product->main_image, JSON_HEX_TAG) !!}
                 })
             })
                 .then(r => r.json())
@@ -533,7 +602,7 @@
                     if (data.success) {
                         msg.style.background = '#e8f5e9';
                         msg.style.color = '#2e7d32';
-                        msg.innerHTML = '✓ Product added! <a href="/cart" style="font-weight:bold; color:#1E3A5F; text-decoration:underline; margin-left:8px;">View Cart &rarr;</a>';
+                        msg.innerHTML = '&#10003; Product added! <a href="/cart" style="font-weight:bold; color:#1E3A5F; text-decoration:underline; margin-left:8px;">View Cart &rarr;</a>';
                     } else {
                         msg.style.background = '#ffebee';
                         msg.style.color = '#c62828';

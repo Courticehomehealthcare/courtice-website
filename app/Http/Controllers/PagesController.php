@@ -264,8 +264,8 @@ class PagesController extends Controller
                 'name' => $e['node']['title'],
                 'slug' => $e['node']['handle'],
                 'description' => $e['node']['description'] ?? '',
-                'price' => $comparePrice ?: $currentPrice,
-                'sale_price' => $comparePrice ? $currentPrice : null,
+                'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
+                'sale_price' => ((float) $comparePrice > (float) $currentPrice) ? $currentPrice : null,
                 'main_image' => $e['node']['images']['edges'][0]['node']['url'] ?? null,
                 'is_available' => $e['node']['availableForSale'] ?? false
             ];
@@ -381,8 +381,8 @@ class PagesController extends Controller
                 'name' => $e['node']['title'],
                 'slug' => $e['node']['handle'],
                 'description' => $e['node']['description'] ?? '',
-                'price' => $comparePrice ?: $currentPrice,
-                'sale_price' => $comparePrice ? $currentPrice : null,
+                'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
+                'sale_price' => ((float) $comparePrice > (float) $currentPrice) ? $currentPrice : null,
                 'main_image' => $e['node']['images']['edges'][0]['node']['url'] ?? null,
                 'is_available' => $e['node']['availableForSale'] ?? false
             ];
@@ -403,7 +403,8 @@ class PagesController extends Controller
         $data = $this->shopify->query('
             query($handle: String!) {
                 productByHandle(handle: $handle) {
-                    id title description handle
+                    id title description descriptionHtml handle productType vendor
+                    seo { title description }
                     images(first: 10) { edges { node { url altText } } }
                     options { name values }
                     variants(first: 100) {
@@ -437,18 +438,21 @@ class PagesController extends Controller
             'name' => $productData['title'],
             'slug' => $productData['handle'],
             'description' => $productData['description'],
+            'description_html' => $productData['descriptionHtml'] ?? nl2br(e($productData['description'])),
             'small_description' => Str::limit(strip_tags($productData['description']), 160),
             'main_image' => $productData['images']['edges'][0]['node']['url'] ?? null,
-            'price' => $comparePrice ?: $currentPrice,
-            'sale_price' => $comparePrice ? $currentPrice : null,
+            'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
+            'sale_price' => ((float) $comparePrice > (float) $currentPrice) ? $currentPrice : null,
             'images' => collect($productData['images']['edges'])->skip(1)->map(fn($e) => (object)['image' => $e['node']['url']]),
             'category' => (object)[
                 'categoriename' => $productData['collections']['edges'][0]['node']['title'] ?? 'Shop',
                 'slug' => $productData['collections']['edges'][0]['node']['handle'] ?? 'shop'
             ],
-            'meta_title' => $productData['title'],
-            'meta_description' => Str::limit(strip_tags($productData['description']), 160),
+            'meta_title' => trim($productData['seo']['title'] ?? '') ?: $productData['title'],
+            'meta_description' => trim($productData['seo']['description'] ?? '') ?: (trim(strip_tags($productData['description'])) !== '' ? Str::limit(strip_tags($productData['description']), 155) : 'Shop ' . $productData['title'] . ' at Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.'),
             'meta_keywords' => '',
+            'brand' => $productData['vendor'] ?? null,
+            'product_type' => $productData['productType'] ?? null,
             'shopify_options' => $productData['options'],
             'shopify_variants' => collect($productData['variants']['edges'])->map(fn($e) => $e['node']),
             'is_available' => collect($productData['variants']['edges'])->contains(fn($v) => $v['node']['availableForSale'])
@@ -485,8 +489,8 @@ class PagesController extends Controller
                     return (object)[
                         'name' => $p['title'],
                         'slug' => $p['handle'],
-                        'price' => $comparePrice ?: $currentPrice,
-                        'sale_price' => $comparePrice ? $currentPrice : null,
+                        'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
+                        'sale_price' => ((float) $comparePrice > (float) $currentPrice) ? $currentPrice : null,
                         'main_image' => $p['images']['edges'][0]['node']['url'] ?? null,
                         'is_available' => $p['availableForSale'] ?? false
                     ];
