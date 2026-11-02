@@ -571,6 +571,6 @@ class PagesController extends Controller
 
     public function not_found()
     {
-        return view('pages/404');
+        return response()->view('pages.404', [], 404);
     }
 }
