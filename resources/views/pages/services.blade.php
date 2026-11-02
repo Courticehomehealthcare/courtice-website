@@ -420,7 +420,7 @@
                                 <a href="{{ service_url($detailSlug) }}">{{ $service->ServicesTitle }}</a>
                             </h3>
                             <p class="blog-five__text">
-                                {{ \Illuminate\Support\Str::limit(strip_tags($service->ServicesText), 90) }}
+                                {{ hc_excerpt($service->ServicesText, 90) }}
                             </p>
                             <div class="blog-five__read-more">
                                 <a href="{{ service_url($detailSlug) }}">Read More <span

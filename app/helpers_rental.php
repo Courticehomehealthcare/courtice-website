@@ -27,3 +27,19 @@ if (!function_exists('service_url')) {
         return $absolute ? url($path) : $path;
     }
 }
+
+if (!function_exists('hc_excerpt')) {
+    /**
+     * Plain-text excerpt for cards / meta descriptions from page HTML:
+     * starts after the first </h1>, strips tags, decodes entities (&bull; &amp; ...), collapses whitespace.
+     */
+    function hc_excerpt($html, $limit = 120)
+    {
+        $html = (string) $html;
+        if (preg_match('/<\/h1>(.*)/si', $html, $m)) { $html = $m[1]; }
+        $html = preg_replace('/>\s*</', '> <', $html);
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim(preg_replace('/\s+/u', ' ', $text));
+        return \Illuminate\Support\Str::limit($text, $limit);
+    }
+}

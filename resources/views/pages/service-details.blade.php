@@ -9,7 +9,7 @@
                                             <link rel="stylesheet" href="' . asset('assets/css/module-css/page-header.css') . '"/>';
     $title = $service->ServicesTitle;
     $subtitle = $service->ServicesTitle;
-    $metaDescription = $service->seo_description ?: \Illuminate\Support\Str::limit(strip_tags($service->ServicesText), 160);
+    $metaDescription = $service->seo_description ?: hc_excerpt($service->ServicesText, 160);
     $metaKeywords = $service->seo_keywords;
 @endphp
 @section('content')
@@ -46,7 +46,7 @@
                                                         href="{{ service_url($subSlug) }}">{{ $sub->ServicesTitle }}</a>
                                                 </div>
                                                 <p class="blog-five__text">
-                                                    {{ \Illuminate\Support\Str::limit(strip_tags($sub->ServicesText), 120) }}
+                                                    {{ hc_excerpt($sub->ServicesText, 120) }}
                                                 </p>
                                                 <div class="blog-five__read-more">
                                                     <a href="{{ service_url($subSlug) }}">Learn More <span
