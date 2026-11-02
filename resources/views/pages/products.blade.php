@@ -581,4 +581,18 @@
     </div>
 </section>
 
+<style>
+    /* Courtice shop look: soft brand tints, depth and a gentle teal glow */
+    .shop-container { background: linear-gradient(180deg, #f5f3fb 0%, #eefafc 60%, #f7fbfd 100%) !important; }
+    .shop-sidebar, .filter-bar { border: 1px solid #e6e1f5 !important; box-shadow: 0 8px 24px rgba(46,42,79,.08) !important; }
+    .sidebar-link.active { background: linear-gradient(90deg, #d9f5fa, #eafafd) !important; box-shadow: inset 3px 0 0 #00bdd6; }
+    .col-xl-9 .shop-header { background: linear-gradient(135deg, #fff 0%, #f1f9fc 100%) !important; border: 1px solid #e6e1f5 !important; border-left: 6px solid #00bdd6 !important; box-shadow: 0 8px 24px rgba(46,42,79,.08); }
+    .category-card { background: #fff !important; border: 1px solid #ebe7f7 !important; box-shadow: 0 6px 18px rgba(46,42,79,.08); }
+    .product-card { border: 1px solid #ebe7f7 !important; box-shadow: 0 6px 18px rgba(46,42,79,.08) !important; }
+    .product-card:hover { box-shadow: 0 18px 40px rgba(0,189,214,.25), 0 0 0 1px rgba(0,189,214,.35) !important; }
+    .hc-grid .product-card__img { background: radial-gradient(circle at 50% 40%, #fff 0%, #eef3f8 100%) !important; }
+    .hc-grid .product-card__price { display: inline-flex !important; align-self: flex-start; background: #e3f8fc; color: #0089a0 !important; padding: 3px 12px; border-radius: 999px; }
+    .product-card__btn { background: linear-gradient(135deg, #2e2a4f, #3f3a6e) !important; }
+    .product-card__btn:hover, .product-card:hover .product-card__btn { background: linear-gradient(135deg, #00a7bd, #00bdd6) !important; box-shadow: 0 8px 20px rgba(0,189,214,.35); }
+</style>
 @endsection

@@ -695,4 +695,14 @@
     <x-mobileMenu />
     <x-searchPopup />
     <x-scroll-to-top />
+<style>
+    /* Courtice shop look: soft brand tints, depth and a gentle teal glow */
+    .product-details, .product-description, .related-products { background: #f6f4fc !important; }
+    .hc-crumbs { background: #fff !important; border-bottom: 1px solid #e6e1f5 !important; }
+    .product-details__right { background: #fff; border: 1px solid #ebe7f7; border-radius: 20px; padding: 28px 32px; box-shadow: 0 8px 24px rgba(46,42,79,.08); }
+    #shop-details-one__carousel { border-color: #ebe7f7 !important; box-shadow: 0 8px 24px rgba(46,42,79,.08); }
+    .product-details__price-box #productPrice { background: #e3f8fc; color: #0089a0 !important; padding: 2px 16px; border-radius: 999px; display: inline-block; }
+    .product-details__description { background: #fff; border-radius: 20px; padding: 10px 30px 30px; box-shadow: 0 8px 24px rgba(46,42,79,.08); }
+    .hc-help { background: #f1f9fc; }
+</style>
 @endsection
