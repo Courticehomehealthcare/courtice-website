@@ -191,14 +191,14 @@ class PagesController extends Controller
             $category = (object)[
                 'categoriename' => 'Shop by Category',
                 'slug' => 'all-products',
-                'meta_title' => 'Shop All Categories',
-                'meta_description' => 'Explore our categories of home health care products.',
+                'meta_title' => 'Shop Home Health Care Supplies',
+                'meta_description' => 'Browse mobility aids, bath safety equipment, compression garments and medical supplies from Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.',
                 'meta_keywords' => ''
             ];
             $products = collect();
             $categories = collect();
             $pageInfo = ['hasNextPage' => false, 'hasPreviousPage' => false, 'startCursor' => null, 'endCursor' => null];
-            return view('pages/products', compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
+            return $this->shopView(compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
         }
 
         $is_root = true;
@@ -206,8 +206,8 @@ class PagesController extends Controller
         $category = (object)[
             'categoriename' => 'Shop by Category',
             'slug' => 'all-products',
-            'meta_title' => 'Shop All Categories',
-            'meta_description' => 'Explore our categories of home health care products.',
+            'meta_title' => 'Shop Home Health Care Supplies',
+            'meta_description' => 'Browse mobility aids, bath safety equipment, compression garments and medical supplies from Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.',
             'meta_keywords' => 'home health care, medical supplies, mobility aids'
         ];
 
@@ -233,7 +233,7 @@ class PagesController extends Controller
             'image' => $e['node']['image']['url'] ?? asset('assets/images/resources/no-image.jpg')
         ]);
 
-        return view('pages/products', compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
+        return $this->shopView(compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
     }
 
     public function products(Request $request, $slug)
@@ -264,6 +264,7 @@ class PagesController extends Controller
                 collectionByHandle(handle: $handle) {
                     title
                     description
+                    descriptionHtml
                     seo { title description }
                     products(first: $first, last: $last, after: $after, before: $before, sortKey: $sortKey, reverse: $reverse, filters: $filters) {
                         pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
@@ -302,6 +303,10 @@ class PagesController extends Controller
             $data['data'] = null;
         }
 
+        if (isset($data['data']) && array_key_exists('collectionByHandle', $data['data']) && $data['data']['collectionByHandle'] === null) {
+            abort(404);
+        }
+
         if (!isset($data['data']) || !isset($data['data']['collectionByHandle'])) {
             $category = (object)[
                 'categoriename' => 'Products',
@@ -314,7 +319,7 @@ class PagesController extends Controller
             $categories = collect();
             $pageInfo = ['hasNextPage' => false, 'hasPreviousPage' => false, 'startCursor' => null, 'endCursor' => null];
             $is_root = false;
-            return view('pages/products', compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
+            return $this->shopView(compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
         }
 
         $collectionData = $data['data']['collectionByHandle'];
@@ -323,8 +328,9 @@ class PagesController extends Controller
         $category = (object)[
             'categoriename' => $collectionData['title'],
             'slug' => $slug,
-            'meta_title' => $collectionData['seo']['title'] ?? $collectionData['title'],
-            'meta_description' => $collectionData['seo']['description'] ?? Str::limit(strip_tags($collectionData['description'] ?? ''), 160),
+            'description_html' => $collectionData['descriptionHtml'] ?? '',
+            'meta_title' => trim($collectionData['seo']['title'] ?? '') ?: $collectionData['title'],
+            'meta_description' => trim($collectionData['seo']['description'] ?? '') ?: Str::limit(trim(strip_tags($collectionData['description'] ?? '')), 160),
             'meta_keywords' => ''
         ];
 
@@ -351,7 +357,7 @@ class PagesController extends Controller
         ]);
 
         $is_root = false;
-        return view('pages/products', compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
+        return $this->shopView(compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
     }
 
     public function product_details($slug)
@@ -567,6 +573,36 @@ class PagesController extends Controller
     {
         $page = StaticPage::where('slug', $slug)->where('is_active', true)->firstOrFail();
         return view('pages.static_page', compact('page'));
+    }
+
+    private function shopView(array $data)
+    {
+        $c = $data['category'];
+        $name = $c->categoriename ?? 'Shop';
+        $title = trim($c->meta_title ?? '') ?: $name;
+        if (stripos($title, 'Courtice') === false) { $title .= ' | Courtice Home Health Care'; }
+        $desc = trim(preg_replace('/\s+/', ' ', strip_tags($c->meta_description ?? '')));
+        if ($desc === '') { $desc = 'Shop ' . $name . ' at Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.'; }
+        $first = isset($data['products']) ? $data['products']->first() : null;
+        $data['seo'] = (object) [
+            'meta_title'       => $title,
+            'meta_description' => $desc,
+            'meta_keywords'    => $c->meta_keywords ?? '',
+            'og_title'         => $title,
+            'og_description'   => $desc,
+            'og_image'         => $first->main_image ?? null,
+            'canonical_url'    => url()->current(),
+        ];
+        $data['breadcrumbJson'] = ($data['is_root'] ?? false) ? null : json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => url('/products')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $name, 'item' => url()->current()],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+        return view('pages/products', $data);
     }
 
     public function not_found()

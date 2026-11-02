@@ -1,6 +1,6 @@
 
 @extends('layouts.layout3')
-@section('title', (isset($category->meta_title) ? $category->meta_title : ($category->categoriename ?? 'Products')) . ' || Courtice Home Health Care')
+@section('title', isset($seo) ? $seo->meta_title : (($category->categoriename ?? 'Products') . ' | Courtice Home Health Care'))
 @section('meta_description', $category->meta_description ?? '')
 @section('meta_keywords', $category->meta_keywords ?? '')
 
@@ -29,7 +29,7 @@
         margin-bottom: 50px;
     }
 
-    .shop-header h2 {
+    .shop-header h1, .shop-header h2 {
         font-size: 42px;
         font-weight: 800;
         color: var(--shop-purple);
@@ -232,6 +232,10 @@
 
 <x-strickyHeaderThree/>
 
+@if(!empty($breadcrumbJson))
+<script type="application/ld+json">{!! $breadcrumbJson !!}</script>
+@endif
+
 <section class="shop-container">
     <div class="container">
         @if(session('success'))
@@ -243,7 +247,8 @@
 
         @if($is_root)
             <div class="shop-header">
-                <h2>Shop by Category</h2>
+                <h1>Shop by Category</h1>
+                <p style="max-width:720px;margin:0 auto 20px;color:#555;font-size:17px;line-height:1.6;">Browse mobility aids, bath safety equipment, compression garments and medical supplies. Not sure what you need? Call <a href="tel:+19057210004" style="color:var(--shop-purple);font-weight:700;">(905) 721-0004</a> and our Courtice team will help.</p>
                 <ul class="shop-breadcrumb">
                     <li><a href="{{ url('/') }}">Home</a></li>
                     <li>/</li>
@@ -406,7 +411,7 @@
                 <!-- Product Grid -->
                 <div class="col-xl-9 col-lg-8">
                     <div class="shop-header" style="text-align: left; margin-bottom: 30px; background: linear-gradient(to right, #f8f9fa, #fff); padding: 30px; border-radius: 16px; border-left: 4px solid #00bdd6;">
-                        <h2 style="margin-bottom: 8px; font-size: 32px; font-weight: 800; color: var(--shop-purple);">{{ $category->categoriename }}</h2>
+                        <h1 style="margin-bottom: 8px; font-size: 32px; font-weight: 800; color: var(--shop-purple);">{{ $category->categoriename }}</h1>
                         <ul class="shop-breadcrumb" style="justify-content: flex-start; margin: 0; font-size: 14px;">
                             <li><a href="{{ url('/') }}" style="color: #666;">Home</a></li>
                             <li style="margin: 0 10px; color: #ccc;">/</li>
@@ -416,6 +421,9 @@
                         </ul>
                     </div>
 
+                    @if(trim(strip_tags($category->description_html ?? '')) !== '')
+                    <div class="category-intro" style="background:#fff;border:1px solid #f0f0f0;border-radius:12px;padding:20px 25px;margin-bottom:30px;color:#444;line-height:1.7;">{!! $category->description_html !!}</div>
+                    @endif
                     <!-- Top Control Bar -->
                     <div class="filter-bar" style="background: #ffffff; padding: 15px 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
                         <div style="font-size: 14px; font-weight: 600; color: #777;">
@@ -495,7 +503,7 @@
                                                     <span style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 5px;">${{ number_format($product->price, 2) }}</span>
                                                     <span>${{ number_format($product->sale_price, 2) }}</span>
                                                 @else
-                                                    ${{ number_format($product->price, 2) }}
+                                                    @if((float) $product->price > 0)${{ number_format($product->price, 2) }}@else<span style="font-size:16px;">Call for price</span>@endif
                                                 @endif
                                             </p>
                                         </div>
