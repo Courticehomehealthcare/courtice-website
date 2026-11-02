@@ -459,6 +459,14 @@
                         .hc-filter-inline .hc-apply { background: #2e2a4f; color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
                         .hc-filter-inline .hc-apply:hover { background: #00bdd6; }
                         .hc-filter-inline .hc-clear { font-size: 13px; color: #999; text-decoration: none; }
+                        /* compact, evenly spaced product grid (fills the width, 2-5 cards per row) */
+                        .hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 22px; }
+                        .hc-grid .product-card { margin-bottom: 0 !important; }
+                        .hc-grid .product-card__img { height: 210px !important; padding: 12px !important; }
+                        .hc-grid .product-card__content { padding: 16px 16px 18px !important; }
+                        .hc-grid .product-card__title { font-size: 15px !important; min-height: 44px !important; margin-bottom: 8px !important; }
+                        .hc-grid .product-card__price { font-size: 18px !important; margin: 0 !important; }
+                        .hc-grid .product-card__btn { margin-top: 14px !important; padding: 10px !important; font-size: 14px !important; border-radius: 10px !important; }
                         /* equal photo box on every product card */
                         .product-card__img { height: 260px !important; padding: 16px !important; background: #fff !important; }
                         .product-card__img a { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
@@ -473,9 +481,9 @@
                         }
                     </style>
 
-                    <div class="row">
+                    <div class="hc-grid">
                         @foreach($products as $product)
-                            <div class="col-xl-4 col-lg-6 col-md-6 mb-4">
+                            <div class="hc-grid-item">
                                 <div class="product-card">
                                     <div class="product-card__img">
                                         <a href="{{ route('product-details', $product->slug) }}">
