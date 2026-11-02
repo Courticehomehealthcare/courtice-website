@@ -53,7 +53,8 @@
         <ul>
             <li><a href="{{ service_url('in-store-shopping-expert-consultations') }}">In-Store Shopping &amp; Consultations</a></li>
             <li><a href="{{ service_url('online-shopping') }}">Online Shopping</a></li>
-            <li><a href="{{ service_url('product-rentals') }}">Medical Equipment Rentals &amp; Mobility Solutions</a></li>
+            <li><a href="{{ service_url('funding-insurance') }}">Funding &amp; Insurance</a></li>
+            <li><a href="{{ service_url('healthcare-professionals') }}">Healthcare Professionals</a></li>
         </ul>
     </li>
 
