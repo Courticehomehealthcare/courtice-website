@@ -126,7 +126,7 @@
                         <div class="footer-widget-three__newsletter-box">
                             <h4 class="footer-widget-three__title">Stay Connected</h4>
                             <span class="footer-widget-three__newsletter-text" style="color:white;">
-                                {!! optional($siteSettings)->description ?? 'Dental care is essential for maintaining oral health and overall well-being' !!}
+                                {!! optional($siteSettings)->description ?? 'Courtice Home Health Care offers mobility aids, bath safety equipment, compression garments and medical equipment rentals in Courtice, Ontario.' !!}
                             </span>
                             <form id="newsletterForm" class="footer-widget-three__newsletter">
                                 @csrf

@@ -33,50 +33,14 @@ class PagesController extends Controller
         return view('pages/coming-soon');
     }
 
-    public function doctor()
-    {
-        return view('pages/doctor');
-    }
 
-    public function doctor_carousel()
-    {
-        return view('pages/doctor-carousel');
-    }
 
-    public function doctor_details()
-    {
-        return view('pages/doctor-details');
-    }
 
-    public function project()
-    {
-        return view('pages/project');
-    }
 
-    public function project_carousel()
-    {
-        return view('pages/project-carousel');
-    }
 
-    public function project_details()
-    {
-        return view('pages/project-details');
-    }
 
-    public function testimonials()
-    {
-        return view('pages/testimonials');
-    }
 
-    public function testimonial_carousel()
-    {
-        return view('pages/testimonial-carousel');
-    }
 
-    public function pricing()
-    {
-        return view('pages/pricing');
-    }
 
     public function appoinment()
     {
@@ -111,10 +75,6 @@ class PagesController extends Controller
         return view('pages/services', compact('seo', 'services', 'banners', 'servicesFaqs', 'rentals', 'shipping', 'fittings'));
     }
 
-    public function service_carousel()
-    {
-        return view('pages/service-carousel');
-    }
 
     public function service_details($slug)
     {

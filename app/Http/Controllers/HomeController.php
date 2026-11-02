@@ -13,18 +13,6 @@ class HomeController extends Controller
     public function __construct(private ShopifyStorefrontService $shopify)
     {
     }
-    public function index()
-    {
-        return view('index');
-    }
-    public function index2()
-    {
-        return view('index2');
-    }
-    public function index3()
-    {
-        return view('index3');
-    }
     public function index4()
     {
         $carousels = Carousel::where(function($query) {
@@ -72,33 +60,5 @@ class HomeController extends Controller
             ->get();
         $slidingTexts = SlidingText::orderByDesc('id')->get();
         return view('index4', compact('featuredServices', 'featuredProductServices', 'featuredProducts', 'homeFaqs', 'blogs', 'carousels', 'aboutCarousels', 'slidingTexts', 'clientImages'));
-    }
-    public function index5()
-    {
-        return view('index5');
-    }
-    public function index_dark()
-    {
-        return view('index-dark');
-    }
-    public function index_one_page()
-    {
-        return view('index-one-page');
-    }
-    public function index2_one_page()
-    {
-        return view('index2-one-page');
-    }
-    public function index3_one_page()
-    {
-        return view('index3-one-page');
-    }
-    public function index4_one_page()
-    {
-        return view('index4-one-page');
-    }
-    public function index5_one_page()
-    {
-        return view('index5-one-page');
     }
 }

@@ -10,15 +10,12 @@ Route::get('/', [HomeController::class, 'index4'])->name('index4');
 
 // ===== PUBLIC PAGES =====
 Route::get('about', [PagesController::class, 'about'])->name('about');
-Route::get('doctor', [PagesController::class, 'doctor'])->name('doctor');
-Route::get('doctor-carousel', [PagesController::class, 'doctor_carousel'])->name('doctor-carousel');
-Route::get('doctor-details', [PagesController::class, 'doctor_details'])->name('doctor-details');
-Route::get('project', [PagesController::class, 'project'])->name('project');
-Route::get('project-carousel', [PagesController::class, 'project_carousel'])->name('project-carousel');
-Route::get('project-details', [PagesController::class, 'project_details'])->name('project-details');
-Route::get('testimonials', [PagesController::class, 'testimonials'])->name('testimonials');
-Route::get('testimonial-carousel', [PagesController::class, 'testimonial_carousel'])->name('testimonial-carousel');
-Route::get('pricing', [PagesController::class, 'pricing'])->name('pricing');
+// Removed theme demo pages (never part of the Courtice site): permanent 410 Gone
+foreach (['doctor','doctor-carousel','doctor-details','project','project-carousel','project-details','testimonials','testimonial-carousel','pricing','service-carousel'] as $removedSlug) {
+    Route::get($removedSlug, function () {
+        return response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed</title><h1>This page has been removed</h1><p><a href="/">Back to Courtice Home Health Care</a></p>', 410);
+    });
+}
 Route::get('appoinment', [PagesController::class, 'appoinment'])->name('appoinment');
 Route::get('faq', [PagesController::class, 'faq'])->name('faq');
 Route::get('services', [PagesController::class, 'services'])->name('services');
@@ -49,7 +46,6 @@ Route::any('{legacy}', function () {
 Route::get('rental', function () { return app(PagesController::class)->service_details('product-rentals'); })->name('rental.hub');
 Route::get('rental/{slug}', [PagesController::class, 'service_details'])->where('slug', '[A-Za-z0-9_\-]+')->name('rental.details');
 Route::get('services/{slug}', [PagesController::class, 'service_details'])->where('slug', '.*')->name('services.details');
-Route::get('service-carousel', [PagesController::class, 'service_carousel'])->name('service-carousel');
 
 
 Route::redirect('coming-soon', '/products', 301)->name('coming-soon');

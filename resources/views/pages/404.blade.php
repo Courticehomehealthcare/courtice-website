@@ -49,7 +49,7 @@
     <!--Error Page End-->
 
        
-<x-footer/>
+<x-footerThree />
 <x-mobileMenu/>
 <x-searchPopup/>
 <x-scroll-to-top/>
