@@ -22,6 +22,8 @@
 
     @php
         $hcPrice = (float) ($product->sale_price ?: $product->price);
+        $hcLimit = (float) config('shop.online_max_price', 300);
+        $hcOver = $hcPrice > $hcLimit;
         $hcWas = $product->sale_price ? (float) $product->price : 0;
         $hcVariant0 = collect($product->shopify_variants)->first();
         $hcCurrency = data_get($hcVariant0, 'price.currencyCode', 'CAD');
@@ -157,7 +159,7 @@
                 </div>
 
                 <div class="col-lg-6 col-xl-6">
-                    <div class="product-details__right">
+                    <div class="product-details__right{{ $hcOver ? ' hc-over' : '' }}">
                         <div class="product-details__top">
                             <h1 class="product-details__title"
                                 style="font-size: 32px; font-weight: 800; color: #061738; margin-bottom: 5px;">
@@ -269,6 +271,17 @@
                         @endif
 
 
+                        <div class="hc-instore">
+                            <strong>Best chosen in person</strong>
+                            <p>Items over ${{ number_format($hcLimit, 0) }} are sold in our Courtice store, so our team can fit, demonstrate and help you choose the right one. The price above is the price you pay in store.</p>
+                            <ul>
+                                <li><i class="fa fa-map-marker-alt"></i> 1423 King St E, Unit 5, Courtice</li>
+                                <li><i class="fa fa-clock"></i> Mon-Fri 9-5 &middot; Sat 11-2 &middot; Sun closed</li>
+                                <li><i class="fa fa-phone"></i> <a href="tel:+19057210004">(905) 721-0004</a></li>
+                            </ul>
+                            <a class="hc-instore-btn" href="tel:+19057210004">Call the store</a>
+                            <a class="hc-instore-btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=1423+King+St+E+Unit+5+Courtice+ON">Get directions</a>
+                        </div>
                         <div id="cartMessage"
                             style="margin-top: 15px; display: none; padding: 10px 15px; border-radius: 6px; font-weight: 600;">
                         </div>
@@ -552,6 +565,16 @@
             }
         }
 
+        const HC_LIMIT = {{ json_encode($hcLimit) }};
+        function hcApplyLimit() {
+            const v = getCurrentVariant();
+            const p = v ? parseFloat(v.price.amount) : 0;
+            const box = document.querySelector('.product-details__right');
+            if (box) box.classList.toggle('hc-over', p > HC_LIMIT);
+        }
+        const hcOrigUpdate = updateVariantInfo;
+        updateVariantInfo = function () { hcOrigUpdate(); hcApplyLimit(); };
+
         function changeQty(amt) {
             currentQty = Math.max(1, currentQty + amt);
             document.getElementById('quantity').value = currentQty;
@@ -604,7 +627,7 @@
                     } else {
                         msg.style.background = '#ffebee';
                         msg.style.color = '#c62828';
-                        msg.innerHTML = 'Failed to add product to cart.';
+                        msg.innerHTML = data.error || 'Failed to add product to cart.';
                     }
                 })
                 .catch(err => {
@@ -710,5 +733,16 @@
     .product-details__price-box #productPrice { background: #e3f8fc; color: #0089a0 !important; padding: 2px 16px; border-radius: 999px; display: inline-block; }
     .product-details__description { background: #fff; border-radius: 20px; padding: 10px 30px 30px; box-shadow: 0 8px 24px rgba(46,42,79,.08); }
     .hc-help { background: #f1f9fc; }
+    .hc-instore { display: none; margin: 8px 0 22px; padding: 18px 20px; background: #fff7e6; border: 1px solid #f3d9a4; border-left: 4px solid #e0a100; border-radius: 10px; color: #4a3b00; font-size: 15px; line-height: 1.6; }
+    .hc-instore strong { display: block; color: #0d2137; font-size: 17px; margin-bottom: 4px; }
+    .hc-instore p { margin: 0 0 10px; }
+    .hc-instore ul { list-style: none; padding: 0; margin: 0 0 14px; }
+    .hc-instore li i { width: 20px; color: #0089a0; }
+    .hc-instore a { color: #0a7ac2; font-weight: 700; }
+    .hc-instore .hc-instore-btn { display: inline-block; padding: 10px 20px; margin: 0 8px 6px 0; background: #0d1e3b; color: #fff; border-radius: 10px; text-decoration: none; }
+    .hc-instore .hc-instore-btn.alt { background: #fff; color: #0d1e3b; border: 2px solid #0d1e3b; padding: 8px 18px; }
+    .product-details__right.hc-over .hc-instore { display: block; }
+    .product-details__right.hc-over .product-details__quantity,
+    .product-details__right.hc-over .product-details__buttons-boxes { display: none !important; }
 </style>
 @endsection

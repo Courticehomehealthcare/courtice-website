@@ -6,10 +6,37 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    /** Maximum allowed for online checkout (CAD). Larger orders: call or visit the store. */
-    private const ONLINE_ORDER_LIMIT = 200;
-
     public function __construct(private ShopifyStorefrontService $shopify) {}
+
+    /** Highest listed (pre-tax) price an item can have to be bought online. Set in config/shop.php. */
+    private function onlineLimit(): float
+    {
+        return (float) config('shop.online_max_price', 300);
+    }
+
+    private function limitMessage(): string
+    {
+        return 'Items priced over $' . number_format($this->onlineLimit(), 0) .
+            ' are sold in store so our team can help you choose. Please call +1 (905) 721-0004 or visit our Courtice store.';
+    }
+
+    /** Real prices straight from Shopify (never trust the browser). Returns [variantId => price]. */
+    private function variantPrices(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter($ids)));
+        if (empty($ids)) return [];
+        $data = $this->shopify->query(
+            'query($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id price { amount } } } }',
+            ['ids' => $ids]
+        );
+        $out = [];
+        foreach (($data['data']['nodes'] ?? []) as $n) {
+            if (is_array($n) && !empty($n['id'])) {
+                $out[$n['id']] = (float) ($n['price']['amount'] ?? 0);
+            }
+        }
+        return $out;
+    }
 
     public function index()
     {
@@ -23,6 +50,16 @@ class CartController extends Controller
         $variantId = $request->input('variantId');
         $qty = max(1, min(20, (int) $request->input('quantity', 1)));
 
+        // Check the real price with Shopify, not the price the browser sent
+        $prices = $this->variantPrices([$variantId]);
+        $realPrice = $prices[$variantId] ?? 0;
+        if ($realPrice <= 0) {
+            return response()->json(['success' => false, 'error' => 'This item is not available to order online. Please call +1 (905) 721-0004.'], 422);
+        }
+        if ($realPrice > $this->onlineLimit()) {
+            return response()->json(['success' => false, 'error' => $this->limitMessage()], 422);
+        }
+
         if (isset($cart[$variantId])) {
             $cart[$variantId]['quantity'] = min(20, $cart[$variantId]['quantity'] + $qty);
         } else {
@@ -30,7 +67,7 @@ class CartController extends Controller
                 'variantId' => $variantId,
                 'quantity'  => $qty,
                 'title'     => html_entity_decode($request->input('title')),
-                'price'     => $request->input('price'),
+                'price'     => $realPrice,
                 'image'     => $request->input('image'),
                 'slug'      => $request->input('slug'),
             ];
@@ -75,10 +112,11 @@ class CartController extends Controller
             ['id' => $variantId]
         );
         $amount = (float) ($priceData['data']['node']['price']['amount'] ?? 0);
-        if ($amount > 0 && ($amount * $qty) > self::ONLINE_ORDER_LIMIT) {
-            return response()->json(['error' =>
-                'Online orders are limited to $' . self::ONLINE_ORDER_LIMIT .
-                '. Please call +1 (905) 721-0004 or visit our Courtice store for larger purchases.']);
+        if ($amount <= 0) {
+            return response()->json(['error' => 'This item is not available to order online. Please call +1 (905) 721-0004.']);
+        }
+        if ($amount > $this->onlineLimit()) {
+            return response()->json(['error' => $this->limitMessage()]);
         }
 
         $mutation = <<<GQL
@@ -119,12 +157,14 @@ class CartController extends Controller
         $cart = session()->get('cart', []);
         if (empty($cart)) return back()->with('error', 'Your cart is empty.');
 
-        // Business rule: online orders capped at $200 — larger orders in-store or by phone
-        $subtotal = collect($cart)->sum(fn($i) => $i['price'] * $i['quantity']);
-        if ($subtotal > self::ONLINE_ORDER_LIMIT) {
-            return back()->with('error',
-                'Online orders are limited to $' . self::ONLINE_ORDER_LIMIT .
-                '. Please call us at +1 (905) 721-0004 or visit our Courtice store for larger purchases.');
+        // Business rule: every item must be listed at or under the online limit.
+        // Prices are re-checked with Shopify so an edited cart cannot get past it.
+        $prices = $this->variantPrices(array_keys($cart));
+        foreach ($cart as $cartVariantId => $cartItem) {
+            $real = $prices[$cartVariantId] ?? 0;
+            if ($real <= 0 || $real > $this->onlineLimit()) {
+                return back()->with('error', ($cartItem['title'] ?? 'An item in your cart') . ': ' . $this->limitMessage());
+            }
         }
 
         $lineItems = collect($cart)->map(fn($item) => [
