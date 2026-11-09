@@ -382,6 +382,9 @@
                                     @if(!$related->is_available)
                                         <div class="out-of-stock-badge-related">Out of Stock</div>
                                     @endif
+                                    @if(((float) ($related->sale_price ?? 0) ?: (float) $related->price) > (float) config('shop.online_max_price', 300))
+                                        <div class="hc-store-badge-related">Visit store to buy</div>
+                                    @endif
                                     <ul class="single-product-style1__info">
                                         <li>
                                             <a href="{{ route('product-details', $related->slug) }}" title="View Details">
@@ -742,6 +745,7 @@
     .hc-instore .hc-instore-btn { display: inline-block; padding: 10px 20px; margin: 0 8px 6px 0; background: #0d1e3b; color: #fff; border-radius: 10px; text-decoration: none; }
     .hc-instore .hc-instore-btn.alt { background: #fff; color: #0d1e3b; border: 2px solid #0d1e3b; padding: 8px 18px; }
     .product-details__right.hc-over .hc-instore { display: block; }
+    .hc-store-badge-related { position: absolute; top: 10px; left: 10px; z-index: 2; background: #fff7e6; color: #8a5a00; border: 1px solid #f3d9a4; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
     .product-details__right.hc-over .product-details__quantity,
     .product-details__right.hc-over .product-details__buttons-boxes { display: none !important; }
 </style>

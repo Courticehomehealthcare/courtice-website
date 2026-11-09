@@ -507,6 +507,10 @@
                                                 @endif
                                             </p>
                                         </div>
+                                        @php $hcCardPrice = (float) (($product->sale_price ?? 0) ?: $product->price); @endphp
+                                        @if($hcCardPrice > (float) config('shop.online_max_price', 300))
+                                            <div class="hc-store-tag"><i class="fa fa-store"></i> Visit store to buy</div>
+                                        @endif
                                         <a href="{{ route('product-details', $product->slug) }}" class="product-card__btn">View Product</a>
                                     </div>
                                 </div>
@@ -593,6 +597,8 @@
     .hc-grid .product-card__img { background: radial-gradient(circle at 50% 40%, #fff 0%, #eef3f8 100%) !important; }
     .hc-grid .product-card__price { display: inline-flex !important; align-self: flex-start; background: #e3f8fc; color: #0089a0 !important; padding: 3px 12px; border-radius: 999px; }
     .product-card__btn { background: linear-gradient(135deg, #2e2a4f, #3f3a6e) !important; }
+    .hc-store-tag { margin-top: 12px; align-self: flex-start; background: #fff7e6; color: #8a5a00; border: 1px solid #f3d9a4; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+    .hc-store-tag i { margin-right: 4px; }
     .product-card__btn:hover, .product-card:hover .product-card__btn { background: linear-gradient(135deg, #00a7bd, #00bdd6) !important; box-shadow: 0 8px 20px rgba(0,189,214,.35); }
 </style>
 @endsection
