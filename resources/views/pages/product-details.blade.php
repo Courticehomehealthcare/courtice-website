@@ -79,6 +79,11 @@
         .product-details .container, .product-description .container, .related-products .container, .hc-crumbs .container { max-width: min(1560px, 94%); }
     </style>
     <!--Slim breadcrumb End-->
+    @if(count($hcImages) <= 1)
+        <style>
+            .product-details__nav, .product-details__thumb-box { display: none !important; }
+        </style>
+    @endif
 
     <!--Start Product Details-->
     <section class="product-details">
@@ -669,24 +674,24 @@
 
             // Swiper Initialization for main product images
             if (typeof Swiper !== 'undefined') {
-                var shopDetailsThumb = new Swiper('#shop-details-one__thumb', {
+                var shopDetailsThumb = document.querySelector('#shop-details-one__thumb') ? new Swiper('#shop-details-one__thumb', {
                     slidesPerView: 'auto',
                     spaceBetween: 10,
                     freeMode: true,
                     watchSlidesVisibility: true,
                     watchSlidesProgress: true,
                     direction: 'horizontal',
-                });
+                }) : null;
+                var hcMulti = document.querySelectorAll('#shop-details-one__carousel .swiper-slide').length > 1;
                 var shopDetailsCarousel = new Swiper('#shop-details-one__carousel', {
                     slidesPerView: 1,
                     spaceBetween: 0,
+                    allowTouchMove: hcMulti,
                     navigation: {
                         nextEl: '#product-details__swiper-button-next',
                         prevEl: '#product-details__swiper-button-prev',
                     },
-                    thumbs: {
-                        swiper: shopDetailsThumb
-                    }
+                    thumbs: shopDetailsThumb ? { swiper: shopDetailsThumb } : undefined
                 });
             }
         });

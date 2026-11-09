@@ -816,44 +816,7 @@
 
 
 
-  if ($("#shop-details-one__thumb").length) {
-    let testimonialsThumb = new Swiper("#shop-details-one__thumb", {
-      slidesPerView: 3,
-      spaceBetween: 0,
-      speed: 1400,
-      watchSlidesVisibility: true,
-      watchSlidesProgress: true,
-      loop: true,
-      autoplay: {
-        delay: 5000
-      }
-    });
-
-    let testimonialsCarousel = new Swiper("#shop-details-one__carousel", {
-      observer: true,
-      observeParents: true,
-      loop: true,
-      speed: 1400,
-      mousewheel: false,
-      slidesPerView: 1,
-      autoplay: {
-        delay: 5000
-      },
-      thumbs: {
-        swiper: testimonialsThumb
-      },
-      pagination: {
-        el: '#testimonials-one__carousel-pagination',
-        type: 'bullets',
-        clickable: true
-      },
-
-      "navigation": {
-        "nextEl": "#product-details__swiper-button-next",
-        "prevEl": "#product-details__swiper-button-prev"
-      },
-    });
-  }
+  // Product gallery sliders are set up on the product page itself (single-photo safe, no looping clones).
 
 
 
