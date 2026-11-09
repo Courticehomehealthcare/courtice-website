@@ -30,16 +30,17 @@
             '@context' => 'https://schema.org',
             '@type' => 'Product',
             'name' => $product->name,
-            'url' => url()->current(),
+            'url' => $seo->canonical_url,
         ];
         $hcDesc = trim(strip_tags((string) $product->description));
         if ($hcDesc !== '') { $hcSchema['description'] = \Illuminate\Support\Str::limit($hcDesc, 300); }
         if (!empty($hcImages)) { $hcSchema['image'] = $hcImages; }
         if (!empty($product->brand)) { $hcSchema['brand'] = ['@type' => 'Brand', 'name' => $product->brand]; }
+        if (!empty($product->sku)) { $hcSchema['sku'] = $product->sku; }
         if ($hcPrice > 0) {
             $hcSchema['offers'] = [
                 '@type' => 'Offer',
-                'url' => url()->current(),
+                'url' => $seo->canonical_url,
                 'price' => number_format($hcPrice, 2, '.', ''),
                 'priceCurrency' => $hcCurrency,
                 'availability' => $product->is_available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
@@ -94,7 +95,7 @@
                                             <div class="swiper-slide">
                                                 <div class="product-details__img"
                                                     style="height: 500px; background: #fff; display: flex; align-items: center; justify-content: center;">
-                                                    <img src="{{ $product->main_image }}" alt="{{ $product->name }}"
+                                                    <img src="{{ $product->main_image }}" alt="{{ $product->main_image_alt ?: $product->name }}"
                                                         style="max-height: 100%; max-width: 100%; object-fit: contain;">
                                                 </div>
                                             </div>
@@ -103,7 +104,7 @@
                                             <div class="swiper-slide">
                                                 <div class="product-details__img"
                                                     style="height: 500px; background: #fff; display: flex; align-items: center; justify-content: center;">
-                                                    <img src="{{ $gallery->image }}" alt="{{ $product->name }}"
+                                                    <img src="{{ $gallery->image }}" alt="{{ $gallery->alt ?: $product->name }}"
                                                         style="max-height: 100%; max-width: 100%; object-fit: contain;">
                                                 </div>
                                             </div>
@@ -129,7 +130,7 @@
                                             <div class="swiper-slide">
                                                 <div class="product-details__thumb-img"
                                                     style="border: 1px solid #ebebeb; border-radius: 8px; overflow: hidden; height: 100px; width: 100px; cursor: pointer;">
-                                                    <img src="{{ $product->main_image }}" alt="{{ $product->name }}"
+                                                    <img src="{{ $product->main_image }}" alt="{{ $product->main_image_alt ?: $product->name }}"
                                                         style="height: 100%; width: 100%; object-fit: cover;">
                                                 </div>
                                             </div>
@@ -138,7 +139,7 @@
                                             <div class="swiper-slide">
                                                 <div class="product-details__thumb-img"
                                                     style="border: 1px solid #ebebeb; border-radius: 8px; overflow: hidden; height: 100px; width: 100px; cursor: pointer;">
-                                                    <img src="{{ $gallery->image }}" alt="{{ $product->name }}"
+                                                    <img src="{{ $gallery->image }}" alt="{{ $gallery->alt ?: $product->name }}"
                                                         style="height: 100%; width: 100%; object-fit: cover;">
                                                 </div>
                                             </div>
@@ -542,7 +543,7 @@
             const variant = getCurrentVariant();
             if (variant) {
                 const price = parseFloat(variant.price.amount);
-                if (price > 0) { document.getElementById('productPrice').textContent = '$' + (price * currentQty).toFixed(2); }
+                if (price > 0) { document.getElementById('productPrice').textContent = '$' + (price * currentQty).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
             }
         }
 

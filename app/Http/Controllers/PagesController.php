@@ -372,7 +372,7 @@ class PagesController extends Controller
                     variants(first: 100) {
                         edges {
                             node {
-                                id title availableForSale
+                                id title availableForSale sku
                                 price { amount currencyCode }
                                 compareAtPrice { amount }
                                 selectedOptions { name value }
@@ -385,7 +385,11 @@ class PagesController extends Controller
             ['handle' => $slug]
         );
 
-        if (!isset($data['data']) || !isset($data['data']['productByHandle'])) {
+        if (!isset($data['data'])) {
+            Log::error('Shopify product lookup failed', ['handle' => $slug, 'errors' => $data['errors'] ?? null]);
+            abort(503);
+        }
+        if (!isset($data['data']['productByHandle'])) {
             abort(404);
         }
 
@@ -403,9 +407,10 @@ class PagesController extends Controller
             'description_html' => $productData['descriptionHtml'] ?? nl2br(e($productData['description'])),
             'small_description' => Str::limit(strip_tags($productData['description']), 160),
             'main_image' => $productData['images']['edges'][0]['node']['url'] ?? null,
+            'main_image_alt' => trim($productData['images']['edges'][0]['node']['altText'] ?? ''),
             'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
             'sale_price' => ((float) $comparePrice > (float) $currentPrice) ? $currentPrice : null,
-            'images' => collect($productData['images']['edges'])->skip(1)->map(fn($e) => (object)['image' => $e['node']['url']]),
+            'images' => collect($productData['images']['edges'])->skip(1)->map(fn($e) => (object)['image' => $e['node']['url'], 'alt' => trim($e['node']['altText'] ?? '')]),
             'category' => (object)[
                 'categoriename' => $productData['collections']['edges'][0]['node']['title'] ?? 'Shop',
                 'slug' => $productData['collections']['edges'][0]['node']['handle'] ?? 'shop'
@@ -414,6 +419,7 @@ class PagesController extends Controller
             'meta_description' => trim($productData['seo']['description'] ?? '') ?: (trim(strip_tags($productData['description'])) !== '' ? Str::limit(strip_tags($productData['description']), 155) : 'Shop ' . $productData['title'] . ' at Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.'),
             'meta_keywords' => '',
             'brand' => $productData['vendor'] ?? null,
+            'sku' => $mainVariant['sku'] ?? null,
             'product_type' => $productData['productType'] ?? null,
             'shopify_options' => $productData['options'],
             'shopify_variants' => collect($productData['variants']['edges'])->map(fn($e) => $e['node']),
@@ -425,7 +431,7 @@ class PagesController extends Controller
             $relData = $this->shopify->query('
                 query($handle: String!) {
                     collectionByHandle(handle: $handle) {
-                        products(first: 5) {
+                        products(first: 20) {
                             edges {
                                 node {
                                     id title handle
@@ -440,9 +446,10 @@ class PagesController extends Controller
                 }',
                 ['handle' => $product->category->slug]
             );
-            $relatedProducts = collect($relData['data']['collectionByHandle']['products']['edges'])
+            $relatedProducts = collect($relData['data']['collectionByHandle']['products']['edges'] ?? [])
                 ->map(fn($e) => $e['node'])
                 ->filter(fn($p) => $p['handle'] !== $slug)
+                ->sortByDesc(fn($p) => ($p['availableForSale'] ?? false) ? 1 : 0)
                 ->take(4)
                 ->map(function($p) {
                     $currentPrice = $p['priceRange']['minVariantPrice']['amount'];
@@ -459,7 +466,20 @@ class PagesController extends Controller
                 });
         }
 
-        return view('pages/product-details', compact('product', 'relatedProducts'));
+        $seoTitle = trim($product->meta_title ?? '') ?: $product->name;
+        if (stripos($seoTitle, 'Courtice') === false) { $seoTitle .= ' | Courtice Home Health Care'; }
+        $seoDesc = trim(preg_replace('/\s+/', ' ', strip_tags($product->meta_description ?? '')));
+        $seo = (object) [
+            'meta_title'       => $seoTitle,
+            'meta_description' => $seoDesc,
+            'meta_keywords'    => '',
+            'og_title'         => $seoTitle,
+            'og_description'   => $seoDesc,
+            'og_image'         => $product->main_image,
+            'canonical_url'    => url('/product-details/' . $product->slug),
+        ];
+
+        return view('pages/product-details', compact('product', 'relatedProducts', 'seo'));
     }
 
     public function wishlist()
