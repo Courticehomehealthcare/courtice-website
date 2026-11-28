@@ -20,6 +20,12 @@
     <style>
         .hub-page .blog-five__img{aspect-ratio:2/1;overflow:hidden;border-radius:16px}
         .hub-page .blog-five__img img{width:100%;height:100%;object-fit:cover;display:block}
+/*hub-equal*/
+.hub-page .row>[class*="col-"]{display:flex}
+.hub-page .blog-five__single{display:flex;flex-direction:column;width:100%;height:100%}
+.hub-page .blog-five__content{display:flex;flex-direction:column;flex:1 1 auto}
+.hub-page .blog-five__text{flex:1 1 auto}
+.hub-page .blog-five__read-more{margin-top:auto}
         .hc-callbar{margin:40px 0 18px;padding:18px 22px;border-radius:14px;background:#f3effa;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-weight:600;color:#0d1e3b}
         .hc-callbar a{background:#493174;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none}
         .hc-more{border:1px solid #e4e0f0;border-radius:14px;padding:6px 22px;margin-top:10px}
