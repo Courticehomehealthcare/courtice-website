@@ -118,6 +118,35 @@
 .hp .hs-h1{font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 .hp .hs-h1 em{font-style:normal;color:var(--teal-text)}
 @media(max-width:820px){.hp .hs-img.grid{aspect-ratio:auto;min-height:260px}}
+
+.hp .hs-slide{--a:#4b2f7a;--b:#2d1b4e;--tint:#e9e0fa}
+.hp .hs-slide.t1{--a:#5b3a96;--b:#34205f;--tint:#eee6fd}
+.hp .hs-slide.t2{--a:#008ea3;--b:#005a6b;--tint:#d6f3f8}
+.hp .hs-slide.t3{--a:#2a55a0;--b:#122a5c;--tint:#dfe8fa}
+.hp .hs-slide.t4{--a:#b0407f;--b:#6c1f4d;--tint:#fbe3ef}
+.hp .hs-box{background:#2d1b4e;box-shadow:0 16px 40px rgba(45,27,78,.30)}
+.hp .hs-text{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;position:relative;overflow:hidden}
+.hp .hs-text::before{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hp .hs-text::after{content:"";position:absolute;left:-60px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.hp .hs-text>*{position:relative;z-index:1}
+.hp .hs-eye{color:#ffd23f;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.hp .hs-text h2,.hp .hs-h1{color:#fff}
+.hp .hs-h1 em{color:#5ce6f7}
+.hp .hs-p{color:rgba(255,255,255,.92)}
+.hp .hs-text .badge{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12);white-space:normal;max-width:100%}
+.hp .hs-cta .btn.primary{background:#ffd23f;color:#1a1233}.hp .hs-cta .btn.primary:hover{background:#ffc400}
+.hp .hs-cta .btn.outline{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}.hp .hs-cta .btn.outline:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.hp .hs-cta .btn{padding:12px 16px;gap:8px}
+.hp .hs-arrow{color:#fff}.hp .hs-arrow:hover{background:rgba(255,255,255,.18)}
+.hp .hs-dot{background:rgba(255,255,255,.4)}.hp .hs-dot.on{background:#fff}
+.hp .hs-img,.hp .hs-img.grid{background:radial-gradient(circle at 65% 35%,#fff 0,var(--tint) 72%)}
+.hp .hs-img img{mix-blend-mode:multiply}
+.hp .hs-img.cover img{mix-blend-mode:normal}
+.hp .hs-img.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.hp .hs-img.grid .mos-t{position:relative;background:rgba(255,255,255,.62);box-shadow:0 2px 10px rgba(45,27,78,.08)}
+.hp .hs-img.grid .mos-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
+@media(min-width:821px){.hp .hs-slide{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+@media(max-width:820px){.hp .hs-img.grid{min-height:300px}.hp .hs-text{padding-bottom:84px}}
 @media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -271,7 +300,7 @@
 <section class="hs" aria-label="Featured rentals"><div class="wrap">
   <div class="hs-box" data-hs>
     <div class="hs-stage">
-      <div class="hs-slide on">
+      <div class="hs-slide t0 on">
         <div class="hs-text">
           <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
           <h1 class="hs-h1">Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
@@ -289,7 +318,7 @@
         </div>
       </div>
       @foreach ($hs as $k => $s)
-        <div class="hs-slide">
+        <div class="hs-slide t{{ ($k % 4) + 1 }}">
           <div class="hs-text">
             <p class="hs-eye">{{ $s['eye'] }}</p>
             <h2>{{ $s['title'] }}</h2>
