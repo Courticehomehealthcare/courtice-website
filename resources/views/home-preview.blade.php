@@ -97,6 +97,19 @@
 .hp .hs-arrow .i{width:22px;height:22px}
 .hp .hs-dot{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:rgba(73,49,116,.28);cursor:pointer;transition:width .25s,background .25s}
 .hp .hs-dot.on{width:34px;border-radius:999px;background:var(--brand)}
+
+.hp .hs-img{background:#fff}
+.hp .hs-img img{object-fit:contain;padding:clamp(10px,2vw,28px)}
+.hp .hs-img.cover img{object-fit:cover;padding:0}
+.hp .hs-cta{margin-top:4px;gap:10px}
+.hp .hs-cta .btn{padding:12px 18px;font-size:1rem}
+.hp .hs-p{margin-bottom:22px}
+.hp .hero-intro .wrap{align-items:center}
+.hp .hero-intro .lead{margin-top:20px}
+.hp .intro-links{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 0}
+.hp .mos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp .mos-t{display:block;background:var(--surface);border-radius:18px;aspect-ratio:4/3;overflow:hidden}
+.hp .mos-t img{width:100%;height:100%;object-fit:contain;padding:12px;display:block;mix-blend-mode:multiply}
 @media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -256,9 +269,13 @@
             <p class="hs-eye">{{ $s['eye'] }}</p>
             <h2>{{ $s['title'] }}</h2>
             <p class="hs-p">{{ $s['text'] }}</p>
-            <a class="btn primary" href="{{ $s['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">{{ $s['btn'] }} <svg class="i"><use href="#hp-arrow"/></svg></a>
+            <div class="cta hs-cta">
+              <a class="btn primary" href="{{ $s['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">{{ $s['btn'] }} <svg class="i"><use href="#hp-arrow"/></svg></a>
+              <a class="btn outline" href="{{ $tel }}" tabindex="{{ $k === 0 ? '0' : '-1' }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
+              <a class="btn outline" href="{{ route('collections') }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">Shop online</a>
+            </div>
           </div>
-          <div class="hs-img"><img src="{{ $s['img'] }}" alt="{{ $s['alt'] }}" @if($k > 0) loading="lazy" @endif></div>
+          <div class="hs-img {{ str_contains($s['img'], 'images/hero/') ? 'cover' : '' }}"><img src="{{ $s['img'] }}" alt="{{ $s['alt'] }}" @if($k > 0) loading="lazy" @endif></div>
         </div>
       @endforeach
     </div>
@@ -269,19 +286,18 @@
     </div>
   </div>
 </div></section>
-<script>(function(){var r=document.querySelector('[data-hs]');if(!r)return;var s=r.querySelectorAll('.hs-slide'),d=r.querySelectorAll('.hs-dot'),i=0,t;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');s[i].querySelector('a').tabIndex=-1;i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');s[i].querySelector('a').tabIndex=0}function stop(){clearInterval(t)}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},6000)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hs-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hs-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);start()})();</script>
+<script>(function(){var r=document.querySelector('[data-hs]');if(!r)return;var s=r.querySelectorAll('.hs-slide'),d=r.querySelectorAll('.hs-dot'),i=0,t;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=-1});i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=0})}function stop(){clearInterval(t)}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},6000)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hs-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hs-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);start()})();</script>
 <section class="hero hero-intro"><div class="wrap">
   <div>
     <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
     <h1>Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
-  </div>
-  <div>
     <p class="lead">Hospital beds, wheelchairs, walkers, compression and bathroom safety. Visit our Courtice store for personal fittings and friendly advice.</p>
-    <div class="cta">
-      <a class="btn primary" href="{{ $tel }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
-      <a class="btn outline" href="#rentals">Explore rentals</a>
-      <a class="btn outline" href="{{ route('collections') }}">Shop online</a>
-    </div>
+    <p class="intro-links"><a class="link" href="#rentals">Browse rentals <svg class="i"><use href="#hp-arrow"/></svg></a> <a class="link" href="{{ route('collections') }}">Shop online <svg class="i"><use href="#hp-arrow"/></svg></a></p>
+  </div>
+  <div class="mos" aria-hidden="false">
+    @foreach ([[$shopImgs[0] ?? null, 'Rollator walker'], [$shopImgs[2] ?? null, 'Wheelchair'], [$rentImgs[0] ?? null, 'Hospital bed'], [$shopImgs[3] ?? null, 'Knee brace']] as $t)
+      @if(!empty($t[0]))<span class="mos-t"><img src="{{ $t[0] }}" alt="{{ $t[1] }} available at Courtice Home Health Care" loading="lazy"></span>@endif
+    @endforeach
   </div>
 </div></section>
 
