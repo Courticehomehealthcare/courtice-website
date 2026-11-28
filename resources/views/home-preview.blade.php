@@ -96,6 +96,16 @@
 .hp .res strong{font-size:1.2rem;font-weight:600;display:block;margin-bottom:8px}
 .hp .res span{color:var(--teal-text);font-weight:600;display:inline-flex;gap:8px;align-items:center}
 @media(max-width:760px){.hp .res{grid-template-columns:1fr}}
+.hp .rent article{padding:0;gap:0;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.hp .rent article:hover{box-shadow:0 14px 34px rgba(46,42,79,.12);transform:translateY(-3px)}
+.hp .rent-card{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.hp .rent-img{display:block;position:relative;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line)}
+.hp .rent-img img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.hp .rent-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.hp .rent-body h3{margin:0;font-size:1.3rem;font-weight:600}
+.hp .rent-body p{color:var(--muted);font-size:.98rem;flex:1}
+.hp .rent-body .link{margin-top:6px}
+.hp .rent-card:hover .link{text-decoration:underline}
 </style>
 
 <x-strickyHeaderThree />
@@ -150,10 +160,10 @@
     <a class="link" href="{{ url('rental') }}">View all rentals <svg class="i"><use href="#hp-arrow"/></svg></a>
   </div>
   <div class="rent">
-    <article><div class="tile"><svg class="i"><use href="#hp-bed"/></svg></div><h3>Hospital beds</h3><p>Comfort and support at home during recovery or long-term care.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
-    <article><div class="tile"><svg class="i"><use href="#hp-chair"/></svg></div><h3>Wheelchairs</h3><p>Reliable mobility and independence at home and out.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
-    <article><div class="tile"><svg class="i"><use href="#hp-walker"/></svg></div><h3>Walkers and rollators</h3><p>Added support and stability for everyday movement.</p><a class="link" href="{{ url('rental/walker-rollator-rentals') }}">See walker rentals <svg class="i"><use href="#hp-arrow"/></svg></a></article>
-    <article><div class="tile"><svg class="i"><use href="#hp-drop"/></svg></div><h3>Breast pumps (Medela)</h3><p>Hospital-grade breast pumps available to rent.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
+    <article><a class="rent-card" href="{{ url('rental/hospital-bed-rentals') }}"><span class="rent-img">@if(!empty($rentImgs[0]))<img src="{{ $rentImgs[0] }}" alt="Hospital bed rental in Durham Region" loading="lazy">@endif</span><span class="rent-body"><h3>Hospital beds</h3><p>Comfort and support at home during recovery or long-term care.</p><span class="link">View bed rentals <svg class="i"><use href="#hp-arrow"/></svg></span></span></a></article>
+    <article><a class="rent-card" href="{{ url('rental/wheelchair-transport-chair-rentals') }}"><span class="rent-img">@if(!empty($rentImgs[1]))<img src="{{ $rentImgs[1] }}" alt="Wheelchair rental in Durham Region" loading="lazy">@endif</span><span class="rent-body"><h3>Wheelchairs</h3><p>Reliable mobility and independence at home and out.</p><span class="link">View wheelchair rentals <svg class="i"><use href="#hp-arrow"/></svg></span></span></a></article>
+    <article><a class="rent-card" href="{{ url('rental/walker-rollator-rentals') }}"><span class="rent-img">@if(!empty($rentImgs[2]))<img src="{{ $rentImgs[2] }}" alt="Walker and rollator rental in Durham Region" loading="lazy">@endif</span><span class="rent-body"><h3>Walkers and rollators</h3><p>Added support and stability for everyday movement.</p><span class="link">View walker rentals <svg class="i"><use href="#hp-arrow"/></svg></span></span></a></article>
+    <article><a class="rent-card" href="{{ url('rental/hospital-grade-breast-pump-rentals') }}"><span class="rent-img">@if(!empty($rentImgs[3]))<img src="{{ $rentImgs[3] }}" alt="Medela hospital-grade breast pump rental" loading="lazy">@endif</span><span class="rent-body"><h3>Breast pumps (Medela)</h3><p>Hospital-grade breast pumps available to rent.</p><span class="link">View pump rentals <svg class="i"><use href="#hp-arrow"/></svg></span></span></a></article>
   </div>
 </div></section>
 

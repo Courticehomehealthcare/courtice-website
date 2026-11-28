@@ -100,5 +100,28 @@ class HomeController extends Controller
             }
             return $out;
         });
-        return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs'));
+        $rentImgs = \Illuminate\Support\Facades\Cache::remember('home_rent_imgs_v1', 21600, function () {
+            // One pinned product photo per rental card, in card order.
+            $handles = [
+                'hospital-bed-package-w-half-rails-mattress', // Hospital beds
+                'silver-sport-ii-wheelchair',                 // Wheelchairs
+                'nitro-rollator-black',                       // Walkers and rollators
+                'medela-symphony-daily-rental',               // Breast pumps
+            ];
+            $q = '{';
+            foreach ($handles as $i => $h) {
+                $q .= "p{$i}: product(handle: \"{$h}\") { images(first: 1) { edges { node { url } } } } ";
+            }
+            $q .= '}';
+            $out = array_fill(0, count($handles), null);
+            try {
+                $res = $this->shopify->query($q);
+                foreach ($handles as $i => $h) {
+                    $out[$i] = $res['data']["p{$i}"]['images']['edges'][0]['node']['url'] ?? null;
+                }
+            } catch (\Throwable $e) {
+            }
+            return $out;
+        });
+        return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs', 'rentImgs'));
     }}
