@@ -52,6 +52,17 @@
 .hp .photo{border-radius:18px;overflow:hidden;aspect-ratio:5/4;background:var(--surface)}
 .hp .photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:860px){.hp .hero .wrap{grid-template-columns:1fr}}
+.hp .hbanner{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:5/4;background:var(--surface)}
+.hp .hb-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.hp .hb-slide.on{opacity:1}
+.hp .hb-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .hb-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.hp .hb-dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
+.hp .hb-dot.on{background:var(--brand);box-shadow:0 0 0 2px #fff}
+.hp .res-img{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface);margin-bottom:16px}
+.hp .res-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .res a{padding-top:0;border-top:0}
+.hp .res strong{margin-top:2px}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .hp .trust li{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:500;font-size:.98rem}
@@ -129,7 +140,7 @@
 .hp .brand-track{display:flex;gap:56px;width:max-content;animation:hpbrand 40s linear infinite}
 .hp .brand-track img{height:54px;width:auto;max-width:170px;object-fit:contain;flex:none}
 @keyframes hpbrand{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.hp .brand-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.hp .brands:hover .brand-track{animation-play-state:paused}
 </style>
 
 <x-strickyHeaderThree />
@@ -169,7 +180,24 @@
       <a class="btn outline" href="{{ route('collections') }}">Shop online</a>
     </div>
   </div>
-  <div class="photo"><img src="{{ $heroImg }}" alt="Inside the Courtice Home Health Care medical equipment and mobility store" width="650" height="520"></div>
+  @php
+    $slides = [];
+    foreach (($carousels ?? collect()) as $cs) {
+        if (!empty($cs->image_url)) {
+            $slides[] = ['src' => asset($cs->image_url), 'alt' => mb_strlen(trim($cs->title ?? '')) >= 10 ? $cs->title : 'Courtice Home Health Care rentals and mobility equipment in Courtice, Ontario'];
+        }
+    }
+    $slides[] = ['src' => $heroImg, 'alt' => 'Inside the Courtice Home Health Care medical equipment and mobility store'];
+  @endphp
+  <div class="hbanner" data-hb>
+    @foreach ($slides as $k => $sl)
+      <div class="hb-slide {{ $k === 0 ? 'on' : '' }}"><img src="{{ $sl['src'] }}" alt="{{ $sl['alt'] }}" width="650" height="520" @if($k > 0) loading="lazy" @endif></div>
+    @endforeach
+    @if(count($slides) > 1)
+    <div class="hb-dots">@foreach ($slides as $k => $sl)<button type="button" class="hb-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show banner {{ $k + 1 }}"></button>@endforeach</div>
+    @endif
+  </div>
+  <script>(function(){var r=document.querySelector('[data-hb]');if(!r)return;var s=r.querySelectorAll('.hb-slide'),d=r.querySelectorAll('.hb-dot'),i=0,t;if(s.length<2)return;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}function start(){t=setInterval(function(){go(i+1)},5000)}function stop(){clearInterval(t)}d.forEach(function(b,n){b.addEventListener('click',function(){stop();go(n);start()})});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);start()})();</script>
 </div></section>
 
 <section class="trust" aria-label="Why people choose us"><div class="wrap"><ul>
@@ -250,8 +278,8 @@
 @if(isset($clientImages) && $clientImages->count())
 <section class="brands" aria-label="Our suppliers"><h2>Our suppliers</h2>
   <div class="brand-track">
-    @foreach([1,2] as $pass)
-      @foreach($clientImages as $img)<img src="{{ asset($img->image_path) }}" alt="Supplier logo" loading="lazy" @if($pass === 2) aria-hidden="true" @endif>@endforeach
+    @foreach([1,2,3,4] as $pass)
+      @foreach($clientImages as $img)<img src="{{ asset($img->image_path) }}" alt="Supplier logo" @if($pass > 1) aria-hidden="true" @endif>@endforeach
     @endforeach
   </div>
 </section>
@@ -287,7 +315,8 @@
   <div class="sec-head"><div><h2>Helpful resources</h2></div><a class="link" href="{{ route('blog') }}">All articles <svg class="i"><use href="#hp-arrow"/></svg></a></div>
   <ul class="res">
     @foreach ($blogs as $blog)
-      <li><a href="{{ route('blog.details', $blog->blogurl) }}"><strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
+      @php $bimg = $blog->image1 ? (str_contains($blog->image1, 'uploads/') ? asset($blog->image1) : asset('storage/' . $blog->image1)) : null; @endphp
+      <li><a href="{{ route('blog.details', $blog->blogurl) }}">@if($bimg)<span class="res-img"><img src="{{ $bimg }}" alt="{{ $blog->name }}" loading="lazy"></span>@endif<strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
     @endforeach
   </ul>
 </div></section>
