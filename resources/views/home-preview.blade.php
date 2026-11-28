@@ -25,18 +25,18 @@
 @endphp
 @section('content')
 <style>
-.hp{--bg:#fff;--surface:#f6f4fc;--ink:#0d1e3b;--muted:#566078;--line:#e4e0f0;--brand:#2e2a4f;--teal:#00bdd6;--teal-text:#00788a;--teal-tint:#e3f6fa;font-family:"Outfit","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;background:var(--bg)}
+.hp{--bg:#fff;--surface:#f6f4fc;--ink:#0d1e3b;--muted:#566078;--line:#e4e0f0;--brand:#493174;--teal:#00bdd6;--teal-text:#00788a;--teal-tint:#e3f6fa;font-family:"Outfit","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;background:var(--bg)}
 .hp *{box-sizing:border-box}
 .hp h1,.hp h2,.hp h3{font-family:"Outfit","Segoe UI",system-ui,sans-serif;line-height:1.15;margin:0;color:var(--ink);text-wrap:balance}
 .hp p{margin:0}.hp a{color:inherit}
 .hp svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hp .wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:20px}
-.hp .sec{padding-block:clamp(56px,8vw,104px)}.hp .tint{background:var(--surface)}
+.hp .sec{padding-block:clamp(48px,6vw,80px)}.hp .tint{background:var(--surface)}
 .hp .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .hp .sec-head h2,.hp .two h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600}
 .hp .sec-head p{color:var(--muted);max-width:52ch;margin-top:10px}
 .hp .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent}
-.hp .btn.primary{background:var(--brand);color:#fff}.hp .btn.primary:hover{background:#1f1c38}
+.hp .btn.primary{background:var(--brand);color:#fff}.hp .btn.primary:hover{background:#382458}
 .hp .btn.outline{border-color:var(--line);color:var(--ink);background:transparent}.hp .btn.outline:hover{border-color:var(--brand)}
 .hp .btn.small{padding:10px 16px;font-size:.95rem}
 .hp a:focus-visible,.hp summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -61,11 +61,17 @@
 .hp .tile{width:52px;height:52px;border-radius:12px;background:var(--teal-tint);color:var(--teal-text);display:grid;place-items:center}
 .hp .tile .i{width:26px;height:26px}
 .hp .rent h3{font-size:1.3rem;font-weight:600;margin-top:8px}.hp .rent p{color:var(--muted);font-size:.98rem;flex:1}.hp .rent .link{margin-top:8px}
-.hp .need{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,64px)}
-.hp .need li{border-top:1px solid var(--line)}
-.hp .need a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:26px 0;text-decoration:none}
-.hp .need .lead-i{width:30px;height:30px;color:var(--teal-text)}
-.hp .need strong{display:block;font-size:1.15rem;font-weight:600}.hp .need small{color:var(--muted);font-size:.9rem}
+.hp .need{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hp .need li{margin:0}
+.hp .need a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:box-shadow .25s,transform .25s}
+.hp .need a:hover{box-shadow:0 14px 34px rgba(46,42,79,.12);transform:translateY(-3px)}
+.hp .need-img{display:grid;place-items:center;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);padding:14px}
+.hp .need-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.hp .need-img .i{width:48px;height:48px;color:var(--teal-text)}
+.hp .need-txt{padding:18px 56px 20px 22px;display:block}
+.hp .need strong{display:block;font-size:1.15rem;font-weight:600;line-height:1.25}
+.hp .need small{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}
+.hp .need a>.i{position:absolute;right:20px;bottom:24px;color:var(--brand)}
 .hp .need a:hover strong{color:var(--teal-text)}
 @media(max-width:900px){.hp .need{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.hp .need{grid-template-columns:1fr}}
 .hp .fund{background:var(--teal-tint);border-radius:20px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
@@ -154,12 +160,24 @@
 <section class="sec" id="shop"><div class="wrap">
   <div class="sec-head"><div><h2>Shop by need</h2><p>Smaller items can be ordered online. Larger items such as wheelchairs and lift chairs are chosen in store so our team can fit them to you.</p></div></div>
   <ul class="need">
-    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-walker"/></svg><span><strong>Walkers and rollators</strong><small>Two-wheeled and four-wheeled</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
-    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-cane"/></svg><span><strong>Canes</strong><small>Standard and folding</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
-    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-armchair"/></svg><span><strong>Wheelchairs and lift chairs</strong><small>Fitted in store</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
-    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-pulse"/></svg><span><strong>Knee, wrist and ankle braces</strong><small>Supports for recovery and daily use</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
-    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-sock"/></svg><span><strong>Compression stockings and boots</strong><small>Stockings and walker boots</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
-    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-bath"/></svg><span><strong>Bath safety</strong><small>Grab bars, raised toilet seats, shower benches</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ url('products/mobility-aids') }}">
+      <span class="need-img">@if(!empty($shopImgs[0]))<img src="{{ $shopImgs[0] }}" alt="Walkers and rollators" loading="lazy">@else<svg class="i lead-i"><use href="#hp-walker"/></svg>@endif</span>
+      <span class="need-txt"><strong>Walkers and rollators</strong><small>Two-wheeled and four-wheeled</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ url('products/mobility-aids') }}">
+      <span class="need-img">@if(!empty($shopImgs[1]))<img src="{{ $shopImgs[1] }}" alt="Canes" loading="lazy">@else<svg class="i lead-i"><use href="#hp-cane"/></svg>@endif</span>
+      <span class="need-txt"><strong>Canes</strong><small>Standard and folding</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ url('products/mobility-aids') }}">
+      <span class="need-img">@if(!empty($shopImgs[2]))<img src="{{ $shopImgs[2] }}" alt="Wheelchairs and lift chairs" loading="lazy">@else<svg class="i lead-i"><use href="#hp-armchair"/></svg>@endif</span>
+      <span class="need-txt"><strong>Wheelchairs and lift chairs</strong><small>Fitted in store</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}">
+      <span class="need-img">@if(!empty($shopImgs[3]))<img src="{{ $shopImgs[3] }}" alt="Knee, wrist and ankle braces" loading="lazy">@else<svg class="i lead-i"><use href="#hp-pulse"/></svg>@endif</span>
+      <span class="need-txt"><strong>Knee, wrist and ankle braces</strong><small>Supports for recovery and daily use</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}">
+      <span class="need-img">@if(!empty($shopImgs[4]))<img src="{{ $shopImgs[4] }}" alt="Compression stockings and boots" loading="lazy">@else<svg class="i lead-i"><use href="#hp-sock"/></svg>@endif</span>
+      <span class="need-txt"><strong>Compression stockings and boots</strong><small>Stockings and walker boots</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}">
+      <span class="need-img">@if(!empty($shopImgs[5]))<img src="{{ $shopImgs[5] }}" alt="Bath safety" loading="lazy">@else<svg class="i lead-i"><use href="#hp-bath"/></svg>@endif</span>
+      <span class="need-txt"><strong>Bath safety</strong><small>Grab bars, raised toilet seats, shower benches</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
   </ul>
 </div></section>
 
