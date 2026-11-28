@@ -524,7 +524,7 @@
     @foreach ($blogs as $blog)
       @php $bimg = $blog->image1 ? (str_contains($blog->image1, 'uploads/') ? asset($blog->image1) : asset('storage/' . $blog->image1)) : null; @endphp
       @php try { $bdate = \Carbon\Carbon::parse($blog->last_updated ?? $blog->created_at)->format('M j, Y'); } catch (\Throwable $e) { $bdate = null; } @endphp
-      <li><a href="{{ route('blog.details', $blog->blogurl) }}">@if($bimg)<span class="res-img"><img src="{{ $bimg }}" alt="{{ $blog->name }}" loading="lazy"></span>@endif<em class="res-meta">By Courtice Home@if($bdate) &middot; {{ $bdate }}@endif</em><strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
+      <li><a href="{{ route('blog.details', $blog->blogurl) }}">@if($bimg)<span class="res-img"><img src="{{ $bimg }}" alt="{{ $blog->name }}" loading="lazy"></span>@endif<em class="res-meta">By Courtice Home {!! $bdate ? '&middot; ' . e($bdate) : '' !!}</em><strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
     @endforeach
   </ul>
 </div></section>
