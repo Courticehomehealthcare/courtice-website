@@ -3,9 +3,10 @@
 @php
     $css = '<meta name="robots" content="noindex,nofollow" />';
     $tel = 'tel:+19057210004';
-    $heroImg = (isset($carousels) && $carousels->count() && !empty($carousels->first()->image_url))
-        ? asset($carousels->first()->image_url)
-        : asset('assets/images/home.png');
+    $aboutPhoto = (isset($aboutCarousels) && $aboutCarousels->count() && !empty($aboutCarousels->first()->image_url))
+        ? asset($aboutCarousels->first()->image_url)
+        : asset('assets/images/main.png');
+    $heroImg = $aboutPhoto;
     $faqs = [
         ['Where is your store?', '1423 King St E, Unit 5, Courtice, Ontario. We serve Courtice, Oshawa, Bowmanville, Whitby and the rest of Durham Region.'],
         ['What are your hours?', 'Monday to Friday 9 am to 5 pm, Saturday 11 am to 2 pm, closed Sunday.'],
@@ -106,6 +107,29 @@
 .hp .rent-body p{color:var(--muted);font-size:.98rem;flex:1}
 .hp .rent-body .link{margin-top:6px}
 .hp .rent-card:hover .link{text-decoration:underline}
+.hp .trust li img{width:42px;height:42px;object-fit:contain;flex:none}
+.hp .stats{padding-block:0}
+.hp .stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hp .stats li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 16px;text-align:center}
+.hp .stats b{display:block;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brand);line-height:1.1}
+.hp .stats span{color:var(--muted);font-size:.95rem}
+@media(max-width:800px){.hp .stats ul{grid-template-columns:repeat(2,1fr)}}
+.hp .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hp .about-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3.4;background:var(--surface)}
+.hp .about-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .about-badge{position:absolute;left:18px;bottom:18px;background:var(--brand);color:#fff;border-radius:12px;padding:12px 18px;line-height:1.2}
+.hp .about-badge strong{display:block;font-size:1.35rem}.hp .about-badge span{font-size:.85rem;opacity:.9}
+.hp .about h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:600;margin-bottom:18px}
+.hp .about p{color:var(--muted);margin-bottom:14px;max-width:58ch}
+.hp .about ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.hp .about li{display:flex;gap:10px;align-items:center;font-weight:500}.hp .about li .i{color:var(--teal-text)}
+@media(max-width:860px){.hp .about{grid-template-columns:1fr}.hp .about ul{grid-template-columns:1fr}}
+.hp .brands{overflow:hidden;border-block:1px solid var(--line);padding-block:34px}
+.hp .brands h2{text-align:center;font-size:1.4rem;font-weight:600;margin-bottom:24px}
+.hp .brand-track{display:flex;gap:56px;width:max-content;animation:hpbrand 40s linear infinite}
+.hp .brand-track img{height:54px;width:auto;max-width:170px;object-fit:contain;flex:none}
+@keyframes hpbrand{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.hp .brand-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 </style>
 
 <x-strickyHeaderThree />
@@ -129,6 +153,7 @@
 <symbol id="hp-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></symbol>
 <symbol id="hp-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="hp-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="hp-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
 <symbol id="hp-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></symbol>
 </defs></svg>
 
@@ -144,14 +169,14 @@
       <a class="btn outline" href="{{ route('collections') }}">Shop online</a>
     </div>
   </div>
-  <div class="photo"><img src="{{ $heroImg }}" alt="Courtice Home Health Care medical equipment and mobility store" width="650" height="520"></div>
+  <div class="photo"><img src="{{ $heroImg }}" alt="Inside the Courtice Home Health Care medical equipment and mobility store" width="650" height="520"></div>
 </div></section>
 
 <section class="trust" aria-label="Why people choose us"><div class="wrap"><ul>
-  <li><svg class="i"><use href="#hp-user"/></svg> Professional fittings in store</li>
-  <li><svg class="i"><use href="#hp-clip"/></svg> Help with funding and insurance paperwork</li>
-  <li><svg class="i"><use href="#hp-tag"/></svg> Rentals and sales in one place</li>
-  <li><svg class="i"><use href="#hp-home"/></svg> Local, family-focused service</li>
+  <li><img src="{{ asset('assets/images/ontario-logo--desktop.png') }}" alt="Ontario ADP" width="42" height="42"> Assistive Devices Program Authorized Vendor</li>
+  <li><img src="{{ asset('assets/images/greenshield.png') }}" alt="Green Shield Canada" width="42" height="42"> Direct Billing: Green Shield Canada</li>
+  <li><img src="{{ asset('assets/images/wsib_favicon.png') }}" alt="WSIB" width="42" height="42"> WSIB &amp; Veterans Affairs Support</li>
+  <li><img src="{{ asset('assets/images/canada.png') }}" alt="Canada" width="42" height="42"> Local Store &mdash; Same-Day Availability</li>
 </ul></div></section>
 
 <section class="sec tint" id="rentals"><div class="wrap">
@@ -198,6 +223,39 @@
     <a class="btn primary" href="{{ url('blog/assistive-devices-program-adp-ontario-how-to-apply') }}">Learn about funding options <svg class="i"><use href="#hp-arrow"/></svg></a>
   </div>
 </div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+  <div class="about-img"><img src="{{ $aboutPhoto }}" alt="Courtice Home Health Care store in Courtice, Ontario" loading="lazy"><div class="about-badge"><strong>15+ Years</strong><span>serving Courtice</span></div></div>
+  <div>
+    <h2>Your local care partner in Courtice</h2>
+    <p>Our knowledgeable team works closely with you to understand your needs and recommend the right products, from mobility and accessibility solutions to essential daily-living supports.</p>
+    <p>More than a store, we are rooted in the community and committed to helping individuals and families live safely, comfortably and with confidence at home.</p>
+    <ul>
+      <li><svg class="i"><use href="#hp-check"/></svg> Mobility &amp; Accessibility Solutions</li>
+      <li><svg class="i"><use href="#hp-check"/></svg> Daily Living Aids &amp; Supports</li>
+      <li><svg class="i"><use href="#hp-check"/></svg> Home Safety Equipment</li>
+      <li><svg class="i"><use href="#hp-check"/></svg> Personalized Product Guidance</li>
+    </ul>
+    <a class="btn primary" href="{{ url('about') }}">More about us <svg class="i"><use href="#hp-arrow"/></svg></a>
+  </div>
+</div></section>
+
+<section class="sec stats" style="padding-top:0"><div class="wrap"><ul>
+  <li><b>1,500+</b><span>Products Available</span></li>
+  <li><b>4,000+</b><span>Customers Served</span></li>
+  <li><b>15+</b><span>Mobility &amp; Home Care Categories</span></li>
+  <li><b>100%</b><span>Local Courtice, Ontario Store</span></li>
+</ul></div></section>
+
+@if(isset($clientImages) && $clientImages->count())
+<section class="brands" aria-label="Our suppliers"><h2>Our suppliers</h2>
+  <div class="brand-track">
+    @foreach([1,2] as $pass)
+      @foreach($clientImages as $img)<img src="{{ asset($img->image_path) }}" alt="Supplier logo" loading="lazy" @if($pass === 2) aria-hidden="true" @endif>@endforeach
+    @endforeach
+  </div>
+</section>
+@endif
 
 @include('components.google-reviews')
 
