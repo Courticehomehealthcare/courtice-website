@@ -65,9 +65,9 @@
 .hp .need li{margin:0}
 .hp .need a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:box-shadow .25s,transform .25s}
 .hp .need a:hover{box-shadow:0 14px 34px rgba(46,42,79,.12);transform:translateY(-3px)}
-.hp .need-img{display:grid;place-items:center;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);padding:14px}
-.hp .need-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.hp .need-img .i{width:48px;height:48px;color:var(--teal-text)}
+.hp .need-img{display:block;position:relative;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.hp .need-img img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.hp .need-img .i{position:absolute;left:50%;top:50%;margin:-24px 0 0 -24px;width:48px;height:48px;color:var(--teal-text)}
 .hp .need-txt{padding:18px 56px 20px 22px;display:block}
 .hp .need strong{display:block;font-size:1.15rem;font-weight:600;line-height:1.25}
 .hp .need small{color:var(--muted);font-size:.9rem;display:block;margin-top:4px}

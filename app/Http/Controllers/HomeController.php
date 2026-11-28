@@ -75,18 +75,26 @@ class HomeController extends Controller
             'og_description' => 'Medical equipment, mobility aids and rentals in Oshawa, Courtice and Durham Region.',
             'meta_keywords' => null, 'og_image' => null, 'canonical_url' => null,
         ];
-        $shopImgs = \Illuminate\Support\Facades\Cache::remember('home_shop_imgs_v1', 21600, function () {
-            $terms = ['rollator', 'cane', 'wheelchair', 'knee brace', 'compression', 'grab bar'];
+        $shopImgs = \Illuminate\Support\Facades\Cache::remember('home_shop_imgs_v2', 21600, function () {
+            // One pinned product per card, in card order. Change a handle to change that card's photo.
+            $handles = [
+                'trillium-lite-rollator-blue',   // Walkers and rollators
+                'standard-folding-cane',         // Canes
+                'silver-sport-ii-wheelchair',    // Wheelchairs and lift chairs
+                'orliman-sport-knee-support',    // Braces
+                'ultra-sheer-compression-stockings', // Compression
+                'wall-grab-bar',                 // Bath safety
+            ];
             $q = '{';
-            foreach ($terms as $i => $t) {
-                $q .= "p{$i}: products(first: 1, sortKey: BEST_SELLING, query: \"{$t}\") { edges { node { images(first: 1) { edges { node { url } } } } } } ";
+            foreach ($handles as $i => $h) {
+                $q .= "p{$i}: product(handle: \"{$h}\") { images(first: 1) { edges { node { url } } } } ";
             }
             $q .= '}';
-            $out = array_fill(0, count($terms), null);
+            $out = array_fill(0, count($handles), null);
             try {
                 $res = $this->shopify->query($q);
-                foreach ($terms as $i => $t) {
-                    $out[$i] = $res['data']["p{$i}"]['edges'][0]['node']['images']['edges'][0]['node']['url'] ?? null;
+                foreach ($handles as $i => $h) {
+                    $out[$i] = $res['data']["p{$i}"]['images']['edges'][0]['node']['url'] ?? null;
                 }
             } catch (\Throwable $e) {
             }
