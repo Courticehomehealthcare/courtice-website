@@ -79,6 +79,25 @@
 .hp .hero-intro h1{font-size:clamp(2rem,4.2vw,3.2rem)}
 .hp .hero-intro .lead{margin-top:0}
 .hp .hero-intro .cta{margin-top:24px}
+
+.hp .hs{padding-top:clamp(20px,3vw,36px)}
+.hp .hs-box{position:relative;border-radius:22px;overflow:hidden;background:#f3effa;box-shadow:0 10px 30px rgba(46,42,79,.10)}
+.hp .hs-stage{display:grid}
+.hp .hs-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.hp .hs-slide.on{opacity:1;visibility:visible}
+.hp .hs-text{padding:clamp(24px,4vw,56px) clamp(22px,3.5vw,52px) 96px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hp .hs-eye{margin:0 0 12px;font-weight:600;font-size:.95rem;color:var(--brand);letter-spacing:.01em}
+.hp .hs-text h2{font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:700;color:var(--brand);letter-spacing:-.01em}
+.hp .hs-p{margin:16px 0 26px;color:var(--muted);font-size:1.1rem;max-width:44ch}
+.hp .hs-img{position:relative;min-height:clamp(300px,32vw,460px)}
+.hp .hs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hp .hs-ctl{position:absolute;left:clamp(22px,3.5vw,52px);bottom:26px;display:flex;align-items:center;gap:10px;z-index:2}
+.hp .hs-arrow{width:36px;height:36px;border:0;background:transparent;color:var(--brand);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.hp .hs-arrow:hover{background:rgba(73,49,116,.10)}
+.hp .hs-arrow .i{width:22px;height:22px}
+.hp .hs-dot{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:rgba(73,49,116,.28);cursor:pointer;transition:width .25s,background .25s}
+.hp .hs-dot.on{width:34px;border-radius:999px;background:var(--brand)}
+@media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .hp .trust li{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:500;font-size:.98rem}
@@ -204,19 +223,53 @@
         $slides[] = ['src' => $heroImg, 'href' => null, 'alt' => 'Inside the Courtice Home Health Care medical equipment and mobility store'];
     }
   @endphp
-<section class="hbn" aria-label="Featured offers and services"><div class="wrap">
-  <div class="hbanner" data-hb>
-    @foreach ($slides as $k => $sl)
-      <div class="hb-slide {{ $k === 0 ? 'on' : '' }}">@if($sl['href'])<a href="{{ $sl['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">@endif<img src="{{ $sl['src'] }}" alt="{{ $sl['alt'] }}" width="1500" height="500" @if($k > 0) loading="lazy" @endif>@if($sl['href'])</a>@endif</div>
-    @endforeach
-    @if(count($slides) > 1)
-      <button type="button" class="hb-arrow hb-prev" aria-label="Previous banner"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-      <button type="button" class="hb-arrow hb-next" aria-label="Next banner"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-      <div class="hb-dots">@foreach ($slides as $k => $sl)<button type="button" class="hb-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show banner {{ $k + 1 }}"></button>@endforeach</div>
-    @endif
+@php
+    $hsImg = function ($n, $fallback) {
+        $rel = 'images/hero/slide-' . $n . '.jpg';
+        return file_exists(public_path($rel)) ? asset($rel) : $fallback;
+    };
+    $hs = [
+        ['eye' => 'Rentals in Courtice and Durham Region', 'title' => 'Comfort and support, right at home',
+         'text' => 'Hospital bed packages with half rails and mattress, available to rent from our Courtice store.',
+         'btn' => 'Explore bed rentals', 'href' => url('rental/hospital-bed-rentals'),
+         'img' => $hsImg(1, $rentImgs[0] ?? $heroImg), 'alt' => 'Hospital bed available for rent in Courtice, Ontario'],
+        ['eye' => 'Rentals in Courtice and Durham Region', 'title' => 'Move with comfort and confidence',
+         'text' => 'Wheelchair and transport chair rentals for recovery, appointments or short-term needs.',
+         'btn' => 'Explore wheelchair rentals', 'href' => url('rental/wheelchair-transport-chair-rentals'),
+         'img' => $hsImg(2, $rentImgs[1] ?? $heroImg), 'alt' => 'Wheelchair available for rent in Courtice, Ontario'],
+        ['eye' => 'Rentals in Courtice and Durham Region', 'title' => 'Everyday mobility, made easier',
+         'text' => 'Walkers and rollators that add support and stability for everyday movement.',
+         'btn' => 'Explore walker rentals', 'href' => url('rental/walker-rollator-rentals'),
+         'img' => $hsImg(3, $rentImgs[2] ?? $heroImg), 'alt' => 'Rollator walker available for rent in Courtice, Ontario'],
+        ['eye' => 'New parents', 'title' => 'Comfort and care, right at home',
+         'text' => 'Hospital-grade Medela breast pumps available to rent.',
+         'btn' => 'Explore pump rentals', 'href' => url('rental/hospital-grade-breast-pump-rentals'),
+         'img' => $hsImg(4, $rentImgs[3] ?? $heroImg), 'alt' => 'Medela hospital-grade breast pump available for rent in Courtice, Ontario'],
+    ];
+@endphp
+<section class="hs" aria-label="Featured rentals"><div class="wrap">
+  <div class="hs-box" data-hs>
+    <div class="hs-stage">
+      @foreach ($hs as $k => $s)
+        <div class="hs-slide {{ $k === 0 ? 'on' : '' }}">
+          <div class="hs-text">
+            <p class="hs-eye">{{ $s['eye'] }}</p>
+            <h2>{{ $s['title'] }}</h2>
+            <p class="hs-p">{{ $s['text'] }}</p>
+            <a class="btn primary" href="{{ $s['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">{{ $s['btn'] }} <svg class="i"><use href="#hp-arrow"/></svg></a>
+          </div>
+          <div class="hs-img"><img src="{{ $s['img'] }}" alt="{{ $s['alt'] }}" @if($k > 0) loading="lazy" @endif></div>
+        </div>
+      @endforeach
+    </div>
+    <div class="hs-ctl">
+      <button type="button" class="hs-arrow hs-prev" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      @foreach ($hs as $k => $s)<button type="button" class="hs-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show slide {{ $k + 1 }}"></button>@endforeach
+      <button type="button" class="hs-arrow hs-next" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
   </div>
 </div></section>
-<script>(function(){var r=document.querySelector('[data-hb]');if(!r)return;var s=r.querySelectorAll('.hb-slide'),d=r.querySelectorAll('.hb-dot'),i=0,t;if(s.length<2)return;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}function start(){stop();t=setInterval(function(){go(i+1)},5500)}function stop(){clearInterval(t)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hb-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hb-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);start()})();</script>
+<script>(function(){var r=document.querySelector('[data-hs]');if(!r)return;var s=r.querySelectorAll('.hs-slide'),d=r.querySelectorAll('.hs-dot'),i=0,t;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');s[i].querySelector('a').tabIndex=-1;i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');s[i].querySelector('a').tabIndex=0}function stop(){clearInterval(t)}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},6000)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hs-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hs-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);start()})();</script>
 <section class="hero hero-intro"><div class="wrap">
   <div>
     <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
