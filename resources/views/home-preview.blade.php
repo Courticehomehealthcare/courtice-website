@@ -65,6 +65,12 @@
 .hp .res strong{margin-top:2px}
 .hp .res a{border-top:0 !important;padding-top:0 !important}
 
+.hp .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hp .split .side-p{color:var(--muted);margin:14px 0 24px;max-width:38ch}
+.hp .visit-sec{border-top:1px solid var(--line)}
+.hp .res .res-meta{display:block;font-style:normal;color:var(--muted);font-size:.9rem;margin:2px 0 6px}
+@media(max-width:860px){.hp .split{grid-template-columns:1fr}}
+
 .hp .hbn{padding-top:clamp(20px,3vw,36px)}
 .hp .hbn .hbanner{aspect-ratio:3/1;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(46,42,79,.10)}
 .hp .hbn .hb-slide a{display:block;width:100%;height:100%}
@@ -479,25 +485,34 @@
 
 @include('components.google-reviews')
 
-<section class="sec" id="visit"><div class="wrap two">
+<section class="sec" id="faq"><div class="wrap split">
   <div>
     <h2>Frequently asked questions</h2>
+    <p class="side-p">Quick answers about rentals, funding and visiting our store. Can't find yours? Give us a call.</p>
+    <a class="btn primary small" href="{{ $tel }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
+  </div>
+  <div>
     @foreach ($faqs as $i => $f)
       <details @if($i === 0) open @endif><summary>{{ $f[0] }} <svg class="i"><use href="#hp-down"/></svg></summary><p>{{ $f[1] }}</p></details>
     @endforeach
   </div>
+</div></section>
+<section class="sec visit-sec" id="visit"><div class="wrap split">
   <div>
     <h2>Visit our Courtice store</h2>
+    <p class="side-p">Drop in for personal fittings and friendly advice. We serve Courtice, Oshawa, Bowmanville, Whitby and the rest of Durham Region.</p>
+    <div class="cta">
+      <a class="btn primary small" href="{{ $tel }}">Call now</a>
+      <a class="btn outline small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6">Get directions</a>
+    </div>
+  </div>
+  <div>
     <div class="map"><iframe title="Courtice Home Health Care on Google Maps" src="https://www.google.com/maps?q=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="loc">
       <div><svg class="i"><use href="#hp-pin"/></svg><address>Courtice Home Health Care<br>1423 King St E, Unit 5<br>Courtice, ON L1E 2J6</address></div>
       <div><svg class="i"><use href="#hp-phone"/></svg><a href="{{ $tel }}">(905) 721-0004</a></div>
       <div><svg class="i"><use href="#hp-mail"/></svg><a href="mailto:info@courticehomehealthcare.com">info@courticehomehealthcare.com</a></div>
       <div><svg class="i"><use href="#hp-clock"/></svg><table class="hours"><tr><td>Mon-Fri</td><td>9 am - 5 pm</td></tr><tr><td>Saturday</td><td>11 am - 2 pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
-      <div class="cta">
-        <a class="btn primary small" href="{{ $tel }}">Call now</a>
-        <a class="btn outline small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6">Get directions</a>
-      </div>
     </div>
   </div>
 </div></section>
@@ -508,7 +523,8 @@
   <ul class="res">
     @foreach ($blogs as $blog)
       @php $bimg = $blog->image1 ? (str_contains($blog->image1, 'uploads/') ? asset($blog->image1) : asset('storage/' . $blog->image1)) : null; @endphp
-      <li><a href="{{ route('blog.details', $blog->blogurl) }}">@if($bimg)<span class="res-img"><img src="{{ $bimg }}" alt="{{ $blog->name }}" loading="lazy"></span>@endif<strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
+      @php try { $bdate = \Carbon\Carbon::parse($blog->last_updated ?? $blog->created_at)->format('M j, Y'); } catch (\Throwable $e) { $bdate = null; } @endphp
+      <li><a href="{{ route('blog.details', $blog->blogurl) }}">@if($bimg)<span class="res-img"><img src="{{ $bimg }}" alt="{{ $blog->name }}" loading="lazy"></span>@endif<em class="res-meta">By Courtice Home@if($bdate) &middot; {{ $bdate }}@endif</em><strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
     @endforeach
   </ul>
 </div></section>
