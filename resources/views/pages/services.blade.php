@@ -323,67 +323,44 @@
         }
     </style>
 
+    <style>
+    .svc-hero{background:linear-gradient(120deg,#0d1e3b 0%,#493174 60%,#5b3d8f 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
+    .svc-hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:34px solid rgba(25,211,232,.18)}
+    .svc-hero__in{position:relative;z-index:1;max-width:760px}
+    .svc-hero__badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;margin-bottom:16px}
+    .svc-hero__title{font-size:44px;line-height:1.15;font-weight:800;margin:0 0 14px;color:#fff}
+    .svc-hero__title em{font-style:normal;color:#5ce6f7}
+    .svc-hero__lead{font-size:18px;line-height:1.6;color:#e8e3f5;margin:0 0 26px}
+    .svc-hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+    .svc-btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}
+    .svc-btn:hover{transform:translateY(-2px)}
+    .svc-btn--y{background:#ffd23f;color:#0d1e3b}
+    .svc-btn--w{background:#fff;color:#493174}
+    .svc-btn--o{border:2px solid #5ce6f7;color:#fff}
+    @media(max-width:767px){.svc-hero{padding:40px 0 38px}.svc-hero__title{font-size:30px}.svc-hero__lead{font-size:16px}}
+    /* equal cards, 2:1 images, Read More pinned */
+    .blog-five__single{overflow:hidden;border-radius:16px}
+    .blog-five__img{aspect-ratio:2/1;overflow:hidden;border-radius:16px;position:relative}
+    .blog-five__img img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+    .blog-five__content{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+    .blog-five__text{flex:1 1 auto!important}
+    .blog-five__read-more{margin-top:auto!important;padding-top:12px}
+</style>
+
     <x-strickyHeader />
 
-    <section class="page-header banner-two"
-        style="height: auto; overflow: visible; position: relative; background-color: #f7fbff;">
-        <div class="banner-two__carousel owl-theme owl-carousel">
-            @forelse($banners as $banner)
-                <div class="item" style="position: relative;">
-                    <img src="{{ asset($banner->image_url) }}" alt="{{ $banner->title }}"
-                        style="width: 100%; height: 600px; display: block;">
-
-                    <div class="banner-content-overlay">
-                        <div
-                            style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: -1;">
-                        </div>
-                        <!--<div class="container">-->
-                        <!--    <div class="banner-content-inner">-->
-                        <!--        @if($banner->title)-->
-                        <!--            <h1 class="banner-title">{{ $banner->title }}</h1>-->
-                        <!--        @endif-->
-
-                        <!--        @if($banner->description)-->
-                        <!--            <p class="banner-text">{{ $banner->description }}</p>-->
-                        <!--        @endif-->
-
-                        <!--        @if($banner->button_text && $banner->button_link)-->
-                        <!--            <a href="{{ $banner->button_link }}" class="premium-banner-btn">-->
-                        <!--                {{ $banner->button_text }}-->
-                        <!--                <span class="icon-circle">-->
-                        <!--                    <span class="icon-arrow-right"></span>-->
-                        <!--                </span>-->
-                        <!--            </a>-->
-                        <!--        @endif-->
-                        <!--    </div>-->
-                        <!--</div>-->
-                    </div>
+    <section class="svc-hero">
+        <div class="container">
+            <div class="svc-hero__in">
+                <span class="svc-hero__badge">Courtice Home Healthcare</span>
+                <p class="svc-hero__title">Care, equipment and advice <em>under one roof</em></p>
+                <p class="svc-hero__lead">Medical equipment rentals, mobility aids, funding help and a friendly local showroom in Courtice, serving Oshawa, Clarington and all of Durham Region.</p>
+                <div class="svc-hero__cta">
+                    <a class="svc-btn svc-btn--y" href="{{ url('/rental') }}">See Rentals</a>
+                    <a class="svc-btn svc-btn--w" href="{{ route('collections') }}">Shop Online</a>
+                    <a class="svc-btn svc-btn--o" href="tel:+19057210004">Call (905) 721-0004</a>
                 </div>
-            @empty
-                <div class="item" style="position: relative;">
-                    <img src="{{ asset('assets/images/banner/services.png') }}" alt="Services Banner"
-                        style="width: 100%; height: 600px; object-fit: cover; display: block;">
-
-                    <div class="banner-content-overlay">
-                        <div
-                            style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: -1;">
-                        </div>
-                        <div class="container">
-                            <div class="banner-content-inner">
-                                <h1 class="banner-title">Be Ready For Anything</h1>
-                                <p class="banner-text">Essential first aid and medical supplies stocked, trusted, and always
-                                    within reach.</p>
-                                <a href="{{ route('collections') }}" class="premium-banner-btn">
-                                    Shop First Aid
-                                    <span class="icon-circle">
-                                        <span class="icon-arrow-right"></span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endforelse
+            </div>
         </div>
     </section>
 
@@ -525,9 +502,7 @@
                         <div class="contact-one__right">
                             <h6 class="section-title__tagline"><span class="icon-broken-bone"></span>If you have questions;
                             </h6>
-                            <h5 class="contact-one__tite" style="text-align: start;padding-top:10px;padding-bottom:15px">
-                                Let’s Talk Complete the form; and let’s talk about how <span
-                                    style="color: #00bdd6;">CHHC</span> can help.</h5>
+                            <h5 class="contact-one__tite" style="text-align: start;padding-top:10px;padding-bottom:15px">Have questions? Tell us what you need and <span style="color: #00bdd6;">we will help.</span></h5>
                             @if (session('success'))
                                 <div class="alert alert-success mb-3">{{ session('success') }}</div>
                             @endif
