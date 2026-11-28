@@ -345,6 +345,12 @@
     .blog-five__content{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
     .blog-five__text{flex:1 1 auto!important}
     .blog-five__read-more{margin-top:auto!important;padding-top:12px}
+    /*svc-contact*/
+    .contact-three .contact-one__inner>.row{display:flex;flex-wrap:wrap}
+    .contact-three .contact-one__inner>.row>.col-xl-5{display:flex}
+    .contact-three .contact-one__left,.contact-three .contact-one__img{width:100%;height:100%}
+    .contact-three .contact-one__img img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(max-width:1199px){.contact-three .contact-one__img img{height:auto;max-height:380px}}
 </style>
 
     <x-strickyHeader />
@@ -500,8 +506,7 @@
                     </div>
                     <div class="col-xl-7">
                         <div class="contact-one__right">
-                            <h6 class="section-title__tagline"><span class="icon-broken-bone"></span>If you have questions;
-                            </h6>
+                            <h6 class="section-title__tagline"><span class="icon-broken-bone"></span>Get In Touch</h6>
                             <h5 class="contact-one__tite" style="text-align: start;padding-top:10px;padding-bottom:15px">Have questions? Tell us what you need and <span style="color: #00bdd6;">we will help.</span></h5>
                             @if (session('success'))
                                 <div class="alert alert-success mb-3">{{ session('success') }}</div>
