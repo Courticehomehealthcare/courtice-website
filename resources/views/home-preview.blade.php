@@ -64,6 +64,21 @@
 .hp .res a{padding-top:0;border-top:0}
 .hp .res strong{margin-top:2px}
 .hp .res a{border-top:0 !important;padding-top:0 !important}
+
+.hp .hbn{padding-top:clamp(20px,3vw,36px)}
+.hp .hbn .hbanner{aspect-ratio:3/1;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(46,42,79,.10)}
+.hp .hbn .hb-slide a{display:block;width:100%;height:100%}
+.hp .hbn .hb-slide img{object-fit:cover}
+.hp .hb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--brand);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2}
+.hp .hb-arrow:hover{background:#fff}
+.hp .hb-prev{left:14px}.hp .hb-next{right:14px}
+.hp .hb-arrow .i{width:22px;height:22px}
+@media(max-width:700px){.hp .hbn .hb-slide img{object-fit:contain}.hp .hb-arrow{width:34px;height:34px}.hp .hb-prev{left:8px}.hp .hb-next{right:8px}}
+.hp .hero-intro{padding-block:clamp(36px,5vw,72px)}
+.hp .hero-intro .wrap{align-items:end}
+.hp .hero-intro h1{font-size:clamp(2rem,4.2vw,3.2rem)}
+.hp .hero-intro .lead{margin-top:0}
+.hp .hero-intro .cta{margin-top:24px}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .hp .trust li{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:500;font-size:.98rem}
@@ -170,10 +185,44 @@
 </defs></svg>
 
 <main class="hp" id="top">
-<section class="hero"><div class="wrap">
+@php
+    $slides = [];
+    foreach (($carousels ?? collect()) as $cs) {
+        if (empty($cs->image_url)) { continue; }
+        $label = strtolower(trim(($cs->title ?? '') . ' ' . ($cs->button_text ?? $cs->button ?? '')));
+        $href = url('rental');
+        if (preg_match('/bed/', $label)) { $href = url('rental/hospital-bed-rentals'); }
+        elseif (preg_match('/wheelchair|transport chair/', $label)) { $href = url('rental/wheelchair-transport-chair-rentals'); }
+        elseif (preg_match('/walker|rollator/', $label)) { $href = url('rental/walker-rollator-rentals'); }
+        elseif (preg_match('/pump|medela|breast/', $label)) { $href = url('rental/hospital-grade-breast-pump-rentals'); }
+        elseif (preg_match('/rental/', $label)) { $href = url('rental'); }
+        elseif (preg_match('/shop|mobility|brace|compression|bath|cane|product/', $label)) { $href = route('collections'); }
+        $slides[] = ['src' => asset($cs->image_url), 'href' => $href,
+            'alt' => mb_strlen(trim($cs->title ?? '')) >= 10 ? $cs->title : 'Courtice Home Health Care rentals and mobility equipment in Courtice, Ontario'];
+    }
+    if (!count($slides)) {
+        $slides[] = ['src' => $heroImg, 'href' => null, 'alt' => 'Inside the Courtice Home Health Care medical equipment and mobility store'];
+    }
+  @endphp
+<section class="hbn" aria-label="Featured offers and services"><div class="wrap">
+  <div class="hbanner" data-hb>
+    @foreach ($slides as $k => $sl)
+      <div class="hb-slide {{ $k === 0 ? 'on' : '' }}">@if($sl['href'])<a href="{{ $sl['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">@endif<img src="{{ $sl['src'] }}" alt="{{ $sl['alt'] }}" width="1500" height="500" @if($k > 0) loading="lazy" @endif>@if($sl['href'])</a>@endif</div>
+    @endforeach
+    @if(count($slides) > 1)
+      <button type="button" class="hb-arrow hb-prev" aria-label="Previous banner"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" class="hb-arrow hb-next" aria-label="Next banner"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="hb-dots">@foreach ($slides as $k => $sl)<button type="button" class="hb-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show banner {{ $k + 1 }}"></button>@endforeach</div>
+    @endif
+  </div>
+</div></section>
+<script>(function(){var r=document.querySelector('[data-hb]');if(!r)return;var s=r.querySelectorAll('.hb-slide'),d=r.querySelectorAll('.hb-dot'),i=0,t;if(s.length<2)return;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}function start(){stop();t=setInterval(function(){go(i+1)},5500)}function stop(){clearInterval(t)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hb-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hb-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);start()})();</script>
+<section class="hero hero-intro"><div class="wrap">
   <div>
     <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
     <h1>Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
+  </div>
+  <div>
     <p class="lead">Hospital beds, wheelchairs, walkers, compression and bathroom safety. Visit our Courtice store for personal fittings and friendly advice.</p>
     <div class="cta">
       <a class="btn primary" href="{{ $tel }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
@@ -181,24 +230,6 @@
       <a class="btn outline" href="{{ route('collections') }}">Shop online</a>
     </div>
   </div>
-  @php
-    $slides = [];
-    foreach (($carousels ?? collect()) as $cs) {
-        if (!empty($cs->image_url)) {
-            $slides[] = ['src' => asset($cs->image_url), 'alt' => mb_strlen(trim($cs->title ?? '')) >= 10 ? $cs->title : 'Courtice Home Health Care rentals and mobility equipment in Courtice, Ontario'];
-        }
-    }
-    $slides[] = ['src' => $heroImg, 'alt' => 'Inside the Courtice Home Health Care medical equipment and mobility store'];
-  @endphp
-  <div class="hbanner" data-hb>
-    @foreach ($slides as $k => $sl)
-      <div class="hb-slide {{ $k === 0 ? 'on' : '' }}"><img src="{{ $sl['src'] }}" alt="{{ $sl['alt'] }}" width="650" height="520" @if($k > 0) loading="lazy" @endif></div>
-    @endforeach
-    @if(count($slides) > 1)
-    <div class="hb-dots">@foreach ($slides as $k => $sl)<button type="button" class="hb-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show banner {{ $k + 1 }}"></button>@endforeach</div>
-    @endif
-  </div>
-  <script>(function(){var r=document.querySelector('[data-hb]');if(!r)return;var s=r.querySelectorAll('.hb-slide'),d=r.querySelectorAll('.hb-dot'),i=0,t;if(s.length<2)return;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}function start(){t=setInterval(function(){go(i+1)},5000)}function stop(){clearInterval(t)}d.forEach(function(b,n){b.addEventListener('click',function(){stop();go(n);start()})});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);start()})();</script>
 </div></section>
 
 <section class="trust" aria-label="Why people choose us"><div class="wrap"><ul>
