@@ -565,8 +565,9 @@ class PagesController extends Controller
 
             $mail = \Illuminate\Support\Facades\Mail::to($adminEmail);
 
-            if (env('MAIL_CC_ADDRESS')) {
-                $mail->cc(env('MAIL_CC_ADDRESS'));
+            $ccAddress = config('mail.cc_address') ?: env('MAIL_CC_ADDRESS') ?: 'info@courticehomehealthcare.com';
+            if ($ccAddress && strcasecmp($ccAddress, $adminEmail) !== 0) {
+                $mail->cc($ccAddress);
             }
 
             $mail->send(new ContactFormSubmitted($validated));
