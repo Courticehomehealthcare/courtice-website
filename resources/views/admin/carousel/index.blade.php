@@ -60,6 +60,8 @@
                         <td>
                             @if ($c->page == 'services')
                                 <span class="badge badge-info">Services Page</span>
+                            @elseif($c->page == 'hero')
+                                <span class="badge badge-primary">New Hero</span>
                             @elseif($c->page == 'aboutus')
                                 <span class="badge badge-warning">About Us</span>
                             @else

@@ -180,6 +180,12 @@
 .hp .hs-text{background:transparent;z-index:2;padding-right:clamp(90px,8vw,170px)}
 .hp .hs-img,.hp .hs-img.grid{background:transparent;margin-left:clamp(50px,4vw,90px);position:relative;z-index:0}
 }
+
+@media(max-width:820px){
+.hp .hs-img{order:0}
+.hp .hs-text{padding-bottom:26px}
+.hp .hs-ctl{position:static;justify-content:center;padding:14px 0;background:#2d1b4e}
+}
 @media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -329,6 +335,16 @@
          'btn' => 'Explore pump rentals', 'href' => url('rental/hospital-grade-breast-pump-rentals'),
          'img' => $hsImg(4, $rentImgs[3] ?? $heroImg), 'alt' => 'Medela hospital-grade breast pump available for rent in Courtice, Ontario'],
     ];
+    $heroSlides = \App\Models\Carousel::where('page', 'hero')->where('status', 1)->orderBy('id')->get();
+    if ($heroSlides->count()) {
+        $hs = [];
+        foreach ($heroSlides as $hr) {
+            if (empty($hr->image_url)) { continue; }
+            $hs[] = ['eye' => 'Courtice Home Health Care', 'title' => $hr->title, 'text' => $hr->description,
+                     'btn' => $hr->button_text, 'href' => $hr->button_link,
+                     'img' => asset($hr->image_url), 'alt' => $hr->title . ' - Courtice Home Health Care'];
+        }
+    }
 @endphp
 <section class="hs" aria-label="Featured rentals"><div class="wrap">
   <div class="hs-box" data-hs>

@@ -69,7 +69,7 @@
             </div>
 
             <div class="form-group">
-                <label>Slide Image * <span class="text-danger">(Required Size: 650 x 650 px)</span></label>
+                <label>Slide Image * <span class="text-danger">(Homepage / About: 650 x 650 px. New Hero: about 1200 x 1000 px, product on white or transparent background)</span></label>
                 <input type="file" name="image" class="form-control {{ $errors->has('image') ? 'is-invalid' : '' }}" required>
                 @error('image')
                     <span class="invalid-feedback" role="alert">
@@ -84,6 +84,7 @@
                     <option value="home">Homepage</option>
                     <option value="aboutus">About Us</option>
                     <option value="services">Services Page</option>
+                    <option value="hero">New Homepage Hero (new carousel)</option>
                 </select>
             </div>
 

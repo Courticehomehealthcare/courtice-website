@@ -35,7 +35,7 @@ class CarouselController extends Controller
                 'button_text' => 'required|string',
                 'button_link' => 'required|url',
                 'image' => 'required|image',
-                'page' => 'required|string|in:home,services,aboutus',
+                'page' => 'required|string|in:home,services,aboutus,hero',
                 'status' => 'required|in:0,1',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -90,7 +90,7 @@ class CarouselController extends Controller
                 'button_text' => 'required|string',
                 'button_link' => 'required|url',
                 'image' => 'nullable|image',
-                'page' => 'required|string|in:home,services,aboutus',
+                'page' => 'required|string|in:home,services,aboutus,hero',
                 'status' => 'required|in:0,1',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
