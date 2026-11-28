@@ -64,9 +64,12 @@ class HomeController extends Controller
 
     public function preview()
     {
+        // Only slides switched to Active in the admin are shown.
+        $activeOnly = fn($c) => !array_key_exists('status', $c->getAttributes())
+            || in_array(strtolower((string) $c->status), ['1', 'active', 'true'], true);
         $carousels = Carousel::where(function($query) {
             $query->where('page', 'home')->orWhereNull('page');
-        })->orderByDesc('id')->get();
+        })->orderByDesc('id')->get()->filter($activeOnly)->values();
         $blogs = Blog::where('visible', 1)->orderByDesc('last_updated')->take(3)->get();
         $seo = (object) [
             'meta_title' => 'Medical Equipment, Mobility Aids & Rentals in Oshawa | Courtice Home Health Care',
@@ -123,7 +126,7 @@ class HomeController extends Controller
             }
             return $out;
         });
-        $aboutCarousels = Carousel::where('page', 'aboutus')->orderByDesc('id')->get();
+        $aboutCarousels = Carousel::where('page', 'aboutus')->orderByDesc('id')->get()->filter($activeOnly)->values();
         $clientImages = ClientImage::orderByDesc('clientid')->get();
         return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs', 'rentImgs', 'aboutCarousels', 'clientImages'));
     }}

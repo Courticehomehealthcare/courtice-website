@@ -63,6 +63,7 @@
 .hp .res-img img{width:100%;height:100%;object-fit:cover;display:block}
 .hp .res a{padding-top:0;border-top:0}
 .hp .res strong{margin-top:2px}
+.hp .res a{border-top:0 !important;padding-top:0 !important}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .hp .trust li{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:500;font-size:.98rem}
