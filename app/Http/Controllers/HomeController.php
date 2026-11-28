@@ -75,5 +75,22 @@ class HomeController extends Controller
             'og_description' => 'Medical equipment, mobility aids and rentals in Oshawa, Courtice and Durham Region.',
             'meta_keywords' => null, 'og_image' => null, 'canonical_url' => null,
         ];
-        return view('home-preview', compact('carousels', 'blogs', 'seo'));
+        $shopImgs = \Illuminate\Support\Facades\Cache::remember('home_shop_imgs_v1', 21600, function () {
+            $terms = ['rollator', 'cane', 'wheelchair', 'knee brace', 'compression', 'grab bar'];
+            $q = '{';
+            foreach ($terms as $i => $t) {
+                $q .= "p{$i}: products(first: 1, sortKey: BEST_SELLING, query: \"{$t}\") { edges { node { images(first: 1) { edges { node { url } } } } } } ";
+            }
+            $q .= '}';
+            $out = array_fill(0, count($terms), null);
+            try {
+                $res = $this->shopify->query($q);
+                foreach ($terms as $i => $t) {
+                    $out[$i] = $res['data']["p{$i}"]['edges'][0]['node']['images']['edges'][0]['node']['url'] ?? null;
+                }
+            } catch (\Throwable $e) {
+            }
+            return $out;
+        });
+        return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs'));
     }}
