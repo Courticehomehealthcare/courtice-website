@@ -1,7 +1,7 @@
 @extends('layouts.layout3')
 @section('title', 'Courtice Home Health Care')
 @php
-    $css = '<meta name="robots" content="noindex,nofollow" />';
+    $css = '';
     $tel = 'tel:+19057210004';
     $aboutPhoto = (isset($aboutCarousels) && $aboutCarousels->count() && !empty($aboutCarousels->first()->image_url))
         ? asset($aboutCarousels->first()->image_url)
