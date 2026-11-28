@@ -172,6 +172,14 @@
 .hp .hs-img.grid{aspect-ratio:auto;min-height:300px}
 .hp .hs-cta .btn{flex:1 1 auto;justify-content:center}
 }
+
+.hp .hs-curve{display:none}
+@media(min-width:821px){
+.hp .hs-curve{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hp .hs-slide{position:relative;background:radial-gradient(circle at 82% 30%,#fff 0,var(--tint) 78%)}
+.hp .hs-text{background:transparent;z-index:2;padding-right:clamp(90px,8vw,170px)}
+.hp .hs-img,.hp .hs-img.grid{background:transparent;margin-left:clamp(50px,4vw,90px);position:relative;z-index:0}
+}
 @media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -326,6 +334,7 @@
   <div class="hs-box" data-hs>
     <div class="hs-stage">
       <div class="hs-slide t0 on">
+        <svg class="hs-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="hsg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs><path d="M56 0C61 18 52 34 57.5 52C63 70 54 88 58 100" fill="none" stroke="#19d3e8" stroke-width="12" vector-effect="non-scaling-stroke"/><path d="M0 0H56C61 18 52 34 57.5 52C63 70 54 88 58 100H0Z" fill="url(#hsg0)"/></svg>
         <div class="hs-text">
           <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
           <h1 class="hs-h1">Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
@@ -344,6 +353,7 @@
       </div>
       @foreach ($hs as $k => $s)
         <div class="hs-slide t{{ ($k % 4) + 1 }}">
+          <svg class="hs-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="hsg{{ $k + 1 }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs><path d="M56 0C61 18 52 34 57.5 52C63 70 54 88 58 100" fill="none" stroke="#19d3e8" stroke-width="12" vector-effect="non-scaling-stroke"/><path d="M0 0H56C61 18 52 34 57.5 52C63 70 54 88 58 100H0Z" fill="url(#hsg{{ $k + 1 }})"/></svg>
           <div class="hs-text">
             <p class="hs-eye">{{ $s['eye'] }}</p>
             <h2>{{ $s['title'] }}</h2>
