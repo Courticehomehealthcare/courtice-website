@@ -123,5 +123,7 @@ class HomeController extends Controller
             }
             return $out;
         });
-        return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs', 'rentImgs'));
+        $aboutCarousels = Carousel::where('page', 'aboutus')->orderByDesc('id')->get();
+        $clientImages = ClientImage::orderByDesc('clientid')->get();
+        return view('home-preview', compact('carousels', 'blogs', 'seo', 'shopImgs', 'rentImgs', 'aboutCarousels', 'clientImages'));
     }}
