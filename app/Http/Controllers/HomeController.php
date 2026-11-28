@@ -61,4 +61,19 @@ class HomeController extends Controller
         $slidingTexts = SlidingText::orderByDesc('id')->get();
         return view('index4', compact('featuredServices', 'featuredProductServices', 'featuredProducts', 'homeFaqs', 'blogs', 'carousels', 'aboutCarousels', 'slidingTexts', 'clientImages'));
     }
-}
+
+    public function preview()
+    {
+        $carousels = Carousel::where(function($query) {
+            $query->where('page', 'home')->orWhereNull('page');
+        })->orderByDesc('id')->get();
+        $blogs = Blog::where('visible', 1)->orderByDesc('last_updated')->take(3)->get();
+        $seo = (object) [
+            'meta_title' => 'Medical Equipment, Mobility Aids & Rentals in Oshawa | Courtice Home Health Care',
+            'meta_description' => 'Hospital bed, wheelchair and walker rentals, mobility aids, braces and bathroom safety in Courtice. Serving Oshawa, Bowmanville and Whitby. Call (905) 721-0004.',
+            'og_title' => 'Courtice Home Health Care - Medical Equipment and Rentals',
+            'og_description' => 'Medical equipment, mobility aids and rentals in Oshawa, Courtice and Durham Region.',
+            'meta_keywords' => null, 'og_image' => null, 'canonical_url' => null,
+        ];
+        return view('home-preview', compact('carousels', 'blogs', 'seo'));
+    }}

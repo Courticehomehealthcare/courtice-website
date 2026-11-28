@@ -7,6 +7,7 @@ use App\Http\Controllers\CareersController;
 use App\Http\Controllers\Admin\SubscriberController;
 
 Route::get('/', [HomeController::class, 'index4'])->name('index4');
+Route::get('/home-preview', [HomeController::class, 'preview'])->name('home.preview');
 
 // ===== PUBLIC PAGES =====
 Route::get('about', [PagesController::class, 'about'])->name('about');

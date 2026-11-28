@@ -1,0 +1,214 @@
+@extends('layouts.layout3')
+@section('title', 'Courtice Home Health Care')
+@php
+    $css = '<meta name="robots" content="noindex,nofollow" />';
+    $tel = 'tel:+19057210004';
+    $heroImg = (isset($carousels) && $carousels->count() && !empty($carousels->first()->image_url))
+        ? asset($carousels->first()->image_url)
+        : asset('assets/images/home.png');
+    $faqs = [
+        ['Where is your store?', '1423 King St E, Unit 5, Courtice, Ontario. We serve Courtice, Oshawa, Bowmanville, Whitby and the rest of Durham Region.'],
+        ['What are your hours?', 'Monday to Friday 9 am to 5 pm, Saturday 11 am to 2 pm, closed Sunday.'],
+        ['Can I rent medical equipment?', 'Yes. We rent hospital beds, wheelchairs, walkers and Medela breast pumps. Call (905) 721-0004 to reserve.'],
+        ['Can I try a product before I buy?', 'Yes. Visit the store and our team will help you sit in, test and size the right product.'],
+        ['Why can I not buy some products online?', 'Larger items such as wheelchairs, lift chairs and hospital beds are chosen in store so our team can fit them to you. Smaller items can be ordered online.'],
+        ['Can you help with funding or insurance?', 'Yes. Our team can guide you through the paperwork for programs such as ADP and other eligible coverage.'],
+    ];
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn($f) => [
+            '@type' => 'Question', 'name' => $f[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
+        ], $faqs),
+    ];
+@endphp
+@section('content')
+<style>
+.hp{--bg:#fff;--surface:#f6f4fc;--ink:#0d1e3b;--muted:#566078;--line:#e4e0f0;--brand:#2e2a4f;--teal:#00bdd6;--teal-text:#00788a;--teal-tint:#e3f6fa;font-family:"Outfit","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;background:var(--bg)}
+.hp *{box-sizing:border-box}
+.hp h1,.hp h2,.hp h3{font-family:"Outfit","Segoe UI",system-ui,sans-serif;line-height:1.15;margin:0;color:var(--ink);text-wrap:balance}
+.hp p{margin:0}.hp a{color:inherit}
+.hp svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hp .wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:20px}
+.hp .sec{padding-block:clamp(56px,8vw,104px)}.hp .tint{background:var(--surface)}
+.hp .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.hp .sec-head h2,.hp .two h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600}
+.hp .sec-head p{color:var(--muted);max-width:52ch;margin-top:10px}
+.hp .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent}
+.hp .btn.primary{background:var(--brand);color:#fff}.hp .btn.primary:hover{background:#1f1c38}
+.hp .btn.outline{border-color:var(--line);color:var(--ink);background:transparent}.hp .btn.outline:hover{border-color:var(--brand)}
+.hp .btn.small{padding:10px 16px;font-size:.95rem}
+.hp a:focus-visible,.hp summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hp .link{color:var(--teal-text);font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center}.hp .link:hover{text-decoration:underline}
+.hp .hero{padding-block:clamp(40px,7vw,96px)}
+.hp .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hp .badge{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;margin-bottom:24px}
+.hp .hero h1{font-size:clamp(2.2rem,5.2vw,3.9rem);font-weight:700;letter-spacing:-.01em}
+.hp .hero h1 em{font-style:normal;color:var(--teal-text)}
+.hp .lead{font-size:1.15rem;color:var(--muted);max-width:54ch;margin-top:22px}
+.hp .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hp .photo{border-radius:18px;overflow:hidden;aspect-ratio:5/4;background:var(--surface)}
+.hp .photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:860px){.hp .hero .wrap{grid-template-columns:1fr}}
+.hp .trust{border-block:1px solid var(--line)}
+.hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hp .trust li{display:flex;gap:14px;align-items:center;padding:22px 20px;font-weight:500;font-size:.98rem}
+.hp .trust li+li{border-left:1px solid var(--line)}.hp .trust .i{color:var(--teal-text);width:1.6em;height:1.6em}
+@media(max-width:700px){.hp .trust li+li{border-left:0;border-top:1px solid var(--line)}}
+.hp .rent{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.hp .rent article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.hp .tile{width:52px;height:52px;border-radius:12px;background:var(--teal-tint);color:var(--teal-text);display:grid;place-items:center}
+.hp .tile .i{width:26px;height:26px}
+.hp .rent h3{font-size:1.3rem;font-weight:600;margin-top:8px}.hp .rent p{color:var(--muted);font-size:.98rem;flex:1}.hp .rent .link{margin-top:8px}
+.hp .need{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,64px)}
+.hp .need li{border-top:1px solid var(--line)}
+.hp .need a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:26px 0;text-decoration:none}
+.hp .need .lead-i{width:30px;height:30px;color:var(--teal-text)}
+.hp .need strong{display:block;font-size:1.15rem;font-weight:600}.hp .need small{color:var(--muted);font-size:.9rem}
+.hp .need a:hover strong{color:var(--teal-text)}
+@media(max-width:900px){.hp .need{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.hp .need{grid-template-columns:1fr}}
+.hp .fund{background:var(--teal-tint);border-radius:20px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.hp .fund .txt{display:flex;gap:20px;align-items:flex-start;flex:1 1 420px}.hp .fund .tile{background:#fff}
+.hp .fund h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600}.hp .fund p{color:var(--muted);margin-top:8px;max-width:58ch}
+.hp .two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:start}
+.hp .two h2{margin-bottom:28px}
+.hp details{border-top:1px solid var(--line)}.hp details:last-of-type{border-bottom:1px solid var(--line)}
+.hp summary{cursor:pointer;list-style:none;padding:20px 4px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:1.02rem}
+.hp summary::-webkit-details-marker{display:none}.hp summary .i{transition:transform .2s;color:var(--muted)}
+.hp details[open] summary .i{transform:rotate(180deg)}
+.hp details p{padding:0 4px 22px;color:var(--muted);max-width:62ch}
+.hp .map{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.hp .map iframe{width:100%;height:100%;border:0;display:block}
+.hp .loc{margin-top:24px;display:grid;gap:14px}.hp .loc>div{display:flex;gap:14px;align-items:flex-start}
+.hp .loc .i{color:var(--teal-text);margin-top:4px}.hp .loc address{font-style:normal}.hp .loc a{text-decoration:none;font-weight:600}
+.hp .hours{border-collapse:collapse;font-size:.97rem}.hp .hours td{padding:2px 22px 2px 0}.hp .hours td:first-child{color:var(--muted)}
+.hp .loc .cta{margin-top:10px}
+@media(max-width:900px){.hp .two{grid-template-columns:1fr}}
+.hp .res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}
+.hp .res a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding-top:18px}
+.hp .res strong{font-size:1.2rem;font-weight:600;display:block;margin-bottom:8px}
+.hp .res span{color:var(--teal-text);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+@media(max-width:760px){.hp .res{grid-template-columns:1fr}}
+</style>
+
+<x-strickyHeaderThree />
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hp-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="hp-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="hp-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="hp-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="hp-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="hp-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="hp-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"/></symbol>
+<symbol id="hp-chair" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1M5 8l3-3 5.5 3-2.36 3.5M4.24 14.5a5 5 0 0 0 6.88 6M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+<symbol id="hp-walker" viewBox="0 0 24 24"><path d="M4 5h16M6 5v13M18 5v13M6 11h12"/><circle cx="6" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></symbol>
+<symbol id="hp-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="hp-cane" viewBox="0 0 24 24"><path d="M9 22V8a4 4 0 1 1 8 0v1"/></symbol>
+<symbol id="hp-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0zM5 18v2M19 18v2"/></symbol>
+<symbol id="hp-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7zM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+<symbol id="hp-bath" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M10 5 8 7M2 12h20M7 19v2M17 19v2"/></symbol>
+<symbol id="hp-sock" viewBox="0 0 24 24"><path d="M8 3h7v9l5 4.5a3 3 0 0 1-2 5.5h-3.5a4 4 0 0 1-3-1.4L8 17z"/></symbol>
+<symbol id="hp-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></symbol>
+<symbol id="hp-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="hp-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="hp-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></symbol>
+</defs></svg>
+
+<main class="hp" id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
+    <h1>Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
+    <p class="lead">Hospital beds, wheelchairs, walkers, compression and bathroom safety. Visit our Courtice store for personal fittings and friendly advice.</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ $tel }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
+      <a class="btn outline" href="#rentals">Explore rentals</a>
+      <a class="btn outline" href="{{ route('collections') }}">Shop online</a>
+    </div>
+  </div>
+  <div class="photo"><img src="{{ $heroImg }}" alt="Courtice Home Health Care medical equipment and mobility store" width="650" height="520"></div>
+</div></section>
+
+<section class="trust" aria-label="Why people choose us"><div class="wrap"><ul>
+  <li><svg class="i"><use href="#hp-user"/></svg> Professional fittings in store</li>
+  <li><svg class="i"><use href="#hp-clip"/></svg> Help with funding and insurance paperwork</li>
+  <li><svg class="i"><use href="#hp-tag"/></svg> Rentals and sales in one place</li>
+  <li><svg class="i"><use href="#hp-home"/></svg> Local, family-focused service</li>
+</ul></div></section>
+
+<section class="sec tint" id="rentals"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Equipment rentals in Durham Region</h2><p>Short-term and long-term rentals for recovery at home. Call the store and we will help you pick the right equipment.</p></div>
+    <a class="link" href="{{ url('rental') }}">View all rentals <svg class="i"><use href="#hp-arrow"/></svg></a>
+  </div>
+  <div class="rent">
+    <article><div class="tile"><svg class="i"><use href="#hp-bed"/></svg></div><h3>Hospital beds</h3><p>Comfort and support at home during recovery or long-term care.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
+    <article><div class="tile"><svg class="i"><use href="#hp-chair"/></svg></div><h3>Wheelchairs</h3><p>Reliable mobility and independence at home and out.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
+    <article><div class="tile"><svg class="i"><use href="#hp-walker"/></svg></div><h3>Walkers and rollators</h3><p>Added support and stability for everyday movement.</p><a class="link" href="{{ url('rental/walker-rollator-rentals') }}">See walker rentals <svg class="i"><use href="#hp-arrow"/></svg></a></article>
+    <article><div class="tile"><svg class="i"><use href="#hp-drop"/></svg></div><h3>Breast pumps (Medela)</h3><p>Hospital-grade breast pumps available to rent.</p><a class="link" href="{{ $tel }}">Call to reserve <svg class="i"><use href="#hp-arrow"/></svg></a></article>
+  </div>
+</div></section>
+
+<section class="sec" id="shop"><div class="wrap">
+  <div class="sec-head"><div><h2>Shop by need</h2><p>Smaller items can be ordered online. Larger items such as wheelchairs and lift chairs are chosen in store so our team can fit them to you.</p></div></div>
+  <ul class="need">
+    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-walker"/></svg><span><strong>Walkers and rollators</strong><small>Two-wheeled and four-wheeled</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-cane"/></svg><span><strong>Canes</strong><small>Standard and folding</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ url('products/mobility-aids') }}"><svg class="i lead-i"><use href="#hp-armchair"/></svg><span><strong>Wheelchairs and lift chairs</strong><small>Fitted in store</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-pulse"/></svg><span><strong>Knee, wrist and ankle braces</strong><small>Supports for recovery and daily use</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-sock"/></svg><span><strong>Compression stockings and boots</strong><small>Stockings and walker boots</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+    <li><a href="{{ route('collections') }}"><svg class="i lead-i"><use href="#hp-bath"/></svg><span><strong>Bath safety</strong><small>Grab bars, raised toilet seats, shower benches</small></span><svg class="i"><use href="#hp-arrow"/></svg></a></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="funding" style="padding-top:0"><div class="wrap">
+  <div class="fund">
+    <div class="txt"><div class="tile"><svg class="i"><use href="#hp-clip"/></svg></div>
+      <div><h2>Need help with funding or insurance?</h2><p>Our team can guide you through the paperwork for programs such as ADP and other eligible coverage.</p></div></div>
+    <a class="btn primary" href="{{ url('blog/assistive-devices-program-adp-ontario-how-to-apply') }}">Learn about funding options <svg class="i"><use href="#hp-arrow"/></svg></a>
+  </div>
+</div></section>
+
+@include('components.google-reviews')
+
+<section class="sec" id="visit"><div class="wrap two">
+  <div>
+    <h2>Frequently asked questions</h2>
+    @foreach ($faqs as $i => $f)
+      <details @if($i === 0) open @endif><summary>{{ $f[0] }} <svg class="i"><use href="#hp-down"/></svg></summary><p>{{ $f[1] }}</p></details>
+    @endforeach
+  </div>
+  <div>
+    <h2>Visit our Courtice store</h2>
+    <div class="map"><iframe title="Courtice Home Health Care on Google Maps" src="https://www.google.com/maps?q=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="loc">
+      <div><svg class="i"><use href="#hp-pin"/></svg><address>Courtice Home Health Care<br>1423 King St E, Unit 5<br>Courtice, ON L1E 2J6</address></div>
+      <div><svg class="i"><use href="#hp-phone"/></svg><a href="{{ $tel }}">(905) 721-0004</a></div>
+      <div><svg class="i"><use href="#hp-mail"/></svg><a href="mailto:info@courticehomehealthcare.com">info@courticehomehealthcare.com</a></div>
+      <div><svg class="i"><use href="#hp-clock"/></svg><table class="hours"><tr><td>Mon-Fri</td><td>9 am - 5 pm</td></tr><tr><td>Saturday</td><td>11 am - 2 pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+      <div class="cta">
+        <a class="btn primary small" href="{{ $tel }}">Call now</a>
+        <a class="btn outline small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=1423+King+St+E+Unit+5,+Courtice,+ON+L1E+2J6">Get directions</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+@if(isset($blogs) && $blogs->count())
+<section class="sec tint" id="resources"><div class="wrap">
+  <div class="sec-head"><div><h2>Helpful resources</h2></div><a class="link" href="{{ route('blog') }}">All articles <svg class="i"><use href="#hp-arrow"/></svg></a></div>
+  <ul class="res">
+    @foreach ($blogs as $blog)
+      <li><a href="{{ route('blog.details', $blog->blogurl) }}"><strong>{{ $blog->name }}</strong><span>Read <svg class="i"><use href="#hp-arrow"/></svg></span></a></li>
+    @endforeach
+  </ul>
+</div></section>
+@endif
+</main>
+
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+
+<x-footerThree />
+@endsection
