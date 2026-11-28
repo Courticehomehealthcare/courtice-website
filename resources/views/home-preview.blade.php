@@ -110,6 +110,14 @@
 .hp .mos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hp .mos-t{display:block;background:var(--surface);border-radius:18px;aspect-ratio:4/3;overflow:hidden}
 .hp .mos-t img{width:100%;height:100%;object-fit:contain;padding:12px;display:block;mix-blend-mode:multiply}
+
+.hp .hs-img.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:14px;background:#fff}
+.hp .hs-img.grid .mos-t{aspect-ratio:auto;height:100%;min-height:0;border-radius:14px}
+.hp .hs-img.grid .mos-t img{position:static;padding:10px}
+.hp .hs-text .badge{margin-bottom:16px;font-size:.84rem}
+.hp .hs-h1{font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.hp .hs-h1 em{font-style:normal;color:var(--teal-text)}
+@media(max-width:820px){.hp .hs-img.grid{aspect-ratio:auto;min-height:260px}}
 @media(max-width:820px){.hp .hs-slide{grid-template-columns:1fr}.hp .hs-img{order:-1;min-height:0;aspect-ratio:16/10}.hp .hs-text{padding:24px 22px 84px}}
 .hp .trust{border-block:1px solid var(--line)}
 .hp .trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -263,43 +271,46 @@
 <section class="hs" aria-label="Featured rentals"><div class="wrap">
   <div class="hs-box" data-hs>
     <div class="hs-stage">
+      <div class="hs-slide on">
+        <div class="hs-text">
+          <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
+          <h1 class="hs-h1">Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
+          <p class="hs-p">Hospital beds, wheelchairs, walkers, compression and bathroom safety. Visit our Courtice store for personal fittings and friendly advice.</p>
+          <div class="cta hs-cta">
+            <a class="btn primary" href="{{ $tel }}" tabindex="0"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
+            <a class="btn outline" href="#rentals" tabindex="0">Explore rentals</a>
+            <a class="btn outline" href="{{ route('collections') }}" tabindex="0">Shop online</a>
+          </div>
+        </div>
+        <div class="hs-img grid">
+          @foreach ([[$shopImgs[0] ?? null, 'Rollator walker'], [$shopImgs[2] ?? null, 'Wheelchair'], [$rentImgs[0] ?? null, 'Hospital bed'], [$shopImgs[3] ?? null, 'Knee brace']] as $t)
+            @if(!empty($t[0]))<span class="mos-t"><img src="{{ $t[0] }}" alt="{{ $t[1] }} available at Courtice Home Health Care"></span>@endif
+          @endforeach
+        </div>
+      </div>
       @foreach ($hs as $k => $s)
-        <div class="hs-slide {{ $k === 0 ? 'on' : '' }}">
+        <div class="hs-slide">
           <div class="hs-text">
             <p class="hs-eye">{{ $s['eye'] }}</p>
             <h2>{{ $s['title'] }}</h2>
             <p class="hs-p">{{ $s['text'] }}</p>
             <div class="cta hs-cta">
-              <a class="btn primary" href="{{ $s['href'] }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">{{ $s['btn'] }} <svg class="i"><use href="#hp-arrow"/></svg></a>
-              <a class="btn outline" href="{{ $tel }}" tabindex="{{ $k === 0 ? '0' : '-1' }}"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
-              <a class="btn outline" href="{{ route('collections') }}" tabindex="{{ $k === 0 ? '0' : '-1' }}">Shop online</a>
+              <a class="btn primary" href="{{ $s['href'] }}" tabindex="-1">{{ $s['btn'] }} <svg class="i"><use href="#hp-arrow"/></svg></a>
+              <a class="btn outline" href="{{ $tel }}" tabindex="-1"><svg class="i"><use href="#hp-phone"/></svg> Call (905) 721-0004</a>
+              <a class="btn outline" href="{{ route('collections') }}" tabindex="-1">Shop online</a>
             </div>
           </div>
-          <div class="hs-img {{ str_contains($s['img'], 'images/hero/') ? 'cover' : '' }}"><img src="{{ $s['img'] }}" alt="{{ $s['alt'] }}" @if($k > 0) loading="lazy" @endif></div>
+          <div class="hs-img {{ str_contains($s['img'], 'images/hero/') ? 'cover' : '' }}"><img src="{{ $s['img'] }}" alt="{{ $s['alt'] }}" loading="lazy"></div>
         </div>
       @endforeach
     </div>
     <div class="hs-ctl">
       <button type="button" class="hs-arrow hs-prev" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-      @foreach ($hs as $k => $s)<button type="button" class="hs-dot {{ $k === 0 ? 'on' : '' }}" aria-label="Show slide {{ $k + 1 }}"></button>@endforeach
+      @for ($d = 0; $d <= count($hs); $d++)<button type="button" class="hs-dot {{ $d === 0 ? 'on' : '' }}" aria-label="Show slide {{ $d + 1 }}"></button>@endfor
       <button type="button" class="hs-arrow hs-next" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </div>
-</div></section>
-<script>(function(){var r=document.querySelector('[data-hs]');if(!r)return;var s=r.querySelectorAll('.hs-slide'),d=r.querySelectorAll('.hs-dot'),i=0,t;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=-1});i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=0})}function stop(){clearInterval(t)}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},6000)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hs-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hs-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);start()})();</script>
-<section class="hero hero-intro"><div class="wrap">
-  <div>
-    <div class="badge"><svg class="i"><use href="#hp-pin"/></svg> Your local home healthcare store in Oshawa, Courtice and Durham Region</div>
-    <h1>Medical equipment, mobility aids and rentals <em>in Oshawa and Courtice</em></h1>
-    <p class="lead">Hospital beds, wheelchairs, walkers, compression and bathroom safety. Visit our Courtice store for personal fittings and friendly advice.</p>
-    <p class="intro-links"><a class="link" href="#rentals">Browse rentals <svg class="i"><use href="#hp-arrow"/></svg></a> <a class="link" href="{{ route('collections') }}">Shop online <svg class="i"><use href="#hp-arrow"/></svg></a></p>
-  </div>
-  <div class="mos" aria-hidden="false">
-    @foreach ([[$shopImgs[0] ?? null, 'Rollator walker'], [$shopImgs[2] ?? null, 'Wheelchair'], [$rentImgs[0] ?? null, 'Hospital bed'], [$shopImgs[3] ?? null, 'Knee brace']] as $t)
-      @if(!empty($t[0]))<span class="mos-t"><img src="{{ $t[0] }}" alt="{{ $t[1] }} available at Courtice Home Health Care" loading="lazy"></span>@endif
-    @endforeach
-  </div>
-</div></section>
+</div></section><script>(function(){var r=document.querySelector('[data-hs]');if(!r)return;var s=r.querySelectorAll('.hs-slide'),d=r.querySelectorAll('.hs-dot'),i=0,t;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=-1});i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');s[i].querySelectorAll('a').forEach(function(a){a.tabIndex=0})}function stop(){clearInterval(t)}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},6000)}d.forEach(function(b,n){b.addEventListener('click',function(){go(n);start()})});r.querySelector('.hs-prev').addEventListener('click',function(){go(i-1);start()});r.querySelector('.hs-next').addEventListener('click',function(){go(i+1);start()});r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);start()})();</script>
 
 <section class="trust" aria-label="Why people choose us"><div class="wrap"><ul>
   <li><img src="{{ asset('assets/images/ontario-logo--desktop.png') }}" alt="Ontario ADP" width="42" height="42"> Assistive Devices Program Authorized Vendor</li>
