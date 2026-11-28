@@ -150,9 +150,11 @@ class PagesController extends Controller
             $filters[] = ['available' => true];
         }
 
+        $tag = $this->visibleTag();
+
         $data = $this->shopify->query('
-            query($first: Int, $last: Int, $after: String, $before: String, $sortKey: ProductSortKeys, $reverse: Boolean) {
-                products(first: $first, last: $last, after: $after, before: $before, sortKey: $sortKey, reverse: $reverse) {
+            query($first: Int, $last: Int, $after: String, $before: String, $sortKey: ProductSortKeys, $reverse: Boolean, $query: String, $tagFilters: [ProductFilter!]) {
+                products(first: $first, last: $last, after: $after, before: $before, sortKey: $sortKey, reverse: $reverse, query: $query) {
                     pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
                     edges {
                         cursor
@@ -167,7 +169,7 @@ class PagesController extends Controller
                 }
                 collections(first: 20) {
                     edges {
-                        node { title handle image { url } }
+                        node { title handle image { url } products(first: 1, filters: $tagFilters) { edges { node { id } } } }
                     }
                 }
             }',
@@ -177,7 +179,9 @@ class PagesController extends Controller
                 'after' => $request->cursor_after,
                 'before' => $request->cursor_before,
                 'sortKey' => $sortKey,
-                'reverse' => $reverse
+                'reverse' => $reverse,
+                'query' => $tag ? ('tag:' . $tag) : null,
+                'tagFilters' => $tag ? [['tag' => $tag]] : null
             ]
         );
 
@@ -227,7 +231,9 @@ class PagesController extends Controller
             ];
         });
 
-        $categories = collect($data['data']['collections']['edges'])->map(fn($e) => (object)[
+        $categories = collect($data['data']['collections']['edges'])
+            ->filter(fn($e) => !$tag || !empty($e['node']['products']['edges']))
+            ->map(fn($e) => (object)[
             'categoriename' => $e['node']['title'],
             'slug' => $e['node']['handle'],
             'image' => $e['node']['image']['url'] ?? asset('assets/images/resources/no-image.jpg')
@@ -258,9 +264,13 @@ class PagesController extends Controller
         if ($request->get('in_stock') == 'true') {
             $filters[] = ['available' => true];
         }
+        $tag = $this->visibleTag();
+        if ($tag) {
+            $filters[] = ['tag' => $tag];
+        }
 
         $data = $this->shopify->query('
-            query($handle: String!, $first: Int, $last: Int, $after: String, $before: String, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $filters: [ProductFilter!]) {
+            query($handle: String!, $first: Int, $last: Int, $after: String, $before: String, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $filters: [ProductFilter!], $tagFilters: [ProductFilter!]) {
                 collectionByHandle(handle: $handle) {
                     title
                     description
@@ -282,7 +292,7 @@ class PagesController extends Controller
                 }
                 collections(first: 20) {
                     edges {
-                        node { title handle }
+                        node { title handle products(first: 1, filters: $tagFilters) { edges { node { id } } } }
                     }
                 }
             }',
@@ -294,7 +304,8 @@ class PagesController extends Controller
                 'before' => $request->cursor_before,
                 'sortKey' => $sortKey,
                 'reverse' => $reverse,
-                'filters' => $filters ?: null
+                'filters' => $filters ?: null,
+                'tagFilters' => $tag ? [['tag' => $tag]] : null
             ]
         );
 
@@ -350,7 +361,9 @@ class PagesController extends Controller
             ];
         });
 
-        $categories = collect($data['data']['collections']['edges'])->map(fn($e) => (object)[
+        $categories = collect($data['data']['collections']['edges'])
+            ->filter(fn($e) => !$tag || !empty($e['node']['products']['edges']))
+            ->map(fn($e) => (object)[
             'categoriename' => $e['node']['title'],
             'slug' => $e['node']['handle'],
             'image' => $e['node']['image']['url'] ?? asset('assets/images/resources/no-image.jpg')
@@ -594,6 +607,13 @@ class PagesController extends Controller
     {
         $page = StaticPage::where('slug', $slug)->where('is_active', true)->firstOrFail();
         return view('pages.static_page', compact('page'));
+    }
+
+    /** Shopify tag a product needs to be listed in the shop. Null = show everything (filter off). */
+    private function visibleTag(): ?string
+    {
+        $t = trim((string) config('shop.visible_tag'));
+        return preg_match('/^[A-Za-z0-9_-]+$/', $t) ? $t : null;
     }
 
     private function shopView(array $data)
