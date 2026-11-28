@@ -491,6 +491,7 @@
 @endif
 
 @include('components.google-reviews')
+@include('components.home-contact')
 
 <section class="sec" id="faq"><div class="wrap split">
   <div>
