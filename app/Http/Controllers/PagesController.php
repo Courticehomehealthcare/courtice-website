@@ -245,6 +245,12 @@ class PagesController extends Controller
 
     public function products(Request $request, $slug)
     {
+        $legacy = config('shop_menu.legacy_redirects', []);
+        if (array_key_exists($slug, $legacy)) {
+            $to = $legacy[$slug];
+            return redirect()->to($to ? route('collections', ['tag' => implode(',', $to)]) : route('collections'), 301);
+        }
+
         $per_page = (int)$request->get('per_page', 12);
         $sort_by = $request->get('sort_by', 'TITLE');
         $reverse = false;
@@ -647,6 +653,11 @@ class PagesController extends Controller
         }
         sort($tags);
         foreach (config('shop_menu.groups', []) as $group) {
+            $gt = $group['tags'] ?? [];
+            sort($gt);
+            if ($gt && $gt === $tags) {
+                return $group['label'];
+            }
             foreach ($group['columns'] as $col) {
                 if (!empty($col['all']) && [$col['all']] === $tags) {
                     return $col['title'];

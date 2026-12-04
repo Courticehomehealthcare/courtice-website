@@ -10,6 +10,8 @@ return [
     'groups' => [
         [
             'key' => 'mobility',
+            'tags' => ['seg-walkers-rollators', 'seg-canes-crutches', 'seg-wheelchairs-transport-lift-chairs'],
+            'image' => 'mobility-aids',
             'label' => 'Mobility Aids',
             'columns' => [
                 ['title' => 'Walkers & Rollators', 'all' => 'seg-walkers-rollators', 'links' => [
@@ -30,6 +32,8 @@ return [
         ],
         [
             'key' => 'scooters',
+            'tags' => ['seg-scooters-try-at-our-store'],
+            'image' => 'wheelchairs-power-scooters',
             'label' => 'Scooters',
             'badge' => 'Try in store',
             'columns' => [
@@ -41,6 +45,8 @@ return [
         ],
         [
             'key' => 'bath',
+            'tags' => ['seg-bath-safety'],
+            'image' => 'bath-safety',
             'label' => 'Bath & Home Safety',
             'columns' => [
                 ['title' => 'Bathroom Safety', 'all' => 'seg-bath-safety', 'links' => [
@@ -54,6 +60,8 @@ return [
         ],
         [
             'key' => 'compression',
+            'tags' => ['seg-braces', 'seg-compression', 'seg-walking-boots-ortho'],
+            'image' => 'compression-bracing',
             'label' => 'Compression & Bracing',
             'columns' => [
                 ['title' => 'Braces', 'all' => 'seg-braces', 'links' => [
@@ -73,6 +81,8 @@ return [
         ],
         [
             'key' => 'incontinence',
+            'tags' => ['seg-incontinence-starter-set'],
+            'image' => 'incontinence-personal-care',
             'label' => 'Incontinence',
             'columns' => [
                 ['title' => 'Everyday Protection', 'all' => 'seg-incontinence-starter-set', 'links' => [
@@ -84,6 +94,8 @@ return [
         ],
         [
             'key' => 'beds',
+            'tags' => ['seg-hospital-beds-accessories'],
+            'image' => 'hospital-beds',
             'label' => 'Beds & Patient Care',
             'columns' => [
                 ['title' => 'Hospital Beds & Accessories', 'all' => 'seg-hospital-beds-accessories', 'links' => [
@@ -96,6 +108,8 @@ return [
         ],
         [
             'key' => 'rentals',
+            'tags' => [],
+            'image' => '',
             'label' => 'Rentals',
             'columns' => [
                 ['title' => 'Rent Equipment', 'links' => [
@@ -108,5 +122,20 @@ return [
             ],
             'promo' => ['title' => 'Need help choosing?', 'text' => 'Speak with our team about the right equipment for you.', 'cta' => 'All rentals', 'url' => 'service:product-rentals'],
         ],
+    ],
+
+    // Old Shopify collection URLs -> new tag listing (301). null = not in the curated shop, send to /products.
+    'legacy_redirects' => [
+        'bath-safety' => ['seg-bath-safety'],
+        'mobility-aids' => ['seg-walkers-rollators', 'seg-canes-crutches', 'seg-wheelchairs-transport-lift-chairs'],
+        'compression-bracing' => ['seg-braces', 'seg-compression', 'seg-walking-boots-ortho'],
+        'incontinence-personal-care' => ['seg-incontinence-starter-set'],
+        'hospital-beds' => ['seg-hospital-beds-accessories'],
+        'wheelchairs-power-scooters' => ['seg-wheelchairs-transport-lift-chairs', 'seg-scooters-try-at-our-store'],
+        'power-lift-chairs' => ['menu-lift-chairs'],
+        'daily-living-aids' => null,
+        'home-safety-1' => null,
+        'wound-care' => null,
+        'scrubs-lab-coats' => null,
     ],
 ];

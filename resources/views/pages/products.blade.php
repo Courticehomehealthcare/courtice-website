@@ -258,13 +258,19 @@
             </div>
 
             <div class="row">
-                @foreach($categories as $cat)
+                @foreach(config('shop_menu.groups') as $g)
+                    @php
+                        $gTags = $g['tags'] ?? [];
+                        $gUrl = $gTags ? route('collections', ['tag' => implode(',', $gTags)]) : service_url('product-rentals');
+                        $imgCat = !empty($g['image']) ? $categories->firstWhere('slug', $g['image']) : null;
+                        $gImg = $imgCat->image ?? asset('assets/images/resources/no-image.jpg');
+                    @endphp
                     <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
-                        <a href="{{ route('products', $cat->slug) }}" class="category-card">
+                        <a href="{{ $gUrl }}" class="category-card">
                             <div class="category-card__img">
-                                <img src="{{ $cat->image }}" alt="{{ $cat->categoriename }}">
+                                <img src="{{ $gImg }}" alt="{{ $g['label'] }}">
                             </div>
-                            <h4>{{ $cat->categoriename }}</h4>
+                            <h4>{{ $g['label'] }}</h4>
                         </a>
                     </div>
                 @endforeach
@@ -288,13 +294,37 @@
                                     All Products
                                 </a>
                             </li>
-                            @foreach($categories as $cat)
-                                @php $isActive = isset($category->slug) && $category->slug == $cat->slug; @endphp
+                            @php
+                                $curTags = array_values(array_filter(array_map('trim', explode(',', (string) request('tag', '')))));
+                                sort($curTags);
+                                $sameTags = function ($t) use ($curTags) { sort($t); return $curTags && $t === $curTags; };
+                            @endphp
+                            @foreach(config('shop_menu.groups') as $g)
+                                @php
+                                    $gTags = $g['tags'] ?? [];
+                                    $gActive = $sameTags($gTags);
+                                    $open = $gActive;
+                                    foreach ($g['columns'] as $c) { foreach ($c['links'] as $l) { if (isset($l['tags']) && $sameTags($l['tags'])) $open = true; } foreach ([[$c['all'] ?? null]] as $x) { if ($x[0] && $sameTags([$x[0]])) $open = true; } }
+                                    $gUrl = $gTags ? route('collections', ['tag' => implode(',', $gTags)]) : service_url('product-rentals');
+                                @endphp
                                 <li style="margin-bottom: 5px;">
-                                    <a href="{{ route('products', $cat->slug) }}" class="sidebar-link {{ $isActive ? 'active' : '' }}">
+                                    <a href="{{ $gUrl }}" class="sidebar-link {{ $gActive ? 'active' : '' }}">
                                         <span class="dot"></span>
-                                        {{ $cat->categoriename }}
+                                        {{ $g['label'] }}
                                     </a>
+                                    @if($open)
+                                    <ul style="list-style:none;margin:2px 0 8px 22px;padding:0;">
+                                        @foreach($g['columns'] as $c)
+                                            @foreach($c['links'] as $l)
+                                                @php
+                                                    $lUrl = !empty($l['service']) ? service_url($l['service']) : route('collections', ['tag' => implode(',', $l['tags'])]);
+                                                    $lActive = isset($l['tags']) && $sameTags($l['tags']);
+                                                @endphp
+                                                <li><a href="{{ $lUrl }}" class="sidebar-link {{ $lActive ? 'active' : '' }}" style="padding:8px 12px;font-size:14px;"><span class="dot"></span>{{ $l['label'] }}</a></li>
+                                            @endforeach
+                                        @endforeach
+                                    </ul>
+                                    @endif
                                 </li>
                             @endforeach
                         </ul>
