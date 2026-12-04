@@ -1,0 +1,32 @@
+/* Shop category bar (desktop >=1200px). Phones use the Shop Online accordion in the main menu. */
+.hc-shopbar { display: none; }
+@media (min-width: 1200px) {
+  .hc-shopbar { display: block; background: #493174; position: relative; z-index: 98; font-family: 'Outfit', sans-serif; }
+  .hc-shopbar__in { max-width: 1320px; margin: 0 auto; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; }
+  .hc-shopbar__list { display: flex; margin: 0; padding: 0; list-style: none; }
+  .hc-sb { position: static; }
+  .hc-sb__top { display: flex; align-items: center; gap: 8px; padding: 14px 18px; color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .2s; }
+  .hc-sb:hover > .hc-sb__top, .hc-sb:focus-within > .hc-sb__top { background: #3a2760; color: #5ce6f7; }
+  .hc-sb__badge, .hc-sb__try { background: #ffd23f; color: #0d1e3b; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; line-height: 1.4; white-space: nowrap; }
+  .hc-sb__try { margin-left: 8px; }
+  .hc-sb__panel { display: none; position: absolute; left: 0; right: 0; background: #fff; border-top: 3px solid #5ce6f7; box-shadow: 0 22px 48px rgba(13,30,59,.18); padding: 28px max(15px, calc((100% - 1290px) / 2)); gap: 32px; }
+  .hc-sb:hover > .hc-sb__panel, .hc-sb:focus-within > .hc-sb__panel { display: flex; }
+  .hc-sb__cols { flex: 1; display: flex; gap: 40px; }
+  .hc-sb__col { min-width: 190px; }
+  .hc-sb__title { display: block; font-size: 15px; font-weight: 700; color: #493174; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .4px; text-decoration: none; }
+  a.hc-sb__title:hover { color: #19d3e8; }
+  .hc-sb__col ul { list-style: none; margin: 0; padding: 0; }
+  .hc-sb__col li a { display: block; padding: 6px 0; color: #0d1e3b; font-size: 15px; text-decoration: none; }
+  .hc-sb__col li a:hover { color: #493174; text-decoration: underline; }
+  .hc-sb__more a { color: #19d3e8 !important; font-weight: 600; }
+  .hc-sb__promo { width: 270px; background: #f6f4fc; border-radius: 14px; padding: 22px; align-self: flex-start; }
+  .hc-sb__promo strong { display: block; color: #0d1e3b; font-size: 18px; margin-bottom: 6px; }
+  .hc-sb__promo p { margin: 0 0 12px; color: #4a5568; font-size: 14px; line-height: 1.5; }
+  .hc-sb__promo a { color: #493174; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .hc-shopbar__call { color: #ffd23f; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  /* the old Shop Online dropdown is replaced by this bar on desktop */
+  .main-menu .main-menu__list > li.hc-mega--shop > ul { display: none !important; }
+}
+
+/* mobile accordion: indent the sub-links */
+.hc-mega__sub a { padding-left: 14px !important; }
