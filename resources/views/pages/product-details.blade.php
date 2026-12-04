@@ -161,10 +161,29 @@
                 <div class="col-lg-6 col-xl-6">
                     <div class="product-details__right{{ $hcOver ? ' hc-over' : '' }}">
                         <div class="product-details__top">
+                            <div class="hc-badges">
+                                @if($product->is_available && $hcPrice > 0 && !$hcOver)
+                                    <span class="hc-badge hc-badge--buy">Buy online</span>
+                                @else
+                                    <span class="hc-badge hc-badge--call">Call or visit to buy</span>
+                                @endif
+                                <span class="hc-badge hc-badge--try">Try at our store</span>
+                            </div>
                             <h1 class="product-details__title"
                                 style="font-size: 32px; font-weight: 800; color: #061738; margin-bottom: 5px;">
                                 {{ $product->name }}
                             </h1>
+                            @php
+                                $hcBrand = trim((string) $product->brand);
+                                $hcShowBrand = $hcBrand !== '' && stripos($hcBrand, 'courtice') === false;
+                                $hcSku = trim((string) ($product->sku ?? ''));
+                            @endphp
+                            @if($hcShowBrand || $hcSku !== '')
+                                <div class="hc-meta">
+                                    @if($hcShowBrand)<span>Brand: <strong>{{ $hcBrand }}</strong></span>@endif
+                                    @if($hcSku !== '')<span>SKU: <strong>{{ $hcSku }}</strong></span>@endif
+                                </div>
+                            @endif
                             <div class="product-details__price-box" style="margin-bottom: 20px;">
                                 @if($hcPrice > 0)
                                     <span id="productPrice"
@@ -341,20 +360,42 @@
     <section class="product-description">
         <div class="container">
             <div class="product-details__description">
-                <div class="product-details__main-tab-box tabs-box">
-                    <ul class="tab-buttons clearfix list-unstyled">
-                        <li data-tab="#description" class="tab-btn active-btn"><span>Description</span></li>
-                    </ul>
-                    <div class="tabs-content">
-                        <!--tab-->
-                        <div class="tab active-tab" id="description">
-                            <div class="product-details__tab-content-inner">
-                                <div class="product-details__description-content">
-                                    {!! $product->description_html !!}
-                                </div>
-                            </div>
+                @php
+                    $hcParts = preg_split('/(<h[23][^>]*>.*?<\/h[23]>)/is', (string) $product->description_html, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    $hcSections = [];
+                    $hcIntro = trim($hcParts[0] ?? '');
+                    for ($i = 1; $i < count($hcParts); $i += 2) {
+                        $t = trim(strip_tags($hcParts[$i] ?? ''));
+                        $body = trim($hcParts[$i + 1] ?? '');
+                        if ($t !== '' && $body !== '') { $hcSections[] = ['title' => $t, 'body' => $body]; }
+                    }
+                    if (empty($hcSections) && $hcIntro !== '') {
+                        $hcSections[] = ['title' => 'Product Details & Usage', 'body' => $hcIntro];
+                        $hcIntro = '';
+                    }
+                @endphp
+                <div class="hc-acc">
+                    @if($hcIntro !== '')
+                        <div class="hc-acc__intro product-details__description-content">{!! $hcIntro !!}</div>
+                    @endif
+                    @foreach($hcSections as $n => $sec)
+                        <details class="hc-acc__item" {{ $n === 0 ? 'open' : '' }}>
+                            <summary>{{ $sec['title'] }}</summary>
+                            <div class="hc-acc__body product-details__description-content">{!! $sec['body'] !!}</div>
+                        </details>
+                    @endforeach
+                    <details class="hc-acc__item">
+                        <summary>Shipping &amp; Pick-up</summary>
+                        <div class="hc-acc__body product-details__description-content">
+                            <p>Pick up at our Courtice store (1423 King St E, Unit 5) or call <a href="tel:+19057210004">(905) 721-0004</a> to ask about delivery. Shipping options and costs are confirmed at checkout. For return questions, please call or visit us before purchasing hygiene items.</p>
                         </div>
-                    </div>
+                    </details>
+                    <details class="hc-acc__item">
+                        <summary>Important Information</summary>
+                        <div class="hc-acc__body product-details__description-content">
+                            <p>This information is not a substitute for professional medical advice. Talk to your doctor, therapist or healthcare provider about the right product for you, and follow the manufacturer's instructions.</p>
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -748,5 +789,30 @@
     .hc-store-badge-related { position: absolute; top: 10px; left: 10px; z-index: 2; background: #fff7e6; color: #8a5a00; border: 1px solid #f3d9a4; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
     .product-details__right.hc-over .product-details__quantity,
     .product-details__right.hc-over .product-details__buttons-boxes { display: none !important; }
+    /* Product page redesign: purple/white, badges, accordions */
+    .hc-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hc-badge { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .hc-badge--buy { background: #ffd23f; color: #3a2b00; }
+    .hc-badge--call { background: #fff7e6; color: #8a5a00; border: 1px solid #f3d9a4; }
+    .hc-badge--try { background: #f1ecfa; color: #493174; }
+    .hc-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: #5b5473; margin-bottom: 12px; }
+    .hc-meta strong { color: #1d1830; }
+    .product-details__price-box #productPrice { background: #f1ecfa !important; color: #493174 !important; }
+    .option-btn.active { border-color: #493174 !important; background: #493174 !important; color: #fff !important; }
+    .option-btn:hover { border-color: #493174 !important; color: #493174 !important; }
+    .option-btn.active:hover { color: #fff !important; }
+    .btn-add-to-cart { border-color: #493174 !important; color: #493174 !important; box-shadow: none !important; }
+    .btn-add-to-cart:hover { background: #493174 !important; color: #fff !important; }
+    .quantity-box > div { background: #493174 !important; box-shadow: none !important; }
+    .hc-help { border-left-color: #493174 !important; background: #f6f4fc !important; }
+    .hc-crumbs a:hover { color: #493174 !important; }
+    .hc-acc__intro { margin-bottom: 8px; }
+    .hc-acc__item { border-top: 1px solid #e6e1f5; }
+    .hc-acc__item:last-child { border-bottom: 1px solid #e6e1f5; }
+    .hc-acc__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 20px 4px; font-size: 18px; font-weight: 700; color: #0d1e3b; }
+    .hc-acc__item summary::-webkit-details-marker { display: none; }
+    .hc-acc__item summary::after { content: "+"; font-size: 24px; color: #493174; font-weight: 400; }
+    .hc-acc__item[open] summary::after { content: "\2212"; }
+    .hc-acc__body { padding: 0 4px 22px; }
 </style>
 @endsection
