@@ -280,15 +280,12 @@
                 <!-- Sidebar -->
                 <div class="col-xl-3 col-lg-4">
                     <!-- Categories Sidebar -->
-                    <div class="shop-sidebar" style="background: #ffffff; padding: 0; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; overflow: hidden;">
-                        <div style="background: #fcfcfc; padding: 25px 30px; border-bottom: 1px solid #f0f0f0;">
-                            <h3 style="font-size: 20px; font-weight: 800; color: var(--shop-purple); margin: 0; display: flex; align-items: center; gap: 10px;">
-                                <i class="fa fa-th-large" style="font-size: 16px; color: #00bdd6;"></i>
-                                Categories
-                            </h3>
+                    <div class="shop-sidebar">
+                        <div class="shop-sidebar__head">
+                            <h3><i class="fa fa-th-large"></i> Categories</h3>
                         </div>
-                        <ul style="list-style: none; padding: 15px; margin: 0;">
-                            <li style="margin-bottom: 5px;">
+                        <ul class="shop-sidebar__list">
+                            <li>
                                 <a href="{{ route('collections') }}" class="sidebar-link {{ $is_root ? 'active' : '' }}">
                                     <span class="dot"></span>
                                     All Products
@@ -307,20 +304,20 @@
                                     foreach ($g['columns'] as $c) { foreach ($c['links'] as $l) { if (isset($l['tags']) && $sameTags($l['tags'])) $open = true; } foreach ([[$c['all'] ?? null]] as $x) { if ($x[0] && $sameTags([$x[0]])) $open = true; } }
                                     $gUrl = $gTags ? route('collections', ['tag' => implode(',', $gTags)]) : service_url('product-rentals');
                                 @endphp
-                                <li style="margin-bottom: 5px;">
+                                <li>
                                     <a href="{{ $gUrl }}" class="sidebar-link {{ $gActive ? 'active' : '' }}">
                                         <span class="dot"></span>
                                         {{ $g['label'] }}
                                     </a>
                                     @if($open)
-                                    <ul style="list-style:none;margin:2px 0 8px 22px;padding:0;">
+                                    <ul class="shop-sidebar__sub">
                                         @foreach($g['columns'] as $c)
                                             @foreach($c['links'] as $l)
                                                 @php
                                                     $lUrl = !empty($l['service']) ? service_url($l['service']) : route('collections', ['tag' => implode(',', $l['tags'])]);
                                                     $lActive = isset($l['tags']) && $sameTags($l['tags']);
                                                 @endphp
-                                                <li><a href="{{ $lUrl }}" class="sidebar-link {{ $lActive ? 'active' : '' }}" style="padding:8px 12px;font-size:14px;"><span class="dot"></span>{{ $l['label'] }}</a></li>
+                                                <li><a href="{{ $lUrl }}" class="sidebar-link {{ $lActive ? 'active' : '' }}" ><span class="dot"></span>{{ $l['label'] }}</a></li>
                                             @endforeach
                                         @endforeach
                                     </ul>
