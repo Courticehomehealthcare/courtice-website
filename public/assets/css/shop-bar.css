@@ -43,7 +43,7 @@
 .shop-sidebar { background: #fff; border: 1px solid #e4def2; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(73,49,116,.08); overflow: hidden; }
 .shop-sidebar__head { background: #493174; padding: 14px 18px; }
 .shop-sidebar__head h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; letter-spacing: .3px; }
-.shop-sidebar__head i { color: #5ce6f7; font-size: 14px; }
+.shop-sidebar__head i { color: #d8cdf2; font-size: 14px; }
 .shop-sidebar__list { list-style: none; margin: 0; padding: 8px; }
 .shop-sidebar__list > li { margin: 0 0 2px; }
 .shop-sidebar .sidebar-link { padding: 9px 12px !important; gap: 10px; font-size: 14.5px; font-weight: 600; color: #0d1e3b; border-radius: 8px; }
@@ -51,7 +51,7 @@
 .shop-sidebar .sidebar-link .dot { width: 5px; height: 5px; background: #c9bfe0; }
 .shop-sidebar .sidebar-link:hover .dot { background: #493174; transform: none; }
 .shop-sidebar .sidebar-link.active { background: #493174; color: #fff; }
-.shop-sidebar .sidebar-link.active .dot { background: #5ce6f7; transform: none; }
+.shop-sidebar .sidebar-link.active .dot { background: #fff; transform: none; }
 .shop-sidebar .sidebar-link.active::after { display: none; }
 .shop-sidebar__sub { list-style: none; margin: 2px 0 6px 14px; padding: 0 0 0 10px; border-left: 2px solid #e4def2; }
 .shop-sidebar__sub .sidebar-link { padding: 6px 10px !important; font-size: 13.5px; font-weight: 500; }
@@ -61,4 +61,15 @@
 /* desktop: no cream sticky header; the white header + purple bar just scroll away */
 @media (min-width: 1200px) {
   .stricky-header, .sticky-header { display: none !important; }
+}
+
+/* purple/white only in the sidebar (override older teal rules) */
+.shop-sidebar .sidebar-link.active { box-shadow: none !important; }
+.shop-sidebar .sidebar-link.active, .shop-sidebar .sidebar-link.active:hover { background: #493174 !important; color: #fff !important; }
+.shop-sidebar__sub .sidebar-link.active, .shop-sidebar__sub .sidebar-link.active:hover { background: #f1ecfa !important; color: #493174 !important; }
+.shop-sidebar .sidebar-link:hover { color: #493174; }
+
+/* sidebar stays in view while scrolling the product grid (desktop/tablet) */
+@media (min-width: 992px) {
+  .shop-sidebar { position: -webkit-sticky; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
 }
