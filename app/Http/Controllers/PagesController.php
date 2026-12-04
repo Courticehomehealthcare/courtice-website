@@ -428,7 +428,12 @@ class PagesController extends Controller
             'slug' => $productData['handle'],
             'description' => $productData['description'],
             'description_html' => $productData['descriptionHtml'] ?? nl2br(e($productData['description'])),
-            'small_description' => Str::limit(strip_tags($productData['description']), 260),
+            'small_description' => Str::limit(
+                (preg_match('/<p[^>]*>(.*?)<\/p>/is', $productData['descriptionHtml'] ?? '', $mm) && trim(strip_tags($mm[1])) !== '')
+                    ? trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($mm[1]))))
+                    : trim(strip_tags($productData['description'])),
+                260
+            ),
             'main_image' => $productData['images']['edges'][0]['node']['url'] ?? null,
             'main_image_alt' => trim($productData['images']['edges'][0]['node']['altText'] ?? ''),
             'price' => ((float) $comparePrice > (float) $currentPrice) ? $comparePrice : $currentPrice,
