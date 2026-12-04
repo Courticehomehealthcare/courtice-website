@@ -88,3 +88,12 @@
 
 /* the theme's overflow:hidden on .page-wrapper stops position:sticky; clip only the x-axis on shop pages */
 body:has(.shop-container) .page-wrapper { overflow: visible !important; overflow-x: clip !important; }
+
+/* full-height white rail: header on top, link list sticks inside it while the product grid scrolls */
+.shop-rail { background: #fff; border: 1px solid #e4def2; border-radius: 14px; box-shadow: 0 6px 20px rgba(73,49,116,.08); margin-bottom: 24px; width: 100%; }
+.shop-rail .shop-sidebar__head { border-radius: 13px 13px 0 0; }
+.shop-rail .shop-sidebar { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; overflow: visible; }
+@media (min-width: 992px) {
+  .shop-rail-col { display: flex; }
+  .shop-rail .shop-sidebar { position: -webkit-sticky; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
+}

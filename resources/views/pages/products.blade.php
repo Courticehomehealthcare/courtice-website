@@ -278,12 +278,13 @@
         @else
             <div class="row">
                 <!-- Sidebar -->
-                <div class="col-xl-3 col-lg-4">
-                    <!-- Categories Sidebar -->
-                    <div class="shop-sidebar">
+                <div class="col-xl-3 col-lg-4 shop-rail-col">
+                    <!-- Categories rail: full-height white panel; the list inside sticks while scrolling -->
+                    <div class="shop-rail">
                         <div class="shop-sidebar__head">
                             <h3><i class="fa fa-th-large"></i> Categories</h3>
                         </div>
+                        <div class="shop-sidebar">
                         <ul class="shop-sidebar__list">
                             <li>
                                 <a href="{{ route('collections') }}" class="sidebar-link {{ $is_root ? 'active' : '' }}">
@@ -326,6 +327,7 @@
                                 </li>
                             @endforeach
                         </ul>
+                        </div>
                     </div>
 
                 </div>
