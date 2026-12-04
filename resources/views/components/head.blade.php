@@ -85,7 +85,7 @@
     </script>
     <!-- LocalBusiness Schema -->
     <link rel="stylesheet" href="{{ asset('assets/css/header-mega.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('assets/css/shop-bar.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('assets/css/shop-bar.css') }}?v=4">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
