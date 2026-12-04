@@ -32,3 +32,9 @@
 
 /* mobile accordion: indent the sub-links */
 .hc-mega__sub a { padding-left: 14px !important; }
+
+/* keep the main nav (and its dropdown panels) above the purple bar */
+@media (min-width: 1200px) {
+  .main-menu.main-menu-three { position: relative; z-index: 100; }
+  .hc-shopbar { z-index: 90; }
+}
