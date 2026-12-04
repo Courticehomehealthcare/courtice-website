@@ -25,7 +25,9 @@
   .hc-sb__promo a { color: #493174; font-weight: 700; font-size: 14px; text-decoration: none; }
   .hc-shopbar__call { color: #ffd23f; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
   /* the old Shop Online dropdown is replaced by this bar on desktop */
-  .main-menu .main-menu__list > li.hc-mega--shop > ul { display: none !important; }
+  .main-menu .main-menu__list > li.hc-mega.hc-mega--shop > ul.hc-mega__panel,
+  .main-menu .main-menu__list > li.hc-mega.hc-mega--shop:hover > ul.hc-mega__panel,
+  .main-menu .main-menu__list > li.hc-mega.hc-mega--shop:focus-within > ul.hc-mega__panel { display: none !important; visibility: hidden !important; }
 }
 
 /* mobile accordion: indent the sub-links */
