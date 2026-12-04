@@ -304,12 +304,14 @@
                                     foreach ($g['columns'] as $c) { foreach ($c['links'] as $l) { if (isset($l['tags']) && $sameTags($l['tags'])) $open = true; } foreach ([[$c['all'] ?? null]] as $x) { if ($x[0] && $sameTags([$x[0]])) $open = true; } }
                                     $gUrl = $gTags ? route('collections', ['tag' => implode(',', $gTags)]) : service_url('product-rentals');
                                 @endphp
-                                <li>
-                                    <a href="{{ $gUrl }}" class="sidebar-link {{ $gActive ? 'active' : '' }}">
-                                        <span class="dot"></span>
-                                        {{ $g['label'] }}
-                                    </a>
-                                    @if($open)
+                                <li class="sb-group {{ $open ? 'is-open' : '' }}">
+                                    <div class="sb-row">
+                                        <a href="{{ $gUrl }}" class="sidebar-link {{ $gActive ? 'active' : '' }}">
+                                            <span class="dot"></span>
+                                            {{ $g['label'] }}
+                                        </a>
+                                        <button type="button" class="sb-toggle" aria-expanded="{{ $open ? 'true' : 'false' }}" aria-label="Show or hide {{ $g['label'] }} sub-categories"><i class="fa fa-angle-down"></i></button>
+                                    </div>
                                     <ul class="shop-sidebar__sub">
                                         @foreach($g['columns'] as $c)
                                             @foreach($c['links'] as $l)
@@ -317,17 +319,26 @@
                                                     $lUrl = !empty($l['service']) ? service_url($l['service']) : route('collections', ['tag' => implode(',', $l['tags'])]);
                                                     $lActive = isset($l['tags']) && $sameTags($l['tags']);
                                                 @endphp
-                                                <li><a href="{{ $lUrl }}" class="sidebar-link {{ $lActive ? 'active' : '' }}" ><span class="dot"></span>{{ $l['label'] }}</a></li>
+                                                <li><a href="{{ $lUrl }}" class="sidebar-link {{ $lActive ? 'active' : '' }}"><span class="dot"></span>{{ $l['label'] }}</a></li>
                                             @endforeach
                                         @endforeach
                                     </ul>
-                                    @endif
                                 </li>
                             @endforeach
                         </ul>
                     </div>
 
                 </div>
+
+                <script>
+                    document.addEventListener('click', function (e) {
+                        var b = e.target.closest('.sb-toggle');
+                        if (!b) return;
+                        var li = b.closest('.sb-group');
+                        var open = li.classList.toggle('is-open');
+                        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    });
+                </script>
 
                 <style>
                     /* Sidebar styles */
