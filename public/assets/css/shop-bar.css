@@ -73,3 +73,18 @@
 @media (min-width: 992px) {
   .shop-sidebar { position: -webkit-sticky; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
 }
+
+/* sidebar groups: arrow toggle, sub-list hidden unless open */
+.shop-sidebar .sb-row { position: relative; }
+.shop-sidebar .sb-row .sidebar-link { padding-right: 40px !important; }
+.shop-sidebar .sb-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; background: transparent; color: #493174; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.shop-sidebar .sb-toggle:hover { background: rgba(73,49,116,.1); }
+.shop-sidebar .sb-toggle i { font-size: 18px; transition: transform .2s; }
+.shop-sidebar .sb-group.is-open > .sb-row .sb-toggle i { transform: rotate(180deg); }
+.shop-sidebar .sb-row:has(.sidebar-link.active) .sb-toggle { color: #fff; }
+.shop-sidebar .sb-row:has(.sidebar-link.active) .sb-toggle:hover { background: rgba(255,255,255,.18); }
+.shop-sidebar .sb-group > .shop-sidebar__sub { display: none; }
+.shop-sidebar .sb-group.is-open > .shop-sidebar__sub { display: block; }
+
+/* the theme's overflow:hidden on .page-wrapper stops position:sticky; clip only the x-axis on shop pages */
+body:has(.shop-container) .page-wrapper { overflow: visible !important; overflow-x: clip !important; }
