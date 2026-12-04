@@ -325,11 +325,6 @@
                                     </ul>
                                 </li>
                             @endforeach
-                                        @endforeach
-                                    </ul>
-                                    @endif
-                                </li>
-                            @endforeach
                         </ul>
                     </div>
 
