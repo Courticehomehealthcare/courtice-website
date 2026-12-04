@@ -271,6 +271,9 @@ class PagesController extends Controller
         if ($request->get('in_stock') == 'true') {
             $filters[] = ['available' => true];
         }
+        if (config('shop.hide_out_of_stock') && !collect($filters)->contains(fn($f) => isset($f['available']))) {
+            $filters[] = ['available' => true];
+        }
         $tag = $this->visibleTag();
         if ($tag) {
             $filters[] = ['tag' => $tag];
@@ -634,6 +637,9 @@ class PagesController extends Controller
     private function shopSearchQuery(Request $request, ?string $visibleTag): ?string
     {
         $parts = [];
+        if (config('shop.hide_out_of_stock')) {
+            $parts[] = 'available_for_sale:true';
+        }
         if ($visibleTag) {
             $parts[] = 'tag:' . $visibleTag;
         }
