@@ -27,7 +27,7 @@
         $hcWas = $product->sale_price ? (float) $product->price : 0;
         $hcVariant0 = collect($product->shopify_variants)->first();
         $hcCurrency = data_get($hcVariant0, 'price.currencyCode', 'CAD');
-        $hcImages = collect([$product->main_image])->merge($product->images->pluck('image'))->filter()->values()->all();
+        $hcImages = collect([$product->main_image])->merge($product->images->pluck('image'))->filter()->unique()->values()->all();
         $hcSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Product',
@@ -120,11 +120,11 @@
                                 </div>
                                 <div class="product-details__nav">
                                     <div class="swiper-button-prev" id="product-details__swiper-button-prev"
-                                        style="width: 44px; height: 44px; background: rgba(0, 189, 214, 0.8); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; left: 10px;">
+                                        style="width: 44px; height: 44px; background: rgba(73, 49, 116, 0.85); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; left: 10px;">
                                         <i class="fa fa-chevron-left" style="font-size: 14px;"></i>
                                     </div>
                                     <div class="swiper-button-next" id="product-details__swiper-button-next"
-                                        style="width: 44px; height: 44px; background: rgba(0, 189, 214, 0.8); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; right: 10px;">
+                                        style="width: 44px; height: 44px; background: rgba(73, 49, 116, 0.85); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; right: 10px;">
                                         <i class="fa fa-chevron-right" style="font-size: 14px;"></i>
                                     </div>
                                 </div>
@@ -154,6 +154,46 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="hc-leftcard">
+                            @php
+                    $hcParts = preg_split('/(<h[23][^>]*>.*?<\/h[23]>)/is', (string) $product->description_html, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    $hcSections = [];
+                    $hcIntro = trim($hcParts[0] ?? '');
+                    for ($i = 1; $i < count($hcParts); $i += 2) {
+                        $t = trim(strip_tags($hcParts[$i] ?? ''));
+                        $body = trim($hcParts[$i + 1] ?? '');
+                        if (mb_strlen($t) > 60) { $body = '<p><strong>' . e($t) . '</strong></p>' . $body; $t = 'Product Details & Usage'; }
+                        if ($t !== '' && $body !== '') { $hcSections[] = ['title' => $t, 'body' => $body]; }
+                    }
+                    if (empty($hcSections) && $hcIntro !== '') {
+                        $hcSections[] = ['title' => 'Product Details & Usage', 'body' => $hcIntro];
+                        $hcIntro = '';
+                    }
+                @endphp
+                <div class="hc-acc">
+                    @if($hcIntro !== '')
+                        <div class="hc-acc__intro product-details__description-content">{!! $hcIntro !!}</div>
+                    @endif
+                    @foreach($hcSections as $n => $sec)
+                        <details class="hc-acc__item" {{ $n === 0 ? 'open' : '' }}>
+                            <summary>{{ $sec['title'] }}</summary>
+                            <div class="hc-acc__body product-details__description-content">{!! $sec['body'] !!}</div>
+                        </details>
+                    @endforeach
+                    <details class="hc-acc__item">
+                        <summary>Shipping &amp; Pick-up</summary>
+                        <div class="hc-acc__body product-details__description-content">
+                            <p>Pick up at our Courtice store (1423 King St E, Unit 5) or call <a href="tel:+19057210004">(905) 721-0004</a> to ask about delivery. Shipping options and costs are confirmed at checkout. For return questions, please call or visit us before purchasing hygiene items.</p>
+                        </div>
+                    </details>
+                    <details class="hc-acc__item">
+                        <summary>Important Information</summary>
+                        <div class="hc-acc__body product-details__description-content">
+                            <p>This information is not a substitute for professional medical advice. Talk to your doctor, therapist or healthcare provider about the right product for you, and follow the manufacturer's instructions.</p>
+                        </div>
+                    </details>
+                </div>
                         </div>
                     </div>
                 </div>
@@ -247,7 +287,7 @@
                                     
                                     <!-- Minus Action -->
                                     <div onclick="changeQty(-1)"
-                                        style="width: 42px !important; height: 42px !important; background: #00bdd6 !important; color: #fff !important; font-size: 20px !important; font-weight: 800 !important; cursor: pointer !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 3px 10px rgba(0, 189, 214, 0.2) !important; line-height: 1 !important;">
+                                        style="width: 42px !important; height: 42px !important; background: #493174 !important; color: #fff !important; font-size: 20px !important; font-weight: 800 !important; cursor: pointer !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 3px 10px rgba(73, 49, 116, 0.25) !important; line-height: 1 !important;">
                                         <i class="fa fa-minus"></i>
                                     </div>
                                     
@@ -256,7 +296,7 @@
                                     
                                     <!-- Plus Action -->
                                     <div onclick="changeQty(1)"
-                                        style="width: 42px !important; height: 42px !important; background: #00bdd6 !important; color: #fff !important; font-size: 18px !important; font-weight: 800 !important; cursor: pointer !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 3px 10px rgba(0, 189, 214, 0.2) !important; line-height: 1 !important;">
+                                        style="width: 42px !important; height: 42px !important; background: #493174 !important; color: #fff !important; font-size: 18px !important; font-weight: 800 !important; cursor: pointer !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 3px 10px rgba(73, 49, 116, 0.25) !important; line-height: 1 !important;">
                                         <i class="fa fa-plus"></i>
                                     </div>
                                 </div>
@@ -265,7 +305,7 @@
                             <div class="product-details__buttons-boxes" style="margin-top: 40px;">
                                 <div class="product-details__buttons-1" style="display: flex; gap: 15px; flex-wrap: wrap;">
                                     <button type="button" onclick="addToCart()" class="thm-btn btn-add-to-cart"
-                                        style="flex: 1; min-width: 200px; height: 55px; background: #fff; border: 2px solid #00bdd6; color: #00bdd6; border-radius: 12px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0, 189, 214, 0.1);">
+                                        style="flex: 1; min-width: 200px; height: 55px; background: #fff; border: 2px solid #493174; color: #493174; border-radius: 12px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(73, 49, 116, 0.12);">
                                         <span class="fa fa-shopping-cart" style="margin-right: 8px;"></span> Add to Cart
                                     </button>
                                     <button type="button" onclick="buyNow()" class="thm-btn btn-buy-now"
@@ -356,51 +396,7 @@
     </section>
     <!--End Product Details-->
 
-    <!--Shop Details Start-->
-    <section class="product-description">
-        <div class="container">
-            <div class="product-details__description">
-                @php
-                    $hcParts = preg_split('/(<h[23][^>]*>.*?<\/h[23]>)/is', (string) $product->description_html, -1, PREG_SPLIT_DELIM_CAPTURE);
-                    $hcSections = [];
-                    $hcIntro = trim($hcParts[0] ?? '');
-                    for ($i = 1; $i < count($hcParts); $i += 2) {
-                        $t = trim(strip_tags($hcParts[$i] ?? ''));
-                        $body = trim($hcParts[$i + 1] ?? '');
-                        if ($t !== '' && $body !== '') { $hcSections[] = ['title' => $t, 'body' => $body]; }
-                    }
-                    if (empty($hcSections) && $hcIntro !== '') {
-                        $hcSections[] = ['title' => 'Product Details & Usage', 'body' => $hcIntro];
-                        $hcIntro = '';
-                    }
-                @endphp
-                <div class="hc-acc">
-                    @if($hcIntro !== '')
-                        <div class="hc-acc__intro product-details__description-content">{!! $hcIntro !!}</div>
-                    @endif
-                    @foreach($hcSections as $n => $sec)
-                        <details class="hc-acc__item" {{ $n === 0 ? 'open' : '' }}>
-                            <summary>{{ $sec['title'] }}</summary>
-                            <div class="hc-acc__body product-details__description-content">{!! $sec['body'] !!}</div>
-                        </details>
-                    @endforeach
-                    <details class="hc-acc__item">
-                        <summary>Shipping &amp; Pick-up</summary>
-                        <div class="hc-acc__body product-details__description-content">
-                            <p>Pick up at our Courtice store (1423 King St E, Unit 5) or call <a href="tel:+19057210004">(905) 721-0004</a> to ask about delivery. Shipping options and costs are confirmed at checkout. For return questions, please call or visit us before purchasing hygiene items.</p>
-                        </div>
-                    </details>
-                    <details class="hc-acc__item">
-                        <summary>Important Information</summary>
-                        <div class="hc-acc__body product-details__description-content">
-                            <p>This information is not a substitute for professional medical advice. Talk to your doctor, therapist or healthcare provider about the right product for you, and follow the manufacturer's instructions.</p>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--Shop Details End-->
+    
 
     <!-- Start Related Products -->
     @if($relatedProducts->count() > 0)
@@ -466,12 +462,12 @@
     <style>
         .option-btn.active {
             border-color: #00bdd6 !important;
-            background: #00bdd6 !important;
+            background: #493174 !important;
             color: #fff !important;
         }
 
         .btn-add-to-cart:hover {
-            background: #00bdd6 !important;
+            background: #493174 !important;
             color: #fff !important;
             transform: translateY(-2px);
         }
@@ -814,5 +810,18 @@
     .hc-acc__item summary::after { content: "+"; font-size: 24px; color: #493174; font-weight: 400; }
     .hc-acc__item[open] summary::after { content: "\2212"; }
     .hc-acc__body { padding: 0 4px 22px; }
+    /* Wow pass: purple hero band, floating cards, bigger type */
+    .product-details { background: linear-gradient(180deg, #3a2660 0, #493174 300px, #f6f4fc 300px) !important; padding-bottom: 50px !important; }
+    .hc-crumbs { background: #3a2660 !important; border-bottom: 0 !important; }
+    .hc-crumbs, .hc-crumbs a, .hc-crumbs span { color: #d9cdf2 !important; }
+    .hc-crumbs strong { color: #fff !important; }
+    .hc-crumbs a:hover { color: #ffd23f !important; }
+    #shop-details-one__carousel { border: 0 !important; border-radius: 20px !important; box-shadow: 0 18px 50px rgba(20,10,50,.28) !important; }
+    .product-details__right { border: 0 !important; border-radius: 20px !important; box-shadow: 0 18px 50px rgba(20,10,50,.28) !important; padding: 32px 36px !important; }
+    .product-details__title { font-size: 34px !important; line-height: 1.2 !important; }
+    .product-details__price-box #productPrice { font-size: 34px !important; padding: 4px 20px !important; }
+    .hc-leftcard { margin-top: 26px; background: #fff; border-radius: 20px; padding: 8px 28px 14px; box-shadow: 0 10px 30px rgba(46,42,79,.12); }
+    .hc-leftcard .hc-acc__intro { padding-top: 18px; }
+    .related-products { background: #fff !important; }
 </style>
 @endsection
