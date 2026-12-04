@@ -157,7 +157,7 @@
                         </div>
                         <div class="hc-leftcard">
                             @php
-                    $hcParts = preg_split('/(<h[23][^>]*>.*?<\/h[23]>)/is', (string) $product->description_html, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    $hcParts = preg_split('/(<h2[^>]*>.*?<\/h2>)/is', (string) $product->description_html, -1, PREG_SPLIT_DELIM_CAPTURE);
                     $hcSections = [];
                     $hcIntro = trim($hcParts[0] ?? '');
                     for ($i = 1; $i < count($hcParts); $i += 2) {
@@ -823,5 +823,9 @@
     .hc-leftcard { margin-top: 26px; background: #fff; border-radius: 20px; padding: 8px 28px 14px; box-shadow: 0 10px 30px rgba(46,42,79,.12); }
     .hc-leftcard .hc-acc__intro { padding-top: 18px; }
     .related-products { background: #fff !important; }
+    .hc-acc__item:not([open]) > .hc-acc__body { display: none !important; }
+    .hc-acc__body h3, .hc-acc__body h4 { color: #0d1e3b; font-weight: 700; margin: 18px 0 8px; }
+    .hc-acc__body h3 { font-size: 18px; } .hc-acc__body h4 { font-size: 16px; }
+    .related-products { padding-top: 70px !important; }
 </style>
 @endsection
