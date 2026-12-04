@@ -29,8 +29,9 @@ class HomeController extends Controller
             ->where('pagecategory', 'products')
             ->orderByDesc('created_at')
             ->get();
+        $homeStockFilter = config('shop.hide_out_of_stock') ? ', query: "available_for_sale:true"' : '';
         $shopifyData = $this->shopify->query('{
-            products(first: 8) {
+            products(first: 8' . $homeStockFilter . ') {
                 edges {
                     node {
                         id title handle
