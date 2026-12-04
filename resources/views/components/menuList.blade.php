@@ -29,16 +29,17 @@
         <a href="{{ route('collections') }}">Shop Online</a>
         <ul class="hc-mega__panel">
             <li class="hc-mega__all">
-                <a href="{{ route('collections') }}"><span class="hc-mega__t">Shop All Products</span><span class="hc-mega__d">Browse every category in our online store</span></a>
+                <a href="{{ route('collections') }}"><span class="hc-mega__t">Shop All Products</span></a>
             </li>
-            <li><a href="{{ url('products/bath-safety') }}"><span class="hc-mega__t">Bath Safety</span></a></li>
-            <li><a href="{{ url('products/mobility-aids') }}"><span class="hc-mega__t">Mobility Aids</span></a></li>
-            <li><a href="{{ url('products/compression-bracing') }}"><span class="hc-mega__t">Compression &amp; Bracing</span></a></li>
-            <li><a href="{{ url('products/daily-living-aids') }}"><span class="hc-mega__t">Daily Living Aids</span></a></li>
-            <li><a href="{{ url('products/incontinence-personal-care') }}"><span class="hc-mega__t">Incontinence &amp; Personal Care</span></a></li>
-            <li><a href="{{ url('products/home-safety-1') }}"><span class="hc-mega__t">Home Safety</span></a></li>
-            <li><a href="{{ url('products/wound-care') }}"><span class="hc-mega__t">Wound Care</span></a></li>
-            <li><a href="{{ url('products/scrubs-lab-coats') }}"><span class="hc-mega__t">Scrubs &amp; Lab Coats</span></a></li>
+            @foreach(config('shop_menu.groups') as $g)
+                @php $first = $g['columns'][0]; @endphp
+                <li><a href="{{ !empty($first['all']) && count($g['columns']) === 1 ? route('collections', ['tag' => $first['all']]) : route('collections') }}"><span class="hc-mega__t">{{ $g['label'] }}</span></a></li>
+                @foreach($g['columns'] as $c)
+                    @foreach($c['links'] as $l)
+                        <li class="hc-mega__sub"><a href="{{ !empty($l['service']) ? service_url($l['service']) : route('collections', ['tag' => implode(',', $l['tags'])]) }}"><span class="hc-mega__d">&ndash; {{ $l['label'] }}</span></a></li>
+                    @endforeach
+                @endforeach
+            @endforeach
             <li class="hc-mega__cta">
                 <span class="hc-mega__ctat">Can't find it?</span>
                 <span class="hc-mega__ctad">Call or visit our Courtice store and our team will help you find the right product.</span>

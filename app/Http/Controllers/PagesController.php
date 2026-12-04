@@ -180,7 +180,7 @@ class PagesController extends Controller
                 'before' => $request->cursor_before,
                 'sortKey' => $sortKey,
                 'reverse' => $reverse,
-                'query' => $tag ? ('tag:' . $tag) : null,
+                'query' => $this->shopSearchQuery($request, $tag),
                 'tagFilters' => $tag ? [['tag' => $tag]] : null
             ]
         );
@@ -205,10 +205,11 @@ class PagesController extends Controller
             return $this->shopView(compact('category', 'products', 'categories', 'is_root', 'pageInfo'));
         }
 
-        $is_root = true;
+        $menuLabel = $this->menuTagLabel($request);
+        $is_root = !$menuLabel;
         $pageInfo = $data['data']['products']['pageInfo'];
         $category = (object)[
-            'categoriename' => 'Shop by Category',
+            'categoriename' => $menuLabel ?: 'Shop by Category',
             'slug' => 'all-products',
             'meta_title' => 'Shop Home Health Care Supplies',
             'meta_description' => 'Browse mobility aids, bath safety equipment, compression garments and medical supplies from Courtice Home Health Care in Courtice, Ontario. Call (905) 721-0004.',
@@ -610,6 +611,60 @@ class PagesController extends Controller
     }
 
     /** Shopify tag a product needs to be listed in the shop. Null = show everything (filter off). */
+    /** Valid ?tag=a,b values from the shop menu (only menu-* / seg-* tags are accepted). */
+    private function menuTags(Request $request): array
+    {
+        $raw = (string) $request->query('tag', '');
+        if ($raw === '') {
+            return [];
+        }
+        return collect(explode(',', $raw))
+            ->map(fn($t) => strtolower(trim($t)))
+            ->filter(fn($t) => preg_match('/^(menu|seg)-[a-z0-9-]+$/', $t))
+            ->unique()->take(6)->values()->all();
+    }
+
+    /** Storefront search query: visible tag AND (any of the menu tags). */
+    private function shopSearchQuery(Request $request, ?string $visibleTag): ?string
+    {
+        $parts = [];
+        if ($visibleTag) {
+            $parts[] = 'tag:' . $visibleTag;
+        }
+        $tags = $this->menuTags($request);
+        if ($tags) {
+            $parts[] = '(' . implode(' OR ', array_map(fn($t) => 'tag:' . $t, $tags)) . ')';
+        }
+        return $parts ? implode(' AND ', $parts) : null;
+    }
+
+    /** Heading for a menu-tag listing, taken from config/shop_menu.php. */
+    private function menuTagLabel(Request $request): ?string
+    {
+        $tags = $this->menuTags($request);
+        if (!$tags) {
+            return null;
+        }
+        sort($tags);
+        foreach (config('shop_menu.groups', []) as $group) {
+            foreach ($group['columns'] as $col) {
+                if (!empty($col['all']) && [$col['all']] === $tags) {
+                    return $col['title'];
+                }
+                foreach ($col['links'] as $link) {
+                    if (isset($link['tags'])) {
+                        $t = $link['tags'];
+                        sort($t);
+                        if ($t === $tags) {
+                            return $link['label'];
+                        }
+                    }
+                }
+            }
+        }
+        return 'Shop';
+    }
+
     private function visibleTag(): ?string
     {
         $t = trim((string) config('shop.visible_tag'));

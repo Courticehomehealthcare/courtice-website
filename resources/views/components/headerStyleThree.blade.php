@@ -113,6 +113,7 @@
                 </div>
             </div>
         </nav>
+        <x-shopBar />
     </div>
 </header>
 
